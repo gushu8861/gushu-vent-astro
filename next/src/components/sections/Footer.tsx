@@ -16,13 +16,12 @@ export default function Footer() {
             <a className="body" href={`mailto:${site.email}`}>{site.email}</a>
             <div className="footer-available">
               <span className="footer-dot" aria-hidden="true"></span>
-              <p className="body">Available for work</p>
-            </div>
+              <p className="body">欢迎合作咨询</p>p>           </div>
           </div>
           <div className="footer-col footer-social">
             {site.socials.map((s) => <a className="body" href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
           </div>
-          <nav className="footer-col footer-nav" aria-label="Footer">
+          <nav className="footer-col footer-nav" aria-label="页脚">
             {site.footerNav.map((l) => <a className="body" href={l.href}>{l.label}</a>)}
           </nav>
         </div>
@@ -31,7 +30,7 @@ export default function Footer() {
           <p style={sx("font-weight: 700; line-height: 1em")}>{site.name}</p>
         </div>
         <div className="footer-bottom container">
-          <p className="caption"><span className="muted">© {site.year} {site.name}. All rights reserved.</span></p>
+          <p className="caption"><span className="muted">© {site.year} {site.name}. 版权所有。</span></p>
         </div>
       </footer>
     </>
