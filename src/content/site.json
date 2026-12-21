@@ -1,7 +1,7 @@
 {
   "name": "古树",
   "role": "产品与动效设计师",
-  "tagline": "让界面动起来，也打动人心。",
+  "tagline": "为有雄心的团队，打造既能打动人、也让人记住的交互产品体验。",
   "email": "hello@example.com",
   "phone": { "label": "+1 (202) 555-0142", "href": "tel:+12025550142" },
   "year": "2026",
@@ -17,17 +17,84 @@
   ],
   "socials": [
     { "label": "LinkedIn", "href": "https://www.linkedin.com" },
-    { "label": "Twitter (X)", "href": "https://www.twitter.com" },
-    { "label": "Threads", "href": "https://www.threads.net" }
+    { "label": "Twitter (X)", "href": "https://www.x.com" },
+    { "label": "Threads", "href": "https://www.threads.com" }
   ],
+  "ticker": "设计 · 动效 · 代码 · 以及其间的一切",
+  "gallery": {
+    "count": "(12)",
+    "heading": "精选作品",
+    "viewCase": "查看案例",
+    "comingSoon": "即将上线",
+    "placeholderAlt": "作品图片"
+  },
   "about": {
-    "statement": "我塑造产品的形态，定义产品的律动。",
-    "bio": "我是古树，一名产品与动效设计师，专注于交互系统、原型和可上线的设计。",
-    "cta": "一起合作吧",
+    "heading": "关于我",
+    "statement": "我帮助品牌与产品团队，用动效把复杂的想法变成简单的体验。我的工作结合了策略、视觉设计、原型制作与前端开发，让最终交付的产品既好看又好用。",
     "photoAlt": "古树的肖像",
     "photoCaption": "我是古树，我专注于交互系统、原型和可上线的设计。",
-    "photoSubCaption": "来自德国汉堡的创意开发者与设计师"
+    "photoSubCaption": "我是一名自由产品与动效设计师，远程工作，现居柏林。",
+    "toolsHeading": "我常用的工具",
+    "tools": [
+      { "name": "Figma", "logo": "/assets/tool-figma.svg" },
+      { "name": "Framer", "logo": "/assets/tool-framer.svg" },
+      { "name": "Webflow", "logo": "/assets/tool-webflow.svg" },
+      { "name": "Photoshop", "logo": "/assets/tool-photoshop.svg" },
+      { "name": "Illustrator", "logo": "/assets/tool-illustrator.svg" },
+      { "name": "Blender", "logo": "/assets/tool-blender.svg" },
+      { "name": "VS Code", "logo": "/assets/tool-vscode.svg" },
+      { "name": "React", "logo": "/assets/tool-react.svg" }
+    ],
+    "contactLead": "想聊聊吗？可以",
+    "contactTail": "，或者打电话"
   },
+  "aboutAlt": {
+    "heading": "关于我",
+    "lead": "你好，我是古树，一名产品与动效设计师，专注于交互系统、原型和可上线的设计。我把界面当作有生命的系统来设计：每个状态都有目的，每次转场都有意义，每一帧都对得起它的存在。",
+    "bio": "在过去八年里，我与世界各地的初创公司和工作室合作，帮助团队上线了从金融科技应用到品牌网站的各种产品。我兼做设计与前端开发，这样动效细节就不会在交接中丢失。",
+    "imageAlt": "古树的肖像",
+    "imageCaption": "我是古树，一名自由产品与动效设计师，现居柏林。",
+    "imageSubCaption": "专注于交互系统、原型和可上线的设计。",
+    "cta": "一起合作吧",
+    "stats": [
+      { "value": "8+", "label": "年经验" },
+      { "value": "40+", "label": "已上线项目" },
+      { "value": "12", "label": "设计奖项" }
+    ]
+  },
+  "principles": [
+    { "title": "为目的而设计", "desc": "每一次交互都应有它的理由。动效是用来传达信息，而不是添乱。" },
+    { "title": "注重细节", "desc": "人与人之间的差别，就在那最后 5% 的打磨里。" },
+    { "title": "把性能当作功能", "desc": "快不是加分项。流畅的体验，才是好设计的一部分。" },
+    { "title": "一起做，而不是单打独斗", "desc": "最好的作品来自紧密的合作，以及真正的好奇心。" }
+  ],
+  "services": [
+    { "name": "产品设计", "desc": "从最初的草图到精致的界面，把一个想法变成人们喜欢用的产品。", "features": ["用户体验策略", "界面设计", "设计系统", "原型制作"] },
+    { "name": "动效设计", "desc": "让界面活起来的动画：微交互、转场和滚动叙事。", "features": ["微交互", "滚动动画", "原型动画", "Lottie / Rive"] },
+    { "name": "品牌识别", "desc": "有辨识度的视觉语言，适用于从标志到完整识别系统的方方面面。", "features": ["标志与字体", "色彩体系", "品牌指南", "视觉规范"] },
+    { "name": "创意开发", "desc": "用 WebGL 和现代前端技术，把设计搬到浏览器里，丝毫不打折扣。", "features": ["WebGL / Three.js", "React / Astro", "GSAP 动画", "性能优化"] }
+  ],
+  "awardsHeading": "奖项",
+  "awards": [
+    { "project": "LUMEN", "award": "每日最佳网站", "year": "2025" },
+    { "project": "ORBIT", "award": "开发者奖", "year": "2024" },
+    { "project": "PACE", "award": "FWA 每日最佳", "year": "2024" },
+    { "project": "HALO", "award": "CSS 设计奖", "year": "2023" },
+    { "project": "多个项目", "award": "9 项荣誉提名", "year": "2022–2025" }
+  ],
+  "faqHeading": "常见问题",
+  "faq": [
+    { "q": "项目通常需要多久？", "a": "大多数项目需要 4 到 8 周，具体看范围。做之前我们会一起确认时间线，不会有意外。" },
+    { "q": "你和什么类型的客户合作？", "a": "主要是初创公司和产品团队，在意完成度、也愿意快速迭代的那种。" },
+    { "q": "你能兼顾设计和开发吗？", "a": "可以。我负责设计，也负责上线，这样细节不会在交接中丢失。" },
+    { "q": "收费方式是怎样的？", "a": "按项目报价，开始前把范围写清楚。长期合作也可以按月进行。" },
+    { "q": "怎么开始合作？", "a": "发封邮件，简单讲讲你的项目。我会在两个工作日内回复。" }
+  ],
+  "testimonials": [
+    { "quote": "古树把一个模糊的想法，变成了用户真正喜欢的产品。动效细节做得非常出色。", "author": "Anna Weber", "role": "产品负责人，Nimbus" },
+    { "quote": "共事非常愉快：沟通迅速，品味极佳，交付的完成度超出了我们的预期。", "author": "Jonas Klein", "role": "创始人，Studio Nord" },
+    { "quote": "我们网站的停留时间翻了一倍。滚动叙事真的让大家停了下来。", "author": "Mara Lindqvist", "role": "市场总监，Fjord" }
+  ],
   "contact": {
     "heading": "有什么想做的项目？",
     "sub": "让我们聊聊，做出些有趣的东西。",
@@ -42,35 +109,5 @@
       { "name": "作品集启动包", "blurb": "就是这个网站：Astro + React，完整源码。", "price": "$59", "href": "#" },
       { "name": "缓动速查表", "blurb": "可打印的缓动曲线与时长对照表，免费。", "price": "免费", "href": "#", "badge": "免费" }
     ]
-  },
-  "awards": [
-    { "title": "Awwwards 每日最佳网站", "count": "x4", "desc": "因动效设计、排版与整体完成度而获奖的网站。" },
-    { "title": "CSSDA 每日最佳网站", "count": "x3", "desc": "创意、可用性与前端技术三项均得到认可。" },
-    { "title": "FWA 每日最佳网站", "count": "x2", "desc": "富有实验精神的交互与叙事设计。" },
-    { "title": "Product Hunt 每日最佳产品", "count": "x1", "desc": "上线当天被社区投票选为第一名。" }
-  ],
-  "services": [
-    { "name": "产品设计", "desc": "从最初的草图到精致的界面，把一个想法变成人们喜欢用的产品。", "features": ["用户体验策略", "界面设计", "设计系统", "原型制作"] },
-    { "name": "动效设计", "desc": "让界面活起来的动画：微交互、转场和滚动叙事。", "features": ["微交互", "滚动动画", "原型动画", "Lottie / Rive"] },
-    { "name": "品牌识别", "desc": "有辨识度的视觉语言，适用于从标志到完整识别系统的方方面面。", "features": ["标志与字体", "色彩体系", "品牌指南", "视觉规范"] },
-    { "name": "创意开发", "desc": "用 WebGL 和现代前端技术，把设计搬到浏览器里，丝毫不打折扣。", "features": ["WebGL / Three.js", "React / Astro", "GSAP 动画", "性能优化"] }
-  ],
-  "principles": [
-    { "title": "为目的而设计", "desc": "每一次交互都应有它的理由。动效是用来传达信息，而不是添乱。" },
-    { "title": "注重细节", "desc": "人与人之间的差别，就在那最后 5% 的打磨里。" },
-    { "title": "把性能当作功能", "desc": "快不是加分项。流畅的体验，才是好设计的一部分。" },
-    { "title": "一起做，而不是单打独斗", "desc": "最好的作品来自紧密的合作，以及真正的好奇心。" }
-  ],
-  "faq": [
-    { "q": "项目通常需要多久？", "a": "大多数项目需要 4 到 8 周，具体看范围。做之前我们会一起确认时间线，不会有意外。" },
-    { "q": "你和什么类型的客户合作？", "a": "主要是初创公司和产品团队，在意完成度、也愿意快速迭代的那种。" },
-    { "q": "你能兼顾设计和开发吗？", "a": "可以。我负责设计，也负责上线，这样细节不会在交接中丢失。" },
-    { "q": "收费方式是怎样的？", "a": "按项目报价，开始前把范围写清楚。长期合作也可以按月进行。" },
-    { "q": "怎么开始合作？", "a": "发封邮件，简单讲讲你的项目。我会在两个工作日内回复。" }
-  ],
-  "testimonials": [
-    { "quote": "古树把一个模糊的想法，变成了用户真正喜欢的产品。动效细节做得非常出色。", "author": "Anna Weber", "role": "产品负责人，Nimbus" },
-    { "quote": "共事非常愉快：沟通迅速，品味极佳，交付的完成度超出了我们的预期。", "author": "Jonas Klein", "role": "创始人，Studio Nord" },
-    { "quote": "我们网站的停留时间翻了一倍。滚动叙事真的让大家停了下来。", "author": "Mara Lindqvist", "role": "市场总监，Fjord" }
-  ]
+  }
 }
