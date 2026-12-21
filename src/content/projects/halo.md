@@ -1,16 +1,16 @@
 ---
 title: "Halo"
-category: "Health Startup"
+category: "健康创业公司"
 order: 2
-role: "End-to-End Product Design"
-timeline: "10 weeks"
+role: "全流程产品设计"
+timeline: "10 周"
 year: "2022"
-overview: "Halo is an early-stage health startup. I owned product design end-to-end, from first research to a polished, motion-led MVP ready for its first users."
-challenge: "A blank page, a bold idea, and a sensitive domain. Health means trust — the product had to feel safe and clear from the very first screen."
+overview: "Halo 是一家处于早期阶段的健康创业公司。我全程负责产品设计，从最初的调研，到一款精致、以动效为亮点的最小可行产品，随时迎接它的第一批用户。"
+challenge: "一张白纸、一个大胆的想法，以及一个敏感的领域。健康意味着信任——这个产品必须从第一屏起，就让人感到安全而清晰。"
 cover: /assets/project-halo-cover.webp
-coverAlt: "Halo project cover"
+coverAlt: "Halo 项目封面"
 showcase: /assets/project-halo-showcase.webp
-showcaseAlt: "Halo interface showcase"
+showcaseAlt: "Halo 界面展示"
 heroImage: /assets/hero-halo.webp
-heroAlt: "Healthy food"
+heroAlt: "健康食物"
 ---
