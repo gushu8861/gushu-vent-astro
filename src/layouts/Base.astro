@@ -19,10 +19,10 @@ const {
 } = Astro.props;
 const siteUrl = Astro.site?.toString().replace(/\/$/, "");
 const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).toString() : undefined;
-const ogImage = siteUrl ? `${siteUrl}/assets/og.png` : undefined;
+const ogImage = siteUrl ? `${siteUrl}/assets/og.jpg` : undefined;
 const year = site.year;
 ---
-<html lang="zh-CN">
+<!doctype html><html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,7 +45,7 @@ const year = site.year;
   </head>
   <body>
     <slot />
-    <StoreCard />
-    <script src="../scripts/main.js"></script>
+    {import.meta.env.PUBLIC_STORE_BADGE === "true" && <StoreCard />}
+    <script>import "../scripts/entry";</script>
   </body>
 </html>
