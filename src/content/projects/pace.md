@@ -1,16 +1,16 @@
 ---
 title: "Pace"
-category: "Running app"
+category: "跑步应用"
 order: 1
-role: "Interaction + Motion"
-timeline: "4 weeks"
+role: "交互与动效"
+timeline: "4 周"
 year: "2025"
-overview: "Pace is a running app for people who hate running apps. I led interaction and motion design to make progress feel alive and rewarding."
-challenge: "The data was there, but the app felt flat — no reward loop, no reason to open it after a run."
+overview: "Pace 是一款为讨厌跑步应用的人而做的跑步应用。我负责交互与动效设计，让每一点进步都显得鲜活而有成就感。"
+challenge: "数据都在，但应用用起来平平无奇——没有奖励循环，跑完之后也没有理由再打开它。"
 cover: /assets/project-pace-cover.webp
-coverAlt: "Pace project cover"
+coverAlt: "Pace 项目封面"
 showcase: /assets/project-pace-showcase.webp
-showcaseAlt: "Pace interface showcase"
+showcaseAlt: "Pace 界面展示"
 heroImage: /assets/hero-pace.webp
-heroAlt: "Running man"
+heroAlt: "正在跑步的男人"
 ---
