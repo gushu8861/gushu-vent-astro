@@ -25,7 +25,7 @@ export default function About() {
             </div>
             <div className="about-bio-row container">
               <div className="about-bio-col">
-                <p className="body muted">ABOUT</p>
+                <p className="body muted">ABOUT关于我/p>
                 <ScrollFade>
                   <div className="about-paragraphs">
                     <p className="body balance">{about.bio}</p>
