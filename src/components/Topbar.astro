@@ -18,7 +18,7 @@ const isCurrent = (href: string) => href === path;
     <nav class="topbar-links" aria-label="主导航">
       {site.nav.map((l) => <a class:list={["body-sb", { "is-current": isCurrent(l.href) }]} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>)}
     </nav>
-    <button type="button" class="topbar-menu" aria-label="打开 menu" 菜单-expanded="false" data-menu-btn>
+    <button type="button" class="topbar-menu" aria-label="打开菜单" aria-expanded="false" data-menu-btn>
       <span class="topbar-icon" data-icon-open><Icon name="menu" size={24} stroke={1} /></span>
       <span class="topbar-icon" data-icon-close style="opacity: 0"><Icon name="x" size={24} stroke={1} /></span>
     </button>
