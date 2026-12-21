@@ -7,7 +7,7 @@ export default function Awards() {
     <>
       <section className="awards container" data-awards="">
         <div className="awards-card">
-          <ScrollWords as="h2" className="h2 balance" text="Awards" />
+          <ScrollWords as="h2" className="h2 balance" text="奖项" />
           <div className="awards-rows">
             {site.awards.map((r, i) => (
               <>
