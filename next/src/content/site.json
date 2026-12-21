@@ -1,82 +1,104 @@
 {
-  "name": "Elias Vent",
-  "role": "Product & Motion Designer",
-  "tagline": "Interfaces that move — and move people. A decade turning complex products into simple, living experiences.",
+  "name": "古树",
+  "role": "产品与动效设计师",
+  "tagline": "让界面动起来，也打动人心。十年来，我把复杂的产品变成简单而鲜活的体验。",
   "email": "hello@example.com",
   "phone": { "label": "+1 (202) 555-0142", "href": "tel:+12025550142" },
   "year": "2026",
   "nav": [
-    { "label": "Home", "href": "/" },
-    { "label": "About", "href": "/#about-alt" },
-    { "label": "Contact me", "href": "/#contact" }
+    { "label": "首页", "href": "/" },
+    { "label": "关于我", "href": "/#about-alt" },
+    { "label": "联系我", "href": "/#contact" }
   ],
   "footerNav": [
-    { "label": "Works", "href": "/#work" },
-    { "label": "About", "href": "/#about-alt" },
-    { "label": "Contact me", "href": "/#contact" }
+    { "label": "作品", "href": "/#work" },
+    { "label": "关于我", "href": "/#about-alt" },
+    { "label": "联系我", "href": "/#contact" }
   ],
   "socials": [
     { "label": "LinkedIn", "href": "https://www.linkedin.com" },
-    { "label": "Twitter (X)", "href": "https://x.com" },
+    { "label": "Twitter (X)", "href": "https://www.x.com" },
     { "label": "Threads", "href": "https://www.threads.com" }
   ],
   "about": {
-    "statement": "I shape the product where design, motion, and code meet, bringing it to life with essential animation",
-    "bio": "I’m Elias, a freelance Product & Motion Designer in Berlin, working remotely. For a decade, I’ve simplified complex products for startups and global brands. Before going independent, I led design at two startups.",
-    "contactLead": "For enquiries or collaborations just reach out to",
-    "contactTail": "and let’s start talking."
+    "statement": "我在设计、动效与代码的交汇处塑造产品，用恰到好处的动画让它活起来",
+    "bio": "我是古树，一名在柏林远程工作的自由产品与动效设计师。十年来，我为初创公司和全球品牌把复杂的产品做简单。在独立工作之前，我曾在两家初创公司负责设计。",
+    "contactLead": "如有咨询或合作意向，请联系",
+    "contactTail": "，我们聊聊。"
   },
   "awards": [
-    { "project": "PACE", "award": "SITE OF THE DAY", "year": "2025", "cover": "/assets/award-pace.webp", "alt": "Interface of mobile app" },
-    { "project": "FAUNA", "award": "DEVELOPER AWARD", "year": "2023", "cover": "/assets/award-fauna.webp", "alt": "Demonstration of the logo on the can" },
-    { "project": "LUMEN", "award": "SITE OF THE DAY", "year": "2024", "cover": "/assets/award-lumen.webp", "alt": "Laptop screen with dashboard" },
-    { "project": "NOVA", "award": "FWA OF THE DAY", "year": "2022", "cover": "/assets/award-nova.webp", "alt": "Phone with a dashboard" },
-    { "project": "HALO", "award": "CSS DESIGN AWARD", "year": "2023", "cover": "/assets/award-halo.webp", "alt": "Mockups with interface" },
-    { "project": "ORBIT", "award": "SITE OF THE DAY", "year": "2024", "cover": "/assets/award-orbit.webp", "alt": "Tablet with a dashboard" },
-    { "project": "VARIOUS PROJECTS", "award": "9 HONORABLE MENTIONS", "year": "2019-25", "cover": "/assets/award-various.webp", "alt": "Tablet with a dashboard" }
+    { "project": "PACE", "award": "每日最佳网站", "year": "2025", "cover": "/assets/award-pace.webp", "alt": "手机应用界面" },
+    { "project": "FAUNA", "award": "开发者奖", "year": "2023", "cover": "/assets/award-fauna.webp", "alt": "罐身标志展示" },
+    { "project": "LUMEN", "award": "每日最佳网站", "year": "2024", "cover": "/assets/award-lumen.webp", "alt": "笔记本屏幕上的仪表盘" },
+    { "project": "NOVA", "award": "FWA 每日最佳", "year": "2022", "cover": "/assets/award-nova.webp", "alt": "带仪表盘的手机" },
+    { "project": "HALO", "award": "CSS 设计奖", "year": "2023", "cover": "/assets/award-halo.webp", "alt": "界面样机" },
+    { "project": "ORBIT", "award": "每日最佳网站", "year": "2024", "cover": "/assets/award-orbit.webp", "alt": "带仪表盘的平板" },
+    { "project": "多个项目", "award": "9 项荣誉提名", "year": "2019-25", "cover": "/assets/award-various.webp", "alt": "带仪表盘的平板" }
   ],
   "principles": [
-    { "title": "Design sits at the strategy table", "description": "Good design starts before the first pixel — I get involved early, where the real decisions are made.", "icon": "target", "image": "/assets/principle-1.webp", "alt": "Blurred charcoal and cream abstract streaks" },
-    { "title": "Motion with meaning, never decoration", "description": "Every animation earns its place. I use motion to guide, explain, and make things feel inevitable.", "icon": "sparkles", "image": "/assets/principle-2.webp", "alt": "Blurred blue-grey abstract streaks" },
-    { "title": "Simple, for everyone", "description": "Complexity is easy, clarity is hard. I simplify until the product feels obvious to use.", "icon": "smile", "image": "/assets/principle-3.webp", "alt": "Blurred green abstract streaks" },
-    { "title": "Curious and always learning", "description": "I stay close to new tools and ideas, so your product never feels a step behind.", "icon": "compass", "image": "/assets/principle-4.webp", "alt": "Blurred orange abstract streaks" }
-  ],
-  "ticker": "DESIGN · MOTION · CODE · AND EVERYTHING IN BETWEEN",
-  "services": [
-    { "name": "Product Design", "image": "/assets/orbit-5.webp", "alt": "Analytics dashboard on a laptop resting on a rock", "captions": ["Web & App UI", "User Flows", "Prototyping"] },
-    { "name": "Motion & Interaction", "image": "/assets/orbit-8.webp", "alt": "Two runners in motion with red light trails", "captions": ["Micro-interactions", "Scroll & Transitions", "Prototyped Motion"] },
-    { "name": "Design Systems", "image": "/assets/orbit-4.webp", "alt": "Analytics dashboard on a desktop monitor with cacti", "captions": ["Component Libraries", "Tokens & Foundations", "Documentation"] },
-    { "name": "Brand & Web", "image": "/assets/orbit-3.webp", "alt": "Health platform landing page on a laptop", "captions": ["Visual Identity", "Landing Pages", "Framer Build"] }
+    { "title": "设计应坐在策略桌旁", "description": "好设计始于第一个像素之前——我尽早参与，在真正做决定的地方发挥作用。", "icon": "target", "image": "/assets/principle-1.webp", "alt": "炭灰与奶油色的模糊抽象条纹" },
+    { "title": "动效要有意义，绝非装饰", "description": "每一个动画都要对得起它的存在。我用动效来引导、解释，让一切显得理所当然。", "icon": "sparkles", "image": "/assets/principle-2.webp", "alt": "蓝灰色的模糊抽象晕染" },
+    { "title": "为所有人做得简单，而不只是设计师", "description": "好产品能自我解释。我先追求清晰，再加入匠心。", "icon": "smile", "image": "/assets/principle-3.webp", "alt": "青绿与白色的模糊抽象晕染" },
+    { "title": "好奇、协作、坦诚", "description": "我会问很多问题，尽早分享进展，并友善地说出真实想法。", "icon": "users", "image": "/assets/principle-4.webp", "alt": "琥珀色的模糊抽象晕染" }
   ],
   "gallery": {
-    "heading": "Each new project is a step forward — ",
-    "headingMuted": "a chance to learn and grow",
-    "images": [
-      { "src": "/assets/orbit-1.webp", "alt": "Fitness dashboard app on a phone in the dark" },
-      { "src": "/assets/orbit-2.webp", "alt": "Holographic dashboard floating above a glass laptop" },
-      { "src": "/assets/orbit-3.webp", "alt": "Health platform landing page on a laptop" },
-      { "src": "/assets/orbit-4.webp", "alt": "Analytics dashboard on a desktop monitor with cacti" },
-      { "src": "/assets/orbit-5.webp", "alt": "Analytics dashboard on a laptop resting on a rock" },
-      { "src": "/assets/orbit-6.webp", "alt": "Hand holding a phone at golden hour" },
-      { "src": "/assets/orbit-7.webp", "alt": "Laptop showing a dashboard on a red velvet couch" },
-      { "src": "/assets/orbit-8.webp", "alt": "Two runners in motion with red light trails" },
-      { "src": "/assets/orbit-9.webp", "alt": "Project work sample" },
-      { "src": "/assets/orbit-10.webp", "alt": "Project work sample" },
-      { "src": "/assets/orbit-11.webp", "alt": "Project work sample" },
-      { "src": "/assets/orbit-12.webp", "alt": "Project work sample" }
-    ]
+    "count": "(12)",
+    "heading": "精选作品",
+    "viewCase": "查看案例",
+    "comingSoon": "即将上线",
+    "placeholderAlt": "作品图片",
+    "images": {
+      "pace": [
+        { "src": "/assets/pace-1.webp", "alt": "作品图片" }, { "src": "/assets/pace-2.webp", "alt": "作品图片" }, { "src": "/assets/pace-3.webp", "alt": "作品图片" }, { "src": "/assets/pace-4.webp", "alt": "作品图片" }, { "src": "/assets/pace-5.webp", "alt": "作品图片" }, { "src": "/assets/pace-6.webp", "alt": "作品图片" }, { "src": "/assets/pace-7.webp", "alt": "作品图片" }, { "src": "/assets/pace-8.webp", "alt": "作品图片" }, { "src": "/assets/pace-9.webp", "alt": "作品图片" }, { "src": "/assets/pace-10.webp", "alt": "作品图片" }, { "src": "/assets/pace-11.webp", "alt": "作品图片" }, { "src": "/assets/pace-12.webp", "alt": "作品图片" }
+      ],
+      "fauna": [
+        { "src": "/assets/fauna-1.webp", "alt": "作品图片" }, { "src": "/assets/fauna-2.webp", "alt": "作品图片" }, { "src": "/assets/fauna-3.webp", "alt": "作品图片" }, { "src": "/assets/fauna-4.webp", "alt": "作品图片" }, { "src": "/assets/fauna-5.webp", "alt": "作品图片" }, { "src": "/assets/fauna-6.webp", "alt": "作品图片" }, { "src": "/assets/fauna-7.webp", "alt": "作品图片" }, { "src": "/assets/fauna-8.webp", "alt": "作品图片" }, { "src": "/assets/fauna-9.webp", "alt": "作品图片" }, { "src": "/assets/fauna-10.webp", "alt": "作品图片" }, { "src": "/assets/fauna-11.webp", "alt": "作品图片" }, { "src": "/assets/fauna-12.webp", "alt": "作品图片" }
+      ],
+      "lumen": [
+        { "src": "/assets/lumen-1.webp", "alt": "作品图片" }, { "src": "/assets/lumen-2.webp", "alt": "作品图片" }, { "src": "/assets/lumen-3.webp", "alt": "作品图片" }, { "src": "/assets/lumen-4.webp", "alt": "作品图片" }, { "src": "/assets/lumen-5.webp", "alt": "作品图片" }, { "src": "/assets/lumen-6.webp", "alt": "作品图片" }, { "src": "/assets/lumen-7.webp", "alt": "作品图片" }, { "src": "/assets/lumen-8.webp", "alt": "作品图片" }, { "src": "/assets/lumen-9.webp", "alt": "作品图片" }, { "src": "/assets/lumen-10.webp", "alt": "作品图片" }, { "src": "/assets/lumen-11.webp", "alt": "作品图片" }, { "src": "/assets/lumen-12.webp", "alt": "作品图片" }
+      ],
+      "halo": [
+        { "src": "/assets/halo-1.webp", "alt": "作品图片" }, { "src": "/assets/halo-2.webp", "alt": "作品图片" }, { "src": "/assets/halo-3.webp", "alt": "作品图片" }, { "src": "/assets/halo-4.webp", "alt": "作品图片" }, { "src": "/assets/halo-5.webp", "alt": "作品图片" }, { "src": "/assets/halo-6.webp", "alt": "作品图片" }, { "src": "/assets/halo-7.webp", "alt": "作品图片" }, { "src": "/assets/halo-8.webp", "alt": "作品图片" }, { "src": "/assets/halo-9.webp", "alt": "作品图片" }, { "src": "/assets/halo-10.webp", "alt": "作品图片" }, { "src": "/assets/halo-11.webp", "alt": "作品图片" }, { "src": "/assets/halo-12.webp", "alt": "作品图片" }
+      ],
+      "orbit": [
+        { "src": "/assets/orbit-1.webp", "alt": "作品图片" }, { "src": "/assets/orbit-2.webp", "alt": "作品图片" }, { "src": "/assets/orbit-3.webp", "alt": "作品图片" }, { "src": "/assets/orbit-4.webp", "alt": "作品图片" }, { "src": "/assets/orbit-5.webp", "alt": "作品图片" }, { "src": "/assets/orbit-6.webp", "alt": "作品图片" }, { "src": "/assets/orbit-7.webp", "alt": "作品图片" }, { "src": "/assets/orbit-8.webp", "alt": "作品图片" }, { "src": "/assets/orbit-9.webp", "alt": "作品图片" }, { "src": "/assets/orbit-10.webp", "alt": "作品图片" }, { "src": "/assets/orbit-11.webp", "alt": "作品图片" }, { "src": "/assets/orbit-12.webp", "alt": "作品图片" }
+      ]
+    }
   },
+  "faqHeading": "常见问题",
   "faq": [
-    { "q": "What kind of work do you take on?", "a": "Product design and interface motion for digital products — mostly startups shaping a first release, and teams rebuilding a core experience. Most engagements combine product design, motion and a design system." },
-    { "q": "How do you work with clients?", "a": "Remotely from Berlin, in focused blocks. A typical project runs six to ten weeks: a week of research and scoping, then design sprints with weekly reviews, ending with a handover of files, motion specs and a system your team can extend." },
-    { "q": "Do you work with development teams?", "a": "Yes. I design in production terms — real components, real states, real motion specs — and stay involved through build so what ships matches what was designed. I can also implement front-end work myself." },
-    { "q": "What does a project cost?", "a": "Every project is quoted as a fixed fee based on scope, so there are no hourly surprises. Retainers are available when product work is ongoing." },
-    { "q": "How soon can you start?", "a": "Usually within two to four weeks. Send a short brief through the form below and you’ll get a reply within a day with availability and next steps." }
+    { "q": "项目通常需要多久？", "a": "大多数项目需要 4 到 8 周，具体看范围。做之前我们会一起确认时间线，不会有意外。" },
+    { "q": "你和什么类型的客户合作？", "a": "主要是初创公司和产品团队，在意完成度、也愿意快速迭代的那种。" },
+    { "q": "你能兼顾设计和开发吗？", "a": "可以。我负责设计，也负责上线，这样细节不会在交接中丢失。" },
+    { "q": "收费方式是怎样的？", "a": "按项目报价，开始前把范围写清楚。长期合作也可以按月进行。" },
+    { "q": "怎么开始合作？", "a": "发封邮件，简单讲讲你的项目。我会在两个工作日内回复。" }
+  ],
+  "servicesHeading": "服务",
+  "services": [
+    { "name": "产品设计", "description": "从最初的草图到精致的界面，把一个想法变成人们喜欢用的产品。", "price": "€4,900 起", "includes": ["用户体验策略", "界面设计", "设计系统", "原型制作"] },
+    { "name": "动效设计", "description": "让界面活起来的动画：微交互、转场和滚动叙事。", "price": "€2,900 起", "includes": ["微交互", "滚动动画", "原型动画", "Lottie / Rive"] },
+    { "name": "品牌识别", "description": "有辨识度的视觉语言，适用于从标志到完整识别系统的方方面面。", "price": "€3,900 起", "includes": ["标志与字体", "色彩体系", "品牌指南", "视觉规范"] },
+    { "name": "创意开发", "description": "用 WebGL 和现代前端技术，把设计搬到浏览器里，丝毫不打折扣。", "price": "€5,900 起", "includes": ["WebGL / Three.js", "React / Astro", "GSAP 动画", "性能优化"] }
+  ],
+  "testimonialsHeading": "客户评价",
+  "testimonials": [
+    { "quote": "古树把一个模糊的想法，变成了用户真正喜欢的产品。动效细节做得非常出色。", "name": "Anna Weber", "role": "产品负责人，Nimbus", "avatar": "/assets/avatar-anna.webp" },
+    { "quote": "共事非常愉快：沟通迅速，品味极佳，交付的完成度超出了我们的预期。", "name": "Jonas Klein", "role": "创始人，Studio Nord", "avatar": "/assets/avatar-jonas.webp" },
+    { "quote": "改版后网站停留时间翻了一倍。滚动叙事真的让大家停了下来。", "name": "Mara Lindqvist", "role": "市场总监，Fjord", "avatar": "/assets/avatar-mara.webp" }
   ],
   "contact": {
-    "heading": "To start a project, collaborate, or discuss, this is the best place to begin",
-    "label": "GET IN TOUCH",
-    "text": "Tell me a bit about what you're working on — I'll get back to you within a day"
+    "heading": "有什么想做的项目？",
+    "cta": "聊聊吧"
   },
-  "ring": ["/assets/ring-1.webp", "/assets/ring-2.webp", "/assets/ring-3.webp", "/assets/ring-4.webp", "/assets/ring-5.webp", "/assets/ring-6.webp", "/assets/ring-7.webp"]
+  "store": {
+    "heading": "资源库",
+    "sub": "我常用的模板、组件和工具包，帮你做得更快。",
+    "cta": "查看全部资源",
+    "items": [
+      { "name": "动效组件包", "blurb": "12 个可复制粘贴的 React + GSAP 动画组件。", "price": "$39", "href": "#", "badge": "新品", "image": "/assets/store-motion-pack.webp", "alt": "动效组件包预览" },
+      { "name": "作品集启动包", "blurb": "就是这个网站：Astro + React，完整源码。", "price": "$59", "href": "#", "image": "/assets/store-portfolio.webp", "alt": "作品集启动包预览" },
+      { "name": "缓动速查表", "blurb": "可打印的缓动曲线与时长对照表，免费。", "price": "免费", "href": "#", "badge": "免费", "image": "/assets/store-easing.webp", "alt": "缓动速查表预览" }
+    ]
+  },
+  "footerNote": "由古树设计与开发。"
 }
