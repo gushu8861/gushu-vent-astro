@@ -22,11 +22,11 @@ export default function Contact() {
             <p className="body-sb" style={sx("color: var(--grey)")}>{contact.label}</p>
             <p className="body balance">{contact.text}</p>
             <form className="form" data-contact-form="">
-              <input className="input" type="text" name="name" placeholder="Name" autoComplete="name" />
-              <input className="input" type="email" name="email" placeholder="Email" autoComplete="email" required />
-              <textarea className="input" name="message" placeholder="Message" rows={4}></textarea>
+              <input className="input" type="text" name="name" placeholder="姓名" autoComplete="name" />
+              <input className="input" type="email" name="email" placeholder="邮箱" autoComplete="email" required />
+              <textarea className="input" name="message" placeholder="留言" rows={4}></textarea>
               <button type="submit" className="submit is-disabled">
-                <span className="body-sb" data-label="">Send Message</span>
+                <span className="body-sb" data-label="">发送留言</span>
                 <span className="submit-icon"><Icon name="arrow-up-right" size={20} stroke={2} /></span>
               </button>
             </form>
