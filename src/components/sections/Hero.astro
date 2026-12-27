@@ -2,8 +2,8 @@
 import { getProjects, site } from "../../lib/site";
 import Icon from "../Icon.astro";
 
-// Slides come from the projects collection (heroImage / title / category).
-const projects = await getProjects();
+// Featured slides drive the Hero WebGL cylinder carousel.
+const projects = (await getProjects()).filter((p) => p.data.featured !== false);
 const slides = projects.map((p) => ({
   src: p.data.heroImage,
   alt: p.data.heroAlt,
@@ -26,17 +26,18 @@ const n = slides.length;
                   <span class="pc-ref-ltr pc-cat">{s.category}</span>
                   <h2 class="pc-title">
                     {s.title.split("").map((ch, li) => (
-                      <span class="pc-ref-ltr" style={`transition-delay: ${(0.12 + li * 0.03).toFixed(2)}s`}>{ch}</span>
+                      <span class="pc-ref-ltr" style={`transition-delay: ${(0.1 + li * 0.025).toFixed(3)}s`}>{ch}</span>
                     ))}
                   </h2>
                   <span class="pc-ref-btn" aria-hidden="true"><Icon name="carousel-arrow" size={22} /></span>
                 </a>
-              </div>            ))}
+              </div>
+            ))}
           </div>
           {n > 1 && (
             <div class="pc-bar" data-bar>
               {slides.map((s, i) => (
-                <button type="button" class="pc-nav-btn" aria-label={`前往${s.title}`} aria-current={i === 0 ? "true" : undefined} data-goto={i}>
+                <button type="button" class="pc-nav-btn" aria-label={`前往 ${s.title}`} aria-current={i === 0 ? "true" : undefined} data-goto={i}>
                   <span class={"pc-nav-bar" + (i === 0 ? " pc-nav-active" : "")}></span>
                 </button>
               ))}
@@ -60,7 +61,17 @@ const n = slides.length;
       </div>
     </div>
   </div>
-  <div class="hero-bottom">
+  <div class="hero-bottom" data-hero-bottom>
     <h1 class="body balance hero-heading">{site.tagline}</h1>
+    <div class="hero-quick-links">
+      <a class="hero-pill hero-pill--accent" href="/panorama">
+        <span class="pano-kicker-dot" aria-hidden="true"></span>
+        <span>720° 全景展厅</span>
+        <Icon name="arrow-up-right" size={16} stroke={2} />
+      </a>
+      <a class="hero-pill" href="/#archive">
+        <span>全部作品归档</span>
+      </a>
+    </div>
   </div>
 </section>

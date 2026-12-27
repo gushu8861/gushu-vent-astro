@@ -49,7 +49,7 @@ const setOpen = (o: boolean) => {
   nav.setAttribute("aria-hidden", String(!o));
   nav.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", o ? "0" : "-1"));
   btn.setAttribute("aria-expanded", String(o));
-  btn.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+  btn.setAttribute("aria-label", o ? "关闭菜单" : "打开菜单");
   iconOpen.style.opacity = o ? "0" : "1";
   iconClose.style.opacity = o ? "1" : "0";
   if (o) setHidden(0);
@@ -70,12 +70,13 @@ const onScroll = () => {
     return;
   }
   const hero = document.getElementById("hero");
-  const heroBottom = hero ? hero.getBoundingClientRect().bottom + cur : window.innerHeight * 5;
+  const heroBottom = hero ? hero.getBoundingClientRect().bottom + cur : 140;
   const down = cur > lastY + 2;
   const up = cur < lastY - 2;
   if (cur < heroBottom - 40) setHidden(0);
   else if (down) setHidden(1);
   else if (up) setHidden(0);
+  header.classList.toggle("is-scrolled", cur > 24);
   lastY = cur;
 };
 onScroll();

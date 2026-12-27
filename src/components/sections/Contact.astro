@@ -8,22 +8,28 @@ const { contact } = site;
   <div class="contact-main">
     <div class="contact-left">
       <ScrollWords as="h2" class="h2 balance" text={contact.heading} />
-      <div class="contact-card">
-        <div class="contact-avatar"><img src="/assets/avatar.webp" alt={site.name} loading="lazy" /></div>
-        <a class="body" href={site.phone.href}>{site.phone.label}</a>
+      <div class="contact-cards-row">
+        <div class="contact-card">
+          <div class="contact-avatar"><img src="/assets/site/avatar.webp" alt={site.name} loading="lazy" /></div>
+          <a class="body" href={site.phone.href}>{site.phone.label}</a>
+        </div>
+        <button type="button" class="contact-copy-btn" data-copy-email={site.email}>
+          <span data-copy-label>复制邮箱：{site.email}</span>
+        </button>
       </div>
     </div>
     <div class="contact-right">
       <p class="body-sb" style="color: var(--grey)">{contact.label}</p>
       <p class="body balance">{contact.text}</p>
-      <form class="form" data-contact-form>
-        <input class="input" type="text" name="name" placeholder="姓名" autocomplete="name" />
-        <input class="input" type="email" name="email" placeholder="邮箱" autocomplete="email" required />
-        <textarea class="input" name="message" placeholder="留言" rows="4"></textarea>
+      <form class="form" data-contact-form data-email={site.email}>
+        <input class="input" type="text" name="name" placeholder="你的称呼 / 公司" autocomplete="name" />
+        <input class="input" type="email" name="email" placeholder="你的联系邮箱" autocomplete="email" required />
+        <textarea class="input" name="message" placeholder="简单介绍项目需求（空间全景 / 游戏开发 / 品牌平面等）" rows="4"></textarea>
         <button type="submit" class="submit is-disabled">
-          <span class="body-sb" data-label>发送留言</span>
+          <span class="body-sb" data-label>通过邮件联系</span>
           <span class="submit-icon"><Icon name="arrow-up-right" size={20} stroke={2} /></span>
         </button>
+        <p class="caption muted" data-form-hint aria-live="polite"></p>
       </form>
     </div>
   </div>

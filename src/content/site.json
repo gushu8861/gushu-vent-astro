@@ -1,90 +1,213 @@
 {
   "name": "古树",
-  "role": "产品与动效设计师",
-  "tagline": "让界面动起来，也打动人心。十年来，我把复杂的产品变成简单而鲜活的体验。",
-  "email": "hello@example.com",
+  "wordmark": "GUSHU · 古树",
+  "role": "数字媒体 · 空间全景 · 游戏与视觉设计",
+  "tagline": "横跨 Blender 720° 空间全景、Unity 实时游戏特效、WebGL 参数化交互与商业品牌视觉——把想象力做成可漫游、可交互、可落地的数字体验。",
+  "email": "gushugushu91@gmail.com",
   "phone": { "label": "电话：18633938861", "href": "tel:18633938861" },
   "year": "2026",
   "nav": [
     { "label": "首页", "href": "/" },
+    { "label": "720° 全景", "href": "/panorama" },
+    { "label": "作品归档", "href": "/#archive" },
     { "label": "关于我", "href": "/#about-alt" },
     { "label": "联系我", "href": "/#contact" }
   ],
   "footerNav": [
-    { "label": "作品", "href": "/#work" },
+    { "label": "720° 全景展厅", "href": "/panorama" },
+    { "label": "全部作品归档", "href": "/#archive" },
     { "label": "关于我", "href": "/#about-alt" },
-    { "label": "联系我", "href": "/#contact" }
+    { "label": "联系合作", "href": "/#contact" }
   ],
   "socials": [
-    { "label": "LinkedIn", "href": "https://www.linkedin.com" },
-    { "label": "Twitter (X)", "href": "https://www.x.com" },
-    { "label": "Threads", "href": "https://www.threads.com" }
+    { "label": "GitHub (@gushu8861)", "href": "https://github.com/gushu8861" },
+    { "label": "720° 在线展厅", "href": "/panorama" }
   ],
   "about": {
-    "statement": "我在设计、动效与代码的交汇处塑造产品，用恰到好处的动画让它活起来",
-    "bio": "我是古树，一名在柏林远程工作的自由产品与动效设计师。十年来，我为初创公司和全球品牌把复杂的产品做简单。在独立工作之前，我曾在两家初创公司负责设计。",
-    "contactLead": "如有咨询或合作意向，请联系",
-    "contactTail": "，我们聊聊。"
+    "statement": "在三维空间、实时引擎与平面美学的交汇处创作，让每一件作品都兼具视觉张力与落地完成度",
+    "bio": "你好，我是古树，2006 年生，现就读于沈阳航空航天大学数字媒体艺术专业（数媒 2401）。2024 至 2026 年间，持续在商业空间 3D 表现与 Blender 720° 全景漫游、Unity 独立游戏与 HDRP 实时特效、WebGL 参数化交互以及企业品牌平面包装之间跨界实践。",
+    "contactLead": "欢迎商业项目外包、空间全景制作、游戏/交互合作或实习沟通，联系邮箱",
+    "contactTail": "或直接致电详聊。"
   },
   "awards": [
-    { "project": "PACE", "award": "每日最佳网站", "year": "2025", "cover": "/assets/award-pace.webp", "alt": "手机应用界面" },
-    { "project": "FAUNA", "award": "开发者奖", "year": "2023", "cover": "/assets/award-fauna.webp", "alt": "罐身标志展示" },
-    { "project": "LUMEN", "award": "每日最佳网站", "year": "2024", "cover": "/assets/award-lumen.webp", "alt": "笔记本屏幕上的仪表盘" },
-    { "project": "NOVA", "award": "FWA 每日最佳", "year": "2022", "cover": "/assets/award-nova.webp", "alt": "带仪表盘的手机" },
-    { "project": "HALO", "award": "CSS 设计奖", "year": "2023", "cover": "/assets/award-halo.webp", "alt": "界面样机" },
-    { "project": "ORBIT", "award": "每日最佳网站", "year": "2024", "cover": "/assets/award-orbit.webp", "alt": "带仪表盘的平板" },
-    { "project": "多个项目", "award": "9 项荣誉提名", "year": "2019-25", "cover": "/assets/award-various.webp", "alt": "带仪表盘的平板" }
+    {
+      "project": "《惊蛰》· 宋韵节气非遗互动游戏",
+      "award": "2026 中国大学生计算机设计大赛参赛作品（联合核心开发）",
+      "year": "2026.12",
+      "cover": "/assets/works/jingzhe/hero.webp",
+      "alt": "惊蛰宋韵主界面",
+      "href": "/projects/jingzhe"
+    },
+    {
+      "project": "《山茧》· 柞蚕丝绸参数化织造交互系统",
+      "award": "WebGL2 五层着色器 · Three.js 五幕垂纱 · 独立离线桌面端",
+      "year": "2026.12",
+      "cover": "/assets/works/tussah/hero.webp",
+      "alt": "山茧柞蚕丝绸交互系统",
+      "href": "/projects/tussah-loom"
+    },
+    {
+      "project": "《星河庭 · 玄月》& ArcaneRange 实时 VFX",
+      "award": "Unity HDRP 14 双境武侠特效 · 12 套自定义 HLSL Shader",
+      "year": "2026.12",
+      "cover": "/assets/works/vfx/hero.webp",
+      "alt": "星河庭水墨剑术实时特效",
+      "href": "/projects/xinghe-vfx"
+    },
+    {
+      "project": "《鹅族：重振荣光》· 3D 太空飞行战斗游戏",
+      "award": "Unity URP 自研 360° 球面重力战斗、星际跃迁与全息卡包构筑",
+      "year": "2026.11",
+      "cover": "/assets/works/goose/hero.webp",
+      "alt": "鹅族重振荣光实时 3D 主界面",
+      "href": "/projects/goose-glory"
+    },
+    {
+      "project": "黄金小米品牌包装 & 暗牌扑克软硬件游戏",
+      "award": "7.6K 商业礼盒视觉全案 / Arduino × Processing × Unity 跨端交互",
+      "year": "2026.10",
+      "cover": "/assets/works/brand/millet-box.webp",
+      "alt": "黄金小米商业礼盒视觉",
+      "href": "/projects/brand-visuals"
+    },
+    {
+      "project": "荷花品牌 720° 宴会展厅 & 企业会展特装渲染",
+      "award": "荷花样板厅/宴会厅 3 机位全景 · 乐凯/中交/中国节能特装渲染",
+      "year": "2026.07–08",
+      "cover": "/assets/works/lotus/banquet-wide.webp",
+      "alt": "荷花品牌沉浸式森林宴会厅渲染",
+      "href": "/projects/lotus-hall-720"
+    },
+    {
+      "project": "城市插画 · 暗调商业摄影与平面视觉积累",
+      "award": "沈阳站西塔插画海报、人头马 V.S.O.P 影棚商业摄影与早期品牌平面",
+      "year": "2025",
+      "cover": "/assets/works/brand/shenyang-illus.webp",
+      "alt": "沈阳站西塔城市插画海报",
+      "href": "/projects/brand-visuals"
+    }
   ],
   "principles": [
-    { "title": "设计应坐在策略桌旁", "description": "好设计始于第一个像素之前——我尽早参与，在真正做决定的地方发挥作用。", "icon": "target", "image": "/assets/principle-1.webp", "alt": "炭灰与奶油色的模糊抽象条纹" },
-    { "title": "动效要有意义，绝非装饰", "description": "每一个动画都要对得起它的存在。我用动效来引导、解释，让一切显得理所当然。", "icon": "sparkles", "image": "/assets/principle-2.webp", "alt": "蓝灰色的模糊抽象晕染" },
-    { "title": "为所有人做得简单", "description": "无论你是谁、用什么设备，体验都应该自然顺畅——清晰永远优先于炫技。", "icon": "smile", "image": "/assets/principle-3.webp", "alt": "青绿与白色的模糊抽象晕染" },
-    { "title": "保持好奇，不断学习", "description": "最好的作品来自玩心与实验。我把每个项目都当作一次学习新东西的机会。", "icon": "compass", "image": "/assets/principle-4.webp", "alt": "琥珀色的模糊抽象晕染" }
+    {
+      "title": "空间叙事与真实光影",
+      "description": "从 Blender 资产搭建到 4K/8K 等距圆柱全景导出，用克制的布光、材质反射与动线设计让商业空间在落地前就能身临其境。",
+      "icon": "target",
+      "image": "/assets/site/principle-1.webp",
+      "alt": "荷花宴会厅空间光影"
+    },
+    {
+      "title": "实时交互与视觉冲击",
+      "description": "无论是 Unity HDRP 刀光粒子还是 360° 球面重力飞行，都把画面张力与操作手感的反馈闭环放在首位。",
+      "icon": "sparkles",
+      "image": "/assets/site/principle-2.webp",
+      "alt": "星河庭卅六飞剑实时特效"
+    },
+    {
+      "title": "文化转译与系统化表达",
+      "description": "从辽宁非遗柞蚕丝绸到宋韵节气与新中式商业品牌，提炼传统器物与纹样的当代秩序，拒绝浮于表面的元素堆砌。",
+      "icon": "compass",
+      "image": "/assets/site/principle-3.webp",
+      "alt": "山茧非遗参数化视觉"
+    },
+    {
+      "title": "全链路交付与工程落地",
+      "description": "兼顾视觉美感与落地规范——上至印前 CMYK、展厅结构，下至 WebGL 帧率与独立安装包，让方案真正可运行、可交付。",
+      "icon": "smile",
+      "image": "/assets/site/principle-4.webp",
+      "alt": "黄金小米东方美学商业静物"
+    }
   ],
-  "ticker": "设计 · 动效 · 代码 · 以及其间的一切",
+  "ticker": "720° 全景漫游 · BLENDER 空间渲染 · UNITY 游戏与 VFX · WEBGL 交互艺术 · 商业品牌与包装 · ",
   "services": [
-    { "name": "产品设计", "image": "/assets/service-product.webp", "alt": "黑白照片：一位在黑暗中工作的人，头戴头灯", "captions": ["网页与应用界面", "用户体验流程", "原型制作"] },
-    { "name": "动效与交互", "image": "/assets/service-motion.webp", "alt": "黑白照片：一位女性在黑暗中工作", "captions": ["微交互", "滚动动画", "原型动画"] },
-    { "name": "设计系统", "image": "/assets/service-systems.webp", "alt": "黑白照片：一个人独自坐在黑暗中的办公桌前", "captions": ["组件库", "设计规范", "文档"] },
-    { "name": "品牌与网站", "image": "/assets/service-brand.webp", "alt": "黑白照片：两位女士在黑暗中交谈", "captions": ["品牌识别", "营销网站", "创意指导"] }
+    {
+      "name": "3D 空间与 720° 全景",
+      "image": "/assets/site/service-01.webp",
+      "alt": "荷花品牌森林宴会厅 3D 空间渲染",
+      "captions": [
+        "品牌展厅与宴会空间表现",
+        "Blender 4K/8K 720° 交互全景漫游",
+        "企业会展特装与商务洽谈展位渲染"
+      ]
+    },
+    {
+      "name": "独立游戏与实时 VFX",
+      "image": "/assets/site/service-02.webp",
+      "alt": "Unity HDRP 星河庭实时战斗特效",
+      "captions": [
+        "Unity URP / HDRP 游戏原型与玩法系统",
+        "HLSL 自定义着色器与战斗打击特效",
+        "Arduino 硬件交互与跨端控制联调"
+      ]
+    },
+    {
+      "name": "数字艺术与参数化交互",
+      "image": "/assets/site/service-03.webp",
+      "alt": "山茧参数化非遗交互系统界面",
+      "captions": [
+        "WebGL2 / Three.js 实时生成式艺术",
+        "非遗数字化展陈与离线客户端开发",
+        "交互界面设计与多媒体验证交付"
+      ]
+    },
+    {
+      "name": "商业平面与品牌包装",
+      "image": "/assets/site/service-04.webp",
+      "alt": "黄金小米商业礼盒包装设计",
+      "captions": [
+        "品牌主视觉 KV 与活动宣发全案",
+        "礼盒包装、文创周边与展墙延展",
+        "商业摄影布光、城市插画与印前完稿"
+      ]
+    }
   ],
   "gallery": {
-    "heading": "每个新项目，",
-    "headingMuted": "都是一次突破自我的机会",
+    "heading": "横跨维度与媒介，",
+    "headingMuted": "让每一次创作都清晰落地",
     "images": [
-      { "src": "/assets/orbit-1.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-2.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-3.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-4.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-5.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-6.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-7.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-8.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-9.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-10.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-11.webp", "alt": "作品图片" },
-      { "src": "/assets/orbit-12.webp", "alt": "作品图片" }
+      { "src": "/assets/site/orbit-01.webp", "alt": "荷花品牌宴会厅 3D 渲染" },
+      { "src": "/assets/site/orbit-02.webp", "alt": "鹅族重振荣光星际巡航" },
+      { "src": "/assets/site/orbit-03.webp", "alt": "惊蛰宋韵主界面" },
+      { "src": "/assets/site/orbit-04.webp", "alt": "星河庭水墨剑光特效" },
+      { "src": "/assets/site/orbit-05.webp", "alt": "山茧柞蚕丝绸交互展板" },
+      { "src": "/assets/site/orbit-06.webp", "alt": "黄金小米商业礼盒设计" },
+      { "src": "/assets/site/orbit-07.webp", "alt": "荷花荷粉音乐嘉年华主视觉" },
+      { "src": "/assets/site/orbit-08.webp", "alt": "暗牌扑克暗金实机界面" },
+      { "src": "/assets/site/orbit-09.webp", "alt": "手工掐丝珐琅眼镜雕塑" },
+      { "src": "/assets/site/orbit-10.webp", "alt": "金叶吉祥旗舰店空间渲染" },
+      { "src": "/assets/site/orbit-11.webp", "alt": "沈阳站西塔城市插画" },
+      { "src": "/assets/site/orbit-12.webp", "alt": "ArcaneRange 奥术法阵特效" }
     ]
   },
   "faq": [
-    { "q": "怎么开始合作？", "a": "很简单——发封邮件，或者用下面的表单，简单讲讲你的项目。我会在一天内回复，约一次简短的交流。" },
-    { "q": "你通常和谁合作？", "a": "主要是初创公司和产品团队，在意完成度、也愿意快速迭代的那种——从种子轮到成熟的全球品牌都有。" },
-    { "q": "你能兼顾设计和开发吗？", "a": "可以。我负责设计，也负责上线，这样细节不会在交接中丢失。" },
-    { "q": "项目通常需要多久？", "a": "大多数项目需要 4 到 8 周，具体看范围。做之前我们会一起确认时间线，不会有意外。" },
-    { "q": "收费方式是怎样的？", "a": "按项目报价，开始前把范围写清楚。长期合作也可以按月进行。" }
+    {
+      "q": "网页里的 720° 全景查看器是如何实现的？",
+      "a": "由 Blender Cycles 导出 2:1 等距圆柱投影全景图（4K/8K），经 WebP 多分辨率优化后接入本站自研 WebGL 球面光线投影引擎，零第三方外链依赖，支持小行星开场、场景热点漫游、双方案切换与手机陀螺仪。"
+    },
+    {
+      "q": "目前可以承接哪些类型的商业合作或项目？",
+      "a": "可承接品牌展厅与会展特装 3D 效果图/720° 全景制作、企业活动主视觉 KV 与包装平面设计、Unity 互动展示/VFX 特效原型，以及 WebGL/离线展陈交互系统开发。"
+    },
+    {
+      "q": "空间渲染与平面设计通常如何协作交付？",
+      "a": "沟通需求与尺寸规范 → 提供灰模动线/主视觉方向提案 → 材质灯光与细节精修 → 按需交付超清成图、720° 在线浏览链接、可印刷 CMYK 文件或工程源文件。"
+    },
+    {
+      "q": "站内展示的作品都是本人实际参与制作的吗？",
+      "a": "是的。本站全部 720° 全景、商业渲染、游戏、VFX、交互系统与平面/手作作品均整理自 2024–2026 年的真实项目与竞赛工程；其中联合创作作品（如《惊蛰》）均在详情页如实注明合作分工。"
+    }
   ],
   "contact": {
-    "heading": "想开始一个项目、合作或聊聊，这里是最好的起点",
-    "label": "联系我",
-    "text": "简单讲讲你正在做的事——我会在一天内回复。"
+    "heading": "有空间全景、游戏交互或商业视觉需求？欢迎直接聊聊",
+    "label": "联系古树",
+    "text": "填写项目简介即可一键生成邮件，或直接复制邮箱 / 拨打电话沟通合作与实习机会。"
   },
   "ring": [
-    "/assets/ring-1.webp",
-    "/assets/ring-2.webp",
-    "/assets/ring-3.webp",
-    "/assets/ring-4.webp",
-    "/assets/ring-5.webp",
-    "/assets/ring-6.webp",
-    "/assets/ring-7.webp"
+    "/assets/site/orbit-01.webp",
+    "/assets/site/orbit-02.webp",
+    "/assets/site/orbit-03.webp",
+    "/assets/site/orbit-04.webp",
+    "/assets/site/orbit-05.webp",
+    "/assets/site/orbit-06.webp",
+    "/assets/site/orbit-09.webp"
   ]
 }

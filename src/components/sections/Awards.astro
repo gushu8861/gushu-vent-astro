@@ -4,19 +4,19 @@ import ScrollWords from "../ScrollWords.astro";
 ---
 <section class="awards container" data-awards>
   <div class="awards-card">
-    <ScrollWords as="h2" class="h2 balance" text="奖项" />
+    <ScrollWords as="h2" class="h2 balance" text="项目与创作历程" />
     <div class="awards-rows">
       {site.awards.map((r, i) => (
         <>
           {i > 0 && <div class="divider" aria-hidden="true"></div>}
-          <div class="award-row" data-row={i}>
+          <a class="award-row" data-row={i} href={r.href || "/#archive"}>
             <p class="body award-year">{r.year}</p>
             <div class="award-right">
               <h4 class="h4 balance">{r.project}</h4>
               <p class="body muted">{r.award}</p>
             </div>
             <div class="award-preview"><img src={r.cover} alt={r.alt} loading="lazy" /></div>
-          </div>
+          </a>
         </>
       ))}
     </div>

@@ -9,7 +9,7 @@ interface Props {
 const { path } = Astro.props;
 const isCurrent = (href: string) => href === path;
 ---
-<header class="topbar" data-topbar>
+<header class:list={["topbar", { "is-solid": path !== "/" }]} data-topbar>
   <div class="topbar-bar container">
     <div class="topbar-logo">
       <a href="/" class="body" style="color: var(--white)">{site.name}</a>

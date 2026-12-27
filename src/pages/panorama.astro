@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import Topbar from "../components/Topbar.astro";
+import PanoramaViewer from "../components/PanoramaViewer.astro";
+import Contact from "../components/sections/Contact.astro";
+import Footer from "../components/sections/Footer.astro";
+import { PANORAMA_SCENES, PANORAMA_VENUES } from "../data/panoramas";
+import { site } from "../lib/site";
+---
+<Base
+  title={`720° 全景展厅 | ${site.name}`}
+  description="古树 3D 空间与 Blender 等距圆柱 720° 沉浸式全景展厅：含荷花品牌宴会厅三机位漫游、金叶吉祥与新中式 8K 商业体验馆及双方案实时比选。"
+>
+  <Topbar path="/panorama" />
+  <main class="pano-page">
+    <section class="pano-page-head container">
+      <div class="pano-page-kicker">
+        <span class="pano-kicker-dot" aria-hidden="true"></span>
+        <span>BLENDER CYCLES · EQUIRECTANGULAR 360°×180°</span>
+      </div>
+      <h1 class="h2 balance">720° 沉浸式全景展厅</h1>
+      <p class="body muted pano-page-lead">
+        收录 5 座真实商业与品牌空间的 11 组 4K / 8K 等距圆柱全景机位。支持类似 720 云的球面无畸变漫游、场景热点跳转、小行星开场视角、同位双配色切换与手机陀螺仪体验。
+      </p>
+    </section>
+
+    <section class="pano-page-stage container">
+      <PanoramaViewer
+        scenes={PANORAMA_SCENES}
+        venues={PANORAMA_VENUES}
+        initialSceneId="lotus-center"
+        readUrl={true}
+        showVenueBar={true}
+      />
+    </section>
+
+    <section class="pano-venues-grid container">
+      <div class="pano-section-bar">
+        <h2 class="h3">收录展馆与漫游说明</h2>
+        <p class="body muted">点击任意展馆卡片可直接切入对应 720° 全景机位</p>
+      </div>
+      <div class="venue-cards">
+        {PANORAMA_VENUES.map((v, idx) => {
+          const defScene = PANORAMA_SCENES.find((s) => s.id === v.defaultSceneId)!;
+          const count = PANORAMA_SCENES.filter((s) => s.venueId === v.id).length;
+          return (
+            <a class="venue-card" href={`/panorama?scene=${v.defaultSceneId}`}>
+              <div class="venue-card-media">
+                <img src={defScene.preview} alt={v.name} loading="lazy" />
+                <span class="venue-card-badge">{v.tag}</span>
+              </div>
+              <div class="venue-card-body">
+                <div class="venue-card-top">
+                  <span class="caption muted">0{idx + 1}</span>
+                  <span class="caption muted">{count} 个机位</span>
+                </div>
+                <h3 class="h4">{v.name}</h3>
+                <p class="body muted">{v.summary}</p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+</Base>

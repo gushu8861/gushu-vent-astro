@@ -11,18 +11,20 @@ import StoreCard from "../components/StoreCard.astro";
 interface Props {
   title?: string;
   description?: string;
+  preloadHero?: boolean;
 }
 const defaultTitle = `${site.name} | ${site.role}`;
 const {
   title = defaultTitle,
-  description = "产品与动效设计师，十年来把复杂的产品变成简单而鲜活的体验。精选作品、服务与奖项。",
+  description = "古树（2006年生，数字媒体艺术）个人作品集：涵盖 Blender 720° 展厅全景漫游、商业空间与会展渲染、Unity 独立游戏与 HDRP 实时 VFX、WebGL 非遗交互及品牌包装平面设计。",
+  preloadHero = false,
 } = Astro.props;
 const siteUrl = Astro.site?.toString().replace(/\/$/, "");
 const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).toString() : undefined;
 const ogImage = siteUrl ? `${siteUrl}/assets/og.jpg` : undefined;
-const year = site.year;
 ---
-<!doctype html><html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,7 +42,7 @@ const year = site.year;
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="image" href="/assets/hero-pace.webp" />
+    {preloadHero && <link rel="preload" as="image" href="/assets/works/lotus/hero.webp" />}
     <GoogleAnalytics />
   </head>
   <body>

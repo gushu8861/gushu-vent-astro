@@ -1,0 +1,34 @@
+---
+import PanoramaViewer from "../PanoramaViewer.astro";
+import Icon from "../Icon.astro";
+import { PANORAMA_SCENES, PANORAMA_VENUES } from "../../data/panoramas";
+import ScrollWords from "../ScrollWords.astro";
+---
+<section id="panorama-preview" class="pano-spotlight container">
+  <div class="pano-spot-head">
+    <div class="pano-spot-left">
+      <div class="pano-page-kicker">
+        <span class="pano-kicker-dot" aria-hidden="true"></span>
+        <span>INTERACTIVE 720° VIEWER · 仿 720 云网页内置全景</span>
+      </div>
+      <ScrollWords as="h2" class="h2 balance" text="720° 沉浸式空间全景" />
+    </div>
+    <div class="pano-spot-right">
+      <p class="body muted balance">
+        所有场景均由 Blender Cycles 导出 2:1 等距圆柱全景图（4K / 8K），直接在网页内拖拽环视、点击场景箭头跨机位漫游，或切换小行星视角与双配色方案。
+      </p>
+      <a class="pano-cta-btn" href="/panorama">
+        <span class="body-sb">打开完整 11 机位全景展厅</span>
+        <Icon name="arrow-up-right" size={18} stroke={2} />
+      </a>
+    </div>
+  </div>
+
+  <PanoramaViewer
+    scenes={PANORAMA_SCENES}
+    venues={PANORAMA_VENUES}
+    initialSceneId="lotus-center"
+    compact={true}
+    showVenueBar={true}
+  />
+</section>
