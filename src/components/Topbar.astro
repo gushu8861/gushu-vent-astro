@@ -12,8 +12,8 @@ const isCurrent = (href: string) => href === path;
 <header class:list={["topbar", { "is-solid": path !== "/" }]} data-topbar>
   <div class="topbar-bar container">
     <div class="topbar-logo">
-      <a href="/" class="body" style="color: var(--white)">{site.name}</a>
-      <p class="body muted">{site.role}</p>
+      <a href="/" class="body-sb topbar-brand-title">{site.brandTitle}</a>
+      <p class="caption muted topbar-brand-sub">{site.brandSubtitle}</p>
     </div>
     <nav class="topbar-links" aria-label="主导航">
       {site.nav.map((l) => <a class:list={["body-sb", { "is-current": isCurrent(l.href) }]} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>)}
