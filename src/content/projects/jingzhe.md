@@ -1,38 +1,38 @@
 ---
-title: 惊蛰 · 宋韵节气非遗
-category: 2026 计算机设计大赛作品
+title: 基于 Unity 的国风 3D 交互游戏
+category: Unity 3D · 宋韵写意渲染与 PBR 展柜
 order: 3
 featured: true
-role: 联合核心开发 · 场景与美术程序（与于冰澳合创）
+role: 联合核心开发 · 场景渲染与程序交互
 timeline: 2026.11 – 12
 year: "2026"
 tools:
   - Unity 2022.3
-  - 宋韵国风渲染
-  - 2.5D 螺钿全息珍卡
-  - PBR 非遗藏品展柜
-overview: 2026 中国大学生计算机设计大赛参赛作品（古树、于冰澳联合创作）。以二十四节气「惊蛰」三候物候流转为叙事主线，将东方宋韵山水画境、司雷唤雨仪式与传统螺钿工艺融入可游玩的 3D 交互叙事与「岁时博物匣」数字藏品系统。
-challenge: 传统文化题材游戏容易陷入「文字科普堆砌」或「视觉风格割裂」的困境，需要在有限的竞赛研发周期内，把节气物候变化、非遗器物考据、2.5D 螺钿炫彩质感与可交互游玩体验融为一体。
-solution: 建立统一的低饱和宋韵矿物色体系（青绿、黛蓝、胭脂桃与宣纸暖白），围绕「序幕司雷唤雨 → 一候桃始华 → 螺钿斗笠漫游 → 岁时博物匣 3D 藏品鉴赏」串联沉浸节奏；打造实时可旋转鉴赏的 PBR 非遗博物展柜与 2.5D 螺钿全息珍卡系统。
-results: 完成 Windows 独立可运行 Demo、2K 60fps 实机演示视频、12 页宋韵策展风答辩 PPT 及 5 份完整竞赛设计/文化考据与技术验收文档。
+  - 宋韵写意美术管线
+  - 2.5D 螺钿全息着色
+  - PBR 3D 器物展柜
+overview: 与搭档联合开发的国风 3D 文化交互游戏。围绕传统二十四节气物候流转构建沉浸式探索流程，将低饱和宋韵山水写意渲染、春雷降雨粒子模拟与可自由旋转鉴赏的 PBR 3D 器物展柜融为一体。
+challenge: 文化题材 3D 交互项目容易出现信息呈现割裂与材质失真问题，需要在紧凑周期内统筹场景写意光照、动态雨景氛围、2.5D 螺钿流光材质以及高精 3D 藏品检视系统的统一视觉品质。
+solution: 建立克制的矿物色票体系（青绿、黛蓝、胭脂与宣纸暖白），串联「动态雷雨气象演出 → 桃花林物候漫游 → 暗调 3D PBR 器物鉴赏展柜」核心体验链路，并针对不同交互节点优化镜头景深与 UI 信息层级。
+results: 完成 Windows 免安装独立运行版本、2K 60fps 实机演示视频及完整技术架构文档，实现跨设备零外网依赖稳定运行。
 cover: /assets/works/jingzhe/hero.webp
-coverAlt: 惊蛰宋韵山水主界面
-showcase: /assets/works/jingzhe/hat.webp
-showcaseAlt: 惊蛰成品螺钿斗笠在桃林中漫游
+coverAlt: 基于 Unity 的国风 3D 交互游戏宋韵场景主视图
+showcase: /assets/works/jingzhe/museum.webp
+showcaseAlt: 暗调美术馆风格 PBR 3D 器物交互展柜
 heroImage: /assets/works/jingzhe/hero.webp
-heroAlt: 惊蛰国风非遗互动游戏主视觉
+heroAlt: 基于 Unity 的国风 3D 交互游戏场景画面
 gallery:
-  - src: /assets/works/jingzhe/thunder.webp
-    alt: 惊蛰序幕司雷唤雨
-    caption: 序幕 · 司雷唤雨 — 春雷惊蛰时刻的雨丝粒子与古村氛围
-  - src: /assets/works/jingzhe/peach.webp
-    alt: 一候桃始华场景探索
-    caption: 一候 · 桃始华 — 春雨初霁后的漫山桃林与物候探索关卡
   - src: /assets/works/jingzhe/museum.webp
-    alt: 岁时博物匣 3D 藏品鉴赏界面
-    caption: 岁时博物匣 · 暗调美术馆式 3D PBR 非遗藏品交互展柜
+    alt: PBR 3D 器物交互展柜界面
+    caption: 3D 器物鉴赏系统 · 暗调暖光 PBR 材质表现与多角度交互检视
+  - src: /assets/works/jingzhe/thunder.webp
+    alt: 春雷降雨气象粒子演出
+    caption: 动态气象演出 · 体积雨丝粒子、闪电光照与古村夜景氛围
+  - src: /assets/works/jingzhe/peach.webp
+    alt: 国风桃林物候场景漫游
+    caption: 场景探索关卡 · 东方写意色彩体系与植被光影层次
   - src: /assets/works/jingzhe/hat.webp
-    alt: 成品螺钿斗笠漫游近景
-    caption: 非遗工艺落地 · 玩家佩戴亲手点缀的螺钿斗笠漫步桃园
+    alt: 螺钿工艺道具近景漫游
+    caption: 工艺材质表现 · 角色佩戴螺钿工艺器物的近景光照与纹理细节
 ---
-作品以「可游、可听、可藏」的方式重构二十四节气数字体验，在竞赛交付标准下同步打通了文化考据、美术统一性与跨机零依赖稳定运行。
+项目通过「场景叙事 + 实时气象氛围 + 3D 器物检视」三位一体结构，探索了 Unity 引擎下的东方美学写意渲染与文化数字化交互体验。

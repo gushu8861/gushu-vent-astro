@@ -1,6 +1,6 @@
 ---
-title: 山茧 · 柞蚕织造
-category: WebGL2 参数化非遗交互系统
+title: WebGL2 参数化织造交互系统
+category: WebGL2 GLSL · Three.js 实时生成艺术
 order: 5
 featured: true
 role: 独立视觉、交互与全栈图形开发
@@ -10,32 +10,32 @@ tools:
   - WebGL2 五层 GLSL Shader
   - Three.js & Postprocessing
   - React / TypeScript / Electron
-  - WIF 1.1 提花织机导出
-overview: 《山茧 · TUSSAH GENOME LOOM》是面向辽宁丹东、岫岩非遗柞蚕丝绸与满族纹样打造的参数化生成与沉浸式交互艺术系统（v3.0 展厅版）。将 300 年野放柞蚕纤维的天然竹节肌理与满族剪纸、刺绣母题转译为可实时编织、育种与 3D 展陈的「数字基因织机」。
-challenge: 如何在零外网、纯代码驱动的离线客户端内，同时呈现真实丝绸的各向异性光学光泽、湿绸毛细渗透染色、8 重对称盘金绣绘以及工业级提花点纸图直出，并让非专业观众在 30 秒内无需教程即能沉浸上手。
-solution: 经过 V1 → V2 → V3 三轮设计迭代，将界面收束为「一·破茧 → 二·化锦 → 三·登堂」三幕长卷：单一 WebGL2 着色器完成 SDF 母题、对称构成、工艺变形、织造竹节与丝光五层渲染；在 Three.js 展厅中构建《五幕垂纱》背光光影装置，并支持 4K PNG、SVG、离线 QR 钤印卡及工业 WIF 1.1 / 24 位 BMP 意匠图一键导出。
-results: 交付 100% 离线运行的 Windows 独立桌面端应用与 Web 版、54 款馆藏纹样基因库、6 张高清展陈展板、85 秒原创五声配乐演示视频与完整答辩交付体系。
-cover: /assets/works/tussah/hero.webp
-coverAlt: 山茧柞蚕丝绸参数化交互系统主展板
-showcase: /assets/works/tussah/interface.webp
-showcaseAlt: 山茧实时织造工坊与参数交互界面
-heroImage: /assets/works/tussah/hero.webp
-heroAlt: 山茧参数化非遗交互主视觉
+  - WIF 1.1 提花织机数据直出
+overview: 基于 WebGL2 与 Three.js 独立研发的参数化丝绸纹样生成与 3D 展陈交互系统。将传统柞蚕丝绸的天然竹节纤维光学特征与非遗几何母题转化为 29 维参数化基因空间，实现零外网依赖的实时编织、对称绘制与工业级提花文件直出。
+challenge: 需在纯代码离线运行环境内，同时实现丝绸表面的各向异性光泽模拟、湿绸毛细渗透动态染色、8 重实时对称绘制、3D 垂纱物理展厅，并打通面向真实电子提花织机的标准数据导出格式。
+solution: 经过三轮交互减法重构，建立「引导生成 → 参数工坊与实时育种 → Three.js 3D 垂纱光影展厅」三幕体验；单一 WebGL2 管线完成 SDF 母题、对称构成、工艺变形、织造竹节与丝光五层着色，集成 4.5× 微距检视、离线 QR 基因码与 WIF 1.1 / 24 位 BMP 意匠图导出。
+results: 交付 100% 离线运行的 Windows 独立桌面客户端与 Web 版本、54 组馆藏参数标本库及全套展陈视觉系统。
+cover: /assets/works/tussah/interface.webp
+coverAlt: WebGL2 参数化织造交互系统实时界面
+showcase: /assets/works/tussah/application.webp
+showcaseAlt: Three.js 丝绸材质物理仿真与实体衍生展示
+heroImage: /assets/works/tussah/interface.webp
+heroAlt: WebGL2 参数化织造交互系统主视觉
 gallery:
   - src: /assets/works/tussah/interface.webp
-    alt: 山茧交互界面与八重盘金绣
-    caption: 实时交互工坊 · 29 维基因空间、四季轮盘、4.5× 微距镜与 8× 对称盘金笔
+    alt: WebGL2 实时参数化织造工坊界面
+    caption: 实时参数工坊 · 29 维纹样基因控制、四季色轮、4.5× 微距镜与 8× 对称绘制
   - src: /assets/works/tussah/atlas.webp
-    alt: 山茧馆藏纹样图谱标本
-    caption: 藏珍阁 54 款纹样基因图谱 · 满族剪纸、盘长绣与柞蚕眼斑转译
+    alt: 54 组参数化丝绸纹样基因图谱
+    caption: 生成式纹样图谱 · 基于 SDF 与对称算法衍生的 54 组传统纹样数字标本
   - src: /assets/works/tussah/application.webp
-    alt: 山茧文创衍生品与实体落地效果
-    caption: 实体落地应用 · 丝巾、礼盒包装与展厅垂幔的暗奢质感延展
+    alt: Three.js 3D 垂纱装置与实体衍生表现
+    caption: 3D 展陈与实体落地 · Three.js 丝绸垂幔光影装置及周边包装延展
   - src: /assets/works/tussah/architecture.webp
-    alt: 山茧技术架构与五层着色器管线
-    caption: 系统架构 · WebGL2 五层着色器管线与 WIF 1.1 提花织机工业对接
+    alt: WebGL2 五层着色器技术架构图
+    caption: 底层图形管线 · WebGL2 五层实时着色架构与 WIF 1.1 提花织机对接链路
   - src: /assets/works/tussah/research.webp
-    alt: 辽宁柞蚕地域文化与色彩体系调研
-    caption: 地域文化调研 · 锁定 7 枚来自柞林与柞蚕丝的 OKLCH 感知均匀色票
+    alt: 丝绸纤维光学与 OKLCH 色彩体系研究
+    caption: 色彩与材质研究 · 基于 OKLCH 感知均匀空间构建的东方丝绸色票体系
 ---
-从文化考据、色票建构到 GLSL 图形学底层编写，《山茧》探索了「**非遗传统工艺 × 生成式交互艺术 × 现代纺织工业直出**」的完整可能。
+系统探索了「**WebGL2 底层着色器 × 传统工艺参数化建模 × 现代纺织工业数据直出**」的完整创意技术闭环。

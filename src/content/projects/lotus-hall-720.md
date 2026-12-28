@@ -44,8 +44,5 @@ gallery:
   - src: /assets/works/lotus/brand-wall.webp
     alt: 荷润华章品牌形象展示墙
     caption: 品牌文化形象墙 · 「荷润华章 花映人间」暖石陈列
-  - src: /assets/works/lotus/sculpt-install.webp
-    alt: 暗调水境白荷雕塑装置
-    caption: 暗调水境概念装置 · 发光白荷雕塑与书法光屏
 ---
 本项目将传统的静态效果图升级为「**多机位 720° 交互漫游 + 节点广角大片**」的立体呈现模式：客户既可以在主视角一眼看到空间气势，也能在网页内直接像 720 云一样拖拽环视、点击场景箭头在入口、大厅与舞台间自由穿梭。

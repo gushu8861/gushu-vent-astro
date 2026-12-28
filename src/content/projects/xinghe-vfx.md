@@ -1,6 +1,6 @@
 ---
-title: 星河庭 · 玄月 VFX
-category: Unity HDRP 14 实时视觉特效
+title: Unity HDRP 实时视觉特效
+category: HDRP 14 · HLSL 自定义着色器与粒子演出
 order: 4
 featured: true
 role: 特效技术美术 (TA) · HLSL Shader 开发
@@ -10,35 +10,35 @@ tools:
   - Unity 2022.3 HDRP 14
   - 12 套自定义 HLSL Shader
   - HDRP CustomPass 后处理
-  - VFX Graph & 粒子系统
-overview: 基于 Unity 2022.3 HDRP 14 渲染管线打造的双境东方武侠实时战斗特效展示《星河庭 · 玄月》，并同步收录奥术竞技场特效作品《ArcaneRange》。探索在实时帧率下融合水墨韵味、星辰粒子与动作打击感（Hit Feel）的工业级 VFX 管线。
-challenge: 在高动态范围 HDRP 管线中，水墨材质极易因曝光与泛光失去浓淡笔触层次；同时多技能连携需要兼顾「素月墨境」与「周天星河」两套领域环境无缝切换、全屏冲击帧（Impact Frame）及运行时网格切割。
-solution: 自主编写 12 套 HDRP HLSL Shader（涵盖水墨刀光拖尾、玄墨 Verlet 飘带、星盘法阵、水面反射、天穹漩涡与 CustomPass 屏幕裂纹/黑白冲击帧），结合 18 米程序化水墨游龙、36 柄贝塞尔齐射飞剑阵与实时竹林平面切割，实现 2K 180fps 录制级实机表现。
-results: 完整构建可实时操作与自动导演演示的双境 HDRP 工程及《ArcaneRange》奥术法阵演示包，配套 2K60/180fps 实机录屏与技术交接文档，代码归档于 GitHub 私有仓库。
+  - VFX Graph & 程序化网格
+overview: 基于 Unity 2022.3 HDRP 14 渲染管线打造的高帧率实时战斗视觉特效体系，同步涵盖东方水墨/星轨双领域剑术特效与几何法阵能量爆发演示。聚焦实时帧率下的 Shader 定制、空间打击感与镜头演出节奏。
+challenge: 在高动态范围 HDRP 管线中，水墨笔触材质极易因 HDR 泛光与色调映射失去浓淡层次；同时多技能连携要求在双套光照领域之间实时切换，并兼顾全屏冲击帧后处理与运行时网格切割的性能开销。
+solution: 自主编写 12 套 HDRP HLSL Shader（涵盖剑骨实时采样刀光拖尾、Verlet 物理飘带、星盘法阵、水面反射、天穹漩涡与 CustomPass 屏幕裂纹/高反差冲击帧），结合 18 米程序化龙形轨迹、36 单位贝塞尔齐射飞剑阵列及实时网格切割，实现 2K 高帧率实机渲染。
+results: 沉淀完整的 HDRP 14 实时特效工程、可复用 HLSL 着色器库、自动镜头导演系统与 2K 高帧率实机录屏展示。
 cover: /assets/works/vfx/hero.webp
-coverAlt: 星河庭素月墨境实时水墨刀光特效
+coverAlt: Unity HDRP 14 水墨剑术实时刀光视觉特效
 showcase: /assets/works/vfx/swords.webp
-showcaseAlt: 星河庭周天星河卅六飞剑阵列
+showcaseAlt: Unity HDRP 36 单位飞剑阵列粒子与法阵光效
 heroImage: /assets/works/vfx/hero.webp
-heroAlt: 星河庭实时视觉特效主视觉
+heroAlt: Unity HDRP 实时视觉特效实机画面
 gallery:
   - src: /assets/works/vfx/swords.webp
-    alt: 卅六星剑阵实机特效
-    caption: 周天星河领域 · 36 柄飞剑星阵孔雀开屏与金紫泛光
+    alt: 36 单位飞剑阵列与星盘法阵特效
+    caption: 群体粒子与阵列编排 · 36 单位贝塞尔齐射轨迹与金紫 HDR 泛光
   - src: /assets/works/vfx/dragon.webp
-    alt: 程序化水墨游龙特效
-    caption: 素月墨境 · 18 米 3D 程序化水墨游龙盘旋庭院
+    alt: 程序化 3D 水墨龙形粒子轨迹
+    caption: 程序化网格驱动 · 18 米 3D 实时水墨动态轨迹与空间体积光效
   - src: /assets/works/vfx/courtyard.webp
-    alt: 星河庭月夜雨巷 HDRP 环境
-    caption: HDRP 14 月夜庭院场景 · 湿滑青石水面反射与体积雾氛围
+    alt: Unity HDRP 月夜庭院湿滑路面环境渲染
+    caption: HDRP 14 环境管线 · 湿滑石面镜面反射、暖光灯笼与体积雾照明
   - src: /assets/works/vfx/ultimate.webp
-    alt: 玄月绝式大招冲击帧
-    caption: HDRP CustomPass 屏幕后处理 · 绝式斩屏裂纹与高反差冲击帧
+    alt: HDRP CustomPass 全屏斩击冲击帧
+    caption: HDRP CustomPass 后处理 · 全屏斩击裂纹与高反差打击冲击帧
   - src: /assets/works/vfx/arcane-burst.webp
-    alt: ArcaneRange 奥术法阵爆发特效
-    caption: 姊妹项目《ArcaneRange》· 多层旋转奥术符文阵与能量爆发
+    alt: 多层几何符文法阵能量爆发特效
+    caption: 法阵着色器体系 · 多层 UV 旋转几何符文与范围能量爆发演出
   - src: /assets/works/vfx/arcane-beam.webp
-    alt: ArcaneRange 冰蓝星束定向发射特效
-    caption: 姊妹项目《ArcaneRange》· 冰蓝星轨定向射线与地面残余粒子
+    alt: 定向能量光束与地面残余粒子特效
+    caption: 定向光束特效 · 高能射线着色器、空间扭曲与地面余烬粒子
 ---
-作品涵盖 **Shader 编写、程序化网格生成（刀光/游龙/切片）、镜头震动与分层顿帧（Hitstop）**，系统性展示了实时渲染管线下的技术美术与视效演出能力。
+作品系统覆盖 **HLSL 着色器编写、程序化网格生成、CustomPass 屏幕后处理与分层顿帧打击感**，呈现游戏与互动影像领域的实时技术美术能力。

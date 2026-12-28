@@ -2,7 +2,7 @@
   "name": "古树",
   "wordmark": "GUSHU · 古树",
   "role": "数字媒体 · 空间全景 · 游戏与视觉设计",
-  "tagline": "横跨 Blender 720° 空间全景、Unity 实时游戏特效、WebGL 参数化交互与商业品牌视觉——把想象力做成可漫游、可交互、可落地的数字体验。",
+  "tagline": "横跨 Blender 720° 空间全景、Unity 实时游戏特效、WebGL 参数化交互与商业品牌视觉——把创意做成可漫游、可交互、可落地的数字体验。",
   "email": "gushugushu91@gmail.com",
   "phone": { "label": "电话：18633938861", "href": "tel:18633938861" },
   "year": "2026",
@@ -25,65 +25,65 @@
   ],
   "about": {
     "statement": "在三维空间、实时引擎与平面美学的交汇处创作，让每一件作品都兼具视觉张力与落地完成度",
-    "bio": "你好，我是古树，2006 年生，现就读于沈阳航空航天大学数字媒体艺术专业（数媒 2401）。2024 至 2026 年间，持续在商业空间 3D 表现与 Blender 720° 全景漫游、Unity 独立游戏与 HDRP 实时特效、WebGL 参数化交互以及企业品牌平面包装之间跨界实践。",
+    "bio": "你好，我是古树，现就读于沈阳航空航天大学数字媒体艺术专业。长期在商业空间 3D 表现与 Blender 720° 全景漫游、Unity 3D 游戏与 HDRP 实时视觉特效、WebGL2 参数化交互以及商业品牌包装之间跨界实践。",
     "contactLead": "欢迎商业项目外包、空间全景制作、游戏/交互合作或实习沟通，联系邮箱",
     "contactTail": "或直接致电详聊。"
   },
   "awards": [
     {
-      "project": "《惊蛰》· 宋韵节气非遗互动游戏",
-      "award": "2026 中国大学生计算机设计大赛参赛作品（联合核心开发）",
+      "project": "基于 Unity 的国风 3D 交互游戏",
+      "award": "宋韵写意场景渲染 · 动态气象粒子 · PBR 3D 器物展柜（联合开发）",
       "year": "2026.12",
       "cover": "/assets/works/jingzhe/hero.webp",
-      "alt": "惊蛰宋韵主界面",
+      "alt": "基于 Unity 的国风 3D 交互游戏主视图",
       "href": "/projects/jingzhe"
     },
     {
-      "project": "《山茧》· 柞蚕丝绸参数化织造交互系统",
-      "award": "WebGL2 五层着色器 · Three.js 五幕垂纱 · 独立离线桌面端",
+      "project": "WebGL2 参数化织造交互系统",
+      "award": "五层 GLSL 着色器 · Three.js 3D 垂纱展厅 · WIF 1.1 提花直出",
       "year": "2026.12",
-      "cover": "/assets/works/tussah/hero.webp",
-      "alt": "山茧柞蚕丝绸交互系统",
+      "cover": "/assets/works/tussah/interface.webp",
+      "alt": "WebGL2 参数化织造交互系统界面",
       "href": "/projects/tussah-loom"
     },
     {
-      "project": "《星河庭 · 玄月》& ArcaneRange 实时 VFX",
-      "award": "Unity HDRP 14 双境武侠特效 · 12 套自定义 HLSL Shader",
+      "project": "Unity HDRP 实时战斗视觉特效",
+      "award": "HDRP 14 · 12 套自定义 HLSL Shader · CustomPass 屏幕后处理",
       "year": "2026.12",
       "cover": "/assets/works/vfx/hero.webp",
-      "alt": "星河庭水墨剑术实时特效",
+      "alt": "Unity HDRP 实时战斗视觉特效",
       "href": "/projects/xinghe-vfx"
     },
     {
-      "project": "《鹅族：重振荣光》· 3D 太空飞行战斗游戏",
-      "award": "Unity URP 自研 360° 球面重力战斗、星际跃迁与全息卡包构筑",
+      "project": "基于 Unity 制作的 3D 肉鸽游戏",
+      "award": "Unity URP · 360° 球面重力控制 · 跨星球飞行与 3D 镭射卡包构筑",
       "year": "2026.11",
       "cover": "/assets/works/goose/hero.webp",
-      "alt": "鹅族重振荣光实时 3D 主界面",
+      "alt": "基于 Unity 制作的 3D 肉鸽游戏实机画面",
       "href": "/projects/goose-glory"
     },
     {
-      "project": "黄金小米品牌包装 & 暗牌扑克软硬件游戏",
-      "award": "7.6K 商业礼盒视觉全案 / Arduino × Processing × Unity 跨端交互",
+      "project": "商业品牌包装全案 & Arduino × Unity 跨端游戏",
+      "award": "7.6K 农产品暗奢礼盒视觉 / 串口 + UDP 软硬件联动 3D 策略交互",
       "year": "2026.10",
       "cover": "/assets/works/brand/millet-box.webp",
-      "alt": "黄金小米商业礼盒视觉",
+      "alt": "商业品牌礼盒包装视觉",
       "href": "/projects/brand-visuals"
     },
     {
-      "project": "荷花品牌 720° 宴会展厅 & 企业会展特装渲染",
-      "award": "荷花样板厅/宴会厅 3 机位全景 · 乐凯/中交/中国节能特装渲染",
+      "project": "荷花展厅 720° 全景 & 企业会展特装渲染",
+      "award": "荷花宴会厅 3 机位全景漫游 · 乐凯/中交/中国节能特装空间渲染",
       "year": "2026.07–08",
       "cover": "/assets/works/lotus/banquet-wide.webp",
       "alt": "荷花品牌沉浸式森林宴会厅渲染",
       "href": "/projects/lotus-hall-720"
     },
     {
-      "project": "城市插画 · 暗调商业摄影与平面视觉积累",
-      "award": "沈阳站西塔插画海报、人头马 V.S.O.P 影棚商业摄影与早期品牌平面",
+      "project": "城市建筑插画 · 商业布光摄影与平面积累",
+      "award": "城市地标建筑线条海报、影棚商业布光摄影与品牌平面视觉延展",
       "year": "2025",
       "cover": "/assets/works/brand/shenyang-illus.webp",
-      "alt": "沈阳站西塔城市插画海报",
+      "alt": "城市建筑线条插画海报",
       "href": "/projects/brand-visuals"
     }
   ],
@@ -100,24 +100,24 @@
       "description": "无论是 Unity HDRP 刀光粒子还是 360° 球面重力飞行，都把画面张力与操作手感的反馈闭环放在首位。",
       "icon": "sparkles",
       "image": "/assets/site/principle-2.webp",
-      "alt": "星河庭卅六飞剑实时特效"
+      "alt": "Unity HDRP 实时场景光照氛围"
     },
     {
       "title": "文化转译与系统化表达",
-      "description": "从辽宁非遗柞蚕丝绸到宋韵节气与新中式商业品牌，提炼传统器物与纹样的当代秩序，拒绝浮于表面的元素堆砌。",
+      "description": "从参数化丝绸织造、东方写意场景到新中式商业品牌，提炼传统器物与纹样的当代秩序，拒绝浮于表面的元素堆砌。",
       "icon": "compass",
       "image": "/assets/site/principle-3.webp",
-      "alt": "山茧非遗参数化视觉"
+      "alt": "Three.js 3D 丝绸材质物理仿真"
     },
     {
       "title": "全链路交付与工程落地",
       "description": "兼顾视觉美感与落地规范——上至印前 CMYK、展厅结构，下至 WebGL 帧率与独立安装包，让方案真正可运行、可交付。",
       "icon": "smile",
       "image": "/assets/site/principle-4.webp",
-      "alt": "黄金小米东方美学商业静物"
+      "alt": "暗奢商业静物与礼盒包装质感"
     }
   ],
-  "ticker": "720° 全景漫游 · BLENDER 空间渲染 · UNITY 游戏与 VFX · WEBGL 交互艺术 · 商业品牌与包装 · ",
+  "ticker": "720° 全景漫游 · BLENDER 空间渲染 · UNITY 3D 与 HDRP VFX · WEBGL2 参数化交互 · 商业品牌包装 · ",
   "services": [
     {
       "name": "3D 空间与 720° 全景",
@@ -130,33 +130,33 @@
       ]
     },
     {
-      "name": "独立游戏与实时 VFX",
+      "name": "Unity 3D 与实时 VFX",
       "image": "/assets/site/service-02.webp",
-      "alt": "Unity HDRP 星河庭实时战斗特效",
+      "alt": "Unity HDRP 实时战斗视觉特效",
       "captions": [
-        "Unity URP / HDRP 游戏原型与玩法系统",
-        "HLSL 自定义着色器与战斗打击特效",
-        "Arduino 硬件交互与跨端控制联调"
+        "Unity URP / HDRP 3D 游戏与玩法原型",
+        "HLSL 自定义着色器与实时战斗特效",
+        "Arduino 软硬件串口/UDP 跨端联调"
       ]
     },
     {
-      "name": "数字艺术与参数化交互",
+      "name": "WebGL 与参数化交互",
       "image": "/assets/site/service-03.webp",
-      "alt": "山茧参数化非遗交互系统界面",
+      "alt": "WebGL2 参数化织造交互系统界面",
       "captions": [
-        "WebGL2 / Three.js 实时生成式艺术",
-        "非遗数字化展陈与离线客户端开发",
-        "交互界面设计与多媒体验证交付"
+        "WebGL2 / Three.js 实时生成式图形",
+        "数字展陈交互与离线桌面客户端开发",
+        "界面系统设计与多端渲染性能优化"
       ]
     },
     {
       "name": "商业平面与品牌包装",
       "image": "/assets/site/service-04.webp",
-      "alt": "黄金小米商业礼盒包装设计",
+      "alt": "商业品牌礼盒包装设计",
       "captions": [
         "品牌主视觉 KV 与活动宣发全案",
-        "礼盒包装、文创周边与展墙延展",
-        "商业摄影布光、城市插画与印前完稿"
+        "高端礼盒包装、文创周边与展墙延展",
+        "商业摄影布光、插画与印前完稿规范"
       ]
     }
   ],
@@ -165,27 +165,27 @@
     "headingMuted": "让每一次创作都清晰落地",
     "images": [
       { "src": "/assets/site/orbit-01.webp", "alt": "荷花品牌宴会厅 3D 渲染" },
-      { "src": "/assets/site/orbit-02.webp", "alt": "鹅族重振荣光星际巡航" },
-      { "src": "/assets/site/orbit-03.webp", "alt": "惊蛰宋韵主界面" },
-      { "src": "/assets/site/orbit-04.webp", "alt": "星河庭水墨剑光特效" },
-      { "src": "/assets/site/orbit-05.webp", "alt": "山茧柞蚕丝绸交互展板" },
-      { "src": "/assets/site/orbit-06.webp", "alt": "黄金小米商业礼盒设计" },
-      { "src": "/assets/site/orbit-07.webp", "alt": "荷花荷粉音乐嘉年华主视觉" },
-      { "src": "/assets/site/orbit-08.webp", "alt": "暗牌扑克暗金实机界面" },
-      { "src": "/assets/site/orbit-09.webp", "alt": "手工掐丝珐琅眼镜雕塑" },
-      { "src": "/assets/site/orbit-10.webp", "alt": "金叶吉祥旗舰店空间渲染" },
-      { "src": "/assets/site/orbit-11.webp", "alt": "沈阳站西塔城市插画" },
-      { "src": "/assets/site/orbit-12.webp", "alt": "ArcaneRange 奥术法阵特效" }
+      { "src": "/assets/site/orbit-02.webp", "alt": "Unity 3D 星际航道飞行实机" },
+      { "src": "/assets/site/orbit-03.webp", "alt": "Unity 国风 3D 场景交互界面" },
+      { "src": "/assets/site/orbit-04.webp", "alt": "Unity HDRP 实时刀光视觉特效" },
+      { "src": "/assets/site/orbit-05.webp", "alt": "WebGL2 参数化织造工坊界面" },
+      { "src": "/assets/site/orbit-06.webp", "alt": "高端农产品商业礼盒包装" },
+      { "src": "/assets/site/orbit-07.webp", "alt": "荷花品牌活动主视觉 KV" },
+      { "src": "/assets/site/orbit-08.webp", "alt": "Arduino 与 Unity 跨端 3D 策略桌面" },
+      { "src": "/assets/site/orbit-09.webp", "alt": "手工掐丝珐琅金属雕塑工艺" },
+      { "src": "/assets/site/orbit-10.webp", "alt": "商业零售旗舰店空间渲染" },
+      { "src": "/assets/site/orbit-11.webp", "alt": "城市建筑线条插画海报" },
+      { "src": "/assets/site/orbit-12.webp", "alt": "Unity 多层法阵粒子特效" }
     ]
   },
   "faq": [
     {
       "q": "网页里的 720° 全景查看器是如何实现的？",
-      "a": "由 Blender Cycles 导出 2:1 等距圆柱投影全景图（4K/8K），经 WebP 多分辨率优化后接入本站自研 WebGL 球面光线投影引擎，零第三方外链依赖，支持小行星开场、场景热点漫游、双方案切换与手机陀螺仪。"
+      "a": "由 Blender Cycles 导出 2:1 等距圆柱投影全景图（4K/8K），经 WebP 多分辨率优化后接入本站自研 WebGL 球面光线投影引擎，零第三方外链依赖，支持小行星视角、场景热点漫游、双方案切换与手机陀螺仪。"
     },
     {
       "q": "目前可以承接哪些类型的商业合作或项目？",
-      "a": "可承接品牌展厅与会展特装 3D 效果图/720° 全景制作、企业活动主视觉 KV 与包装平面设计、Unity 互动展示/VFX 特效原型，以及 WebGL/离线展陈交互系统开发。"
+      "a": "可承接品牌展厅与会展特装 3D 效果图/720° 全景制作、企业活动主视觉 KV 与包装平面设计、Unity 3D 互动原型与 HDRP 特效制作，以及 WebGL 展陈交互系统开发。"
     },
     {
       "q": "空间渲染与平面设计通常如何协作交付？",
@@ -193,7 +193,7 @@
     },
     {
       "q": "站内展示的作品都是本人实际参与制作的吗？",
-      "a": "是的。本站全部 720° 全景、商业渲染、游戏、VFX、交互系统与平面/手作作品均整理自 2024–2026 年的真实项目与竞赛工程；其中联合创作作品（如《惊蛰》）均在详情页如实注明合作分工。"
+      "a": "是的。本站全部 720° 全景、商业渲染、Unity 游戏与实时特效、WebGL 交互系统及平面/手作作品均整理自 2025–2026 年的真实项目工程；联合创作项目均在对应详情页注明分工。"
     }
   ],
   "contact": {

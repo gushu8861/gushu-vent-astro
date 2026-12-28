@@ -302,9 +302,9 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .pc-overlay { transform: translate3d(0, calc(var(--i) * var(--sp) * 1vh), 0); will-change: transform; }
 .pc-ref-link { pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; color: inherit; cursor: pointer; }
 .pc-cat { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: #E6E6E6; transition-delay: 0.05s; }
-.pc-title { margin: 0; font-family: var(--font); font-weight: 600; letter-spacing: 0.01em; line-height: 1.18; font-size: clamp(36px, 6.2vw, 88px); color: #fff; max-width: 90vw; text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45); }
-@media (min-width: 810px) and (max-width: 1199px) { .pc-title { line-height: 1.15; } }
-@media (max-width: 759px) { .pc-title { font-size: clamp(28px, 8.2vw, 44px); } }
+.pc-title { margin: 0; font-family: var(--font); font-weight: 600; letter-spacing: 0.015em; line-height: 1.2; font-size: clamp(30px, 5vw, 72px); color: #fff; max-width: min(880px, 88vw); text-wrap: balance; text-shadow: 0 8px 36px rgba(0, 0, 0, 0.55); }
+@media (min-width: 810px) and (max-width: 1199px) { .pc-title { line-height: 1.2; } }
+@media (max-width: 759px) { .pc-title { font-size: clamp(26px, 7.4vw, 40px); } }
 .pc-ref-btn { display: flex; align-items: center; justify-content: center; width: 66px; height: 66px; border-radius: 100px; background: #121212; border: 1px solid rgba(255,255,255,0.14); color: #fff; }
 .pc-bar { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 3px; pointer-events: auto; }
 @media (max-width: 599px) { .pc-bar { display: none; } }
