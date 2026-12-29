@@ -68,15 +68,58 @@ const activeScene = scenes.find((s) => s.id === initialSceneId) ?? scenes[0];
         <p class="pano-scene-spec" data-pano-spec>{activeScene?.sourceSpec}</p>
       </div>
 
-      <!-- Compass Indicator -->
-      <div class="pano-compass" aria-hidden="true" title="当前水平朝向">
-        <div class="pano-compass-ring">
-          <span class="pano-compass-n">N</span>
-          <span class="pano-compass-needle" data-pano-compass-needle></span>
+      <!-- Pro Utility Bar + Radar Compass -->
+      <div class="pano-hud-right">
+        <div class="pano-pro-bar" role="toolbar" aria-label="高级全景工具">
+          <button type="button" class="pano-pro-btn" data-pano-tour aria-pressed="false" title="全馆自动巡游导览（每 12 秒切换机位）">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>巡游</span>
+          </button>
+          <button type="button" class="pano-pro-btn" data-pano-tune aria-pressed="false" title="实时曝光与视场角微调">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+            <span>调光</span>
+          </button>
+          <button type="button" class="pano-pro-btn" data-pano-snapshot title="导出当前视角高清 PNG 截图">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            <span>截图</span>
+          </button>
+          <button type="button" class="pano-pro-btn" data-pano-share title="复制当前精准视角深链接">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>分享视角</span>
+          </button>
         </div>
-        <span class="pano-compass-deg" data-pano-compass-deg>0°</span>
+
+        <div class="pano-compass" aria-hidden="true" title="当前水平朝向与视场角雷达">
+          <div class="pano-compass-ring">
+            <svg class="pano-radar-svg" viewBox="0 0 40 40" aria-hidden="true">
+              <path class="pano-radar-cone" data-pano-radar-cone d="M20,20 L10,5 A18,18 0 0,1 30,5 Z" />
+            </svg>
+            <span class="pano-compass-n">N</span>
+            <span class="pano-compass-needle" data-pano-compass-needle></span>
+          </div>
+          <span class="pano-compass-deg" data-pano-compass-deg>0°</span>
+        </div>
       </div>
     </div>
+
+    <!-- Exposure & FOV Live Tuning Panel -->
+    <div class="pano-tune-panel" data-pano-tune-panel aria-hidden="true" role="dialog" aria-label="实时曝光与视场角调节">
+      <div class="pano-tune-head">
+        <span>画面实时调参</span>
+        <span class="caption muted">WebGL2</span>
+      </div>
+      <label class="pano-tune-row">
+        <span><span>画面曝光</span><strong data-pano-exposure-val>1.00×</strong></span>
+        <input type="range" min="0.65" max="1.45" step="0.02" value="1" data-pano-exposure />
+      </label>
+      <label class="pano-tune-row">
+        <span><span>镜头视场角 FOV</span><strong data-pano-fov-val>75°</strong></span>
+        <input type="range" min="36" max="108" step="1" value="75" data-pano-fov />
+      </label>
+    </div>
+
+    <!-- Pro Action Toast -->
+    <div class="pano-toast" data-pano-toast role="status" aria-live="polite"></div>
 
     <!-- Right 720yun Control Dock -->
     <div class="pano-controls" role="toolbar" aria-label="全景控制栏">

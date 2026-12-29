@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import Topbar from "../components/Topbar.astro";
+import Footer from "../components/sections/Footer.astro";
+import Icon from "../components/Icon.astro";
+import { getProjects, site } from "../lib/site";
+import { RESUME_DATA } from "../data/showreel";
+
+const projects = await getProjects();
+---
+<Base
+  title={`能力矩阵与个人简历 | ${site.name}`}
+  description="古树交互式技术能力矩阵、核心工程项目履历与一键打印/导出 PDF 个人简历。"
+>
+  <Topbar path="/resume" />
+  <main class="resume-page container">
+    <section class="resume-hero">
+      <div class="resume-hero-left">
+        <div class="pano-page-kicker">
+          <span class="pano-kicker-dot" aria-hidden="true"></span>
+          <span>CREATIVE TECHNOLOGIST · RESUME &amp; CAPABILITY MATRIX</span>
+        </div>
+        <h1 class="h2">{site.name} · 交互式个人简历</h1>
+        <p class="body">{RESUME_DATA.headline}</p>
+        <p class="body muted resume-summary">{RESUME_DATA.summary}</p>
+      </div>
+      <div class="resume-hero-actions no-print">
+        <button type="button" class="pano-cta-btn" data-resume-print>
+          <span class="body-sb">打印 / 导出 PDF 简历</span>
+          <Icon name="arrow-up-right" size={16} stroke={2} />
+        </button>
+        <button type="button" class="contact-copy-btn" data-copy-email={site.email}>
+          <span data-copy-label>复制邮箱：{site.email}</span>
+        </button>
+        <a class="hero-pill" href={site.phone.href}>{site.phone.label}</a>
+      </div>
+    </section>
+
+    <section class="resume-metrics" data-gsap-stagger>
+      {RESUME_DATA.metrics.map((m) => (
+        <div class="resume-metric-card">
+          <span class="resume-metric-val">{m.value}</span>
+          <span class="caption muted">{m.label}</span>
+        </div>
+      ))}
+    </section>
+
+    <section class="resume-section">
+      <h2 class="h3">核心技术栈与能力矩阵</h2>
+      <div class="resume-skills-grid" data-gsap-stagger>
+        {RESUME_DATA.skills.map((sk) => (
+          <div class="resume-card">
+            <div class="resume-skill-head">
+              <h3 class="h4">{sk.group}</h3>
+              <span class="caption">{sk.level}%</span>
+            </div>
+            <div class="resume-bar-track">
+              <div class="resume-bar-fill" style={`width: ${sk.level}%`} data-skill-fill={`${sk.level}%`}></div>
+            </div>
+            <div class="resume-chips">
+              {sk.items.map((it) => <span class="project-tool-chip">{it}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="h3">工程与工具自研亮点</h2>
+      <div class="resume-eng-grid" data-gsap-stagger>
+        {RESUME_DATA.engineeringHighlights.map((eg) => (
+          <article class="resume-card">
+            <h3 class="h4">{eg.title}</h3>
+            <p class="caption" style="color: var(--accent)">{eg.stack}</p>
+            <p class="body muted">{eg.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <div class="resume-sec-bar">
+        <h2 class="h3">代表落地项目清单（2025 – 2026）</h2>
+        <a class="archive-link no-print" href="/#archive">查看完整图文归档 ↗</a>
+      </div>
+      <div class="resume-proj-list">
+        {projects.map((p) => (
+          <a class="resume-proj-row" href={`/projects/${p.id}`}>
+            <span class="caption muted resume-proj-year">{p.data.timeline}</span>
+            <div class="resume-proj-main">
+              <div class="resume-proj-top">
+                <strong>{p.data.title}</strong>
+                <span class="caption muted">{p.data.category}</span>
+              </div>
+              <p class="caption muted">{p.data.overview}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-resume-print]");
+  btn?.addEventListener("click", () => window.print());
+  if (new URLSearchParams(window.location.search).get("print") === "1") {
+    window.setTimeout(() => window.print(), 450);
+  }
+</script>

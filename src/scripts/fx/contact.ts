@@ -54,7 +54,35 @@ document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form)
   const label = btn.querySelector<HTMLElement>("[data-label]")!;
   const hint = form.querySelector<HTMLElement>("[data-form-hint]");
   const targetEmail = form.dataset.email || "gushugushu91@gmail.com";
+  const scopeBtns = Array.from(form.querySelectorAll<HTMLButtonElement>("[data-brief-scope]"));
+  const timeBtns = Array.from(form.querySelectorAll<HTMLButtonElement>("[data-brief-timeline]"));
+  const selectedScopes = new Set<string>();
+  let selectedTimeline = "";
   let state: keyof typeof LABEL = "idle";
+
+  scopeBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      const val = b.dataset.briefScope || "";
+      if (!val) return;
+      if (selectedScopes.has(val)) selectedScopes.delete(val);
+      else selectedScopes.add(val);
+      const on = selectedScopes.has(val);
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  });
+
+  timeBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      const val = b.dataset.briefTimeline || "";
+      selectedTimeline = selectedTimeline === val ? "" : val;
+      timeBtns.forEach((t) => {
+        const on = (t.dataset.briefTimeline || "") === selectedTimeline;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-pressed", String(on));
+      });
+    });
+  });
 
   const idleClass = () => (form.checkValidity() ? "submit" : "submit is-disabled");
   const set = (s: keyof typeof LABEL) => {
@@ -80,8 +108,10 @@ document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form)
     const name = String(fd.get("name") || "访客").trim();
     const fromEmail = String(fd.get("email") || "").trim();
     const msg = String(fd.get("message") || "").trim();
-    const subject = `【作品集合作咨询】来自 ${name}`;
-    const body = `称呼：${name}\n联系邮箱：${fromEmail}\n\n项目/合作说明：\n${msg || "（期待进一步沟通）"}`;
+    const scopeLine = selectedScopes.size ? Array.from(selectedScopes).join(" / ") : "综合数字媒体合作";
+    const timeLine = selectedTimeline || "待定";
+    const subject = `【作品集合作咨询 · ${scopeLine}】来自 ${name}`;
+    const body = `称呼：${name}\n联系邮箱：${fromEmail}\n需求方向：${scopeLine}\n预期周期：${timeLine}\n\n项目/合作说明：\n${msg || "（期待进一步沟通）"}`;
 
     set("loading");
     await copyText(`收件人：${targetEmail}\n主题：${subject}\n\n${body}`);

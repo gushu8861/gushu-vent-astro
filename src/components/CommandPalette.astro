@@ -1,0 +1,102 @@
+---
+import { getProjects, site } from "../lib/site";
+import { PANORAMA_SCENES } from "../data/panoramas";
+import { SHOWREEL_ITEMS } from "../data/showreel";
+import type { CmdItem } from "../scripts/cmdk";
+
+const projects = await getProjects();
+
+const cmdItems: CmdItem[] = [
+  // Quick Navigation
+  { id: "nav-home", group: "页面直达", title: "返回首页", subtitle: "精选作品轮播、720° 全景、视频剧场与作品归档", keywords: "home 首页 index", href: "/", badge: "首页" },
+  { id: "nav-pano", group: "页面直达", title: "720° 沉浸式全景展厅", subtitle: "5 座空间 · 11 组 4K/8K 等距圆柱交互漫游", keywords: "720 vr panorama 荷花 全景", href: "/panorama", badge: "11 机位" },
+  { id: "nav-lab", group: "页面直达", title: "WebGL2 实时图形实验室", subtitle: "3 套交互式 GLSL 着色器 · 实时调参与导出 PNG 壁纸", keywords: "webgl glsl shader lab 实验室 图形", href: "/lab", badge: "交互 Lab" },
+  { id: "nav-resume", group: "页面直达", title: "交互式能力矩阵与简历", subtitle: "完整技术栈、AI 剪辑系统与 UE5 工程履历 · 支持导出 PDF", keywords: "resume cv 简历 能力 招聘 面试", href: "/resume", badge: "可导 PDF" },
+
+  // Quick Actions
+  { id: "act-email", group: "快捷操作", title: `一键复制联系邮箱（${site.email}）`, subtitle: "复制到剪贴板，便于直接发信合作", keywords: "email mail 邮箱 复制 联系", action: "copy-email", badge: "复制" },
+  { id: "act-phone", group: "快捷操作", title: "一键复制联系电话（18633938861）", subtitle: "直接复制到剪贴板", keywords: "phone tel 电话 联系", action: "copy-phone", badge: "复制" },
+  { id: "act-print", group: "快捷操作", title: "打印 / 导出 PDF 个人简历", subtitle: "打开打印精排模式保存离线简历", keywords: "print pdf 简历 导出", action: "print-resume", badge: "PDF" },
+
+  // All 8 Case Studies
+  ...projects.map((p) => ({
+    id: `proj-${p.id}`,
+    group: "深度案例",
+    title: p.data.title,
+    subtitle: `${p.data.category} · ${p.data.year}`,
+    keywords: `${p.data.title} ${p.data.category} ${p.data.tools.join(" ")}`,
+    href: `/projects/${p.id}`,
+    badge: "案例",
+  })),
+
+  // All 11 720° Panoramas
+  ...PANORAMA_SCENES.map((s) => ({
+    id: `pano-${s.id}`,
+    group: "720° 全景机位",
+    title: s.title,
+    subtitle: `${s.venueName} · ${s.sourceSpec}`,
+    keywords: `${s.title} ${s.venueName} ${s.subtitle} 720 全景`,
+    href: `/panorama?scene=${s.id}`,
+    badge: "720°",
+  })),
+
+  // Showreel Videos
+  ...SHOWREEL_ITEMS.map((v) => ({
+    id: `vid-${v.id}`,
+    group: "实机视频演示",
+    title: v.title,
+    subtitle: `${v.category} · ${v.duration}`,
+    keywords: `${v.title} ${v.category} ${v.tech.join(" ")} video 视频`,
+    href: "/#showreel",
+    badge: v.duration,
+  })),
+];
+---
+<!-- Top Scroll Progress Line -->
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" data-scroll-progress></div></div>
+
+<!-- Floating Back-to-Top Button -->
+<button type="button" class="back-top-btn" data-back-top aria-label="返回页面顶部" title="返回顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<!-- Global Subtle Feedback Toast -->
+<div class="global-toast" data-global-toast role="status" aria-live="polite"></div>
+
+<!-- Ctrl+K / Cmd+K Command Palette Modal -->
+<div
+  class="cmdk"
+  data-cmdk
+  data-items={JSON.stringify(cmdItems)}
+  data-email={site.email}
+  data-phone="18633938861"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="全站快捷搜索与命令面板"
+>
+  <div class="cmdk-backdrop" data-cmdk-close></div>
+  <div class="cmdk-dialog" data-lenis-prevent>
+    <div class="cmdk-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input
+        type="search"
+        class="cmdk-input"
+        data-cmdk-input
+        placeholder="搜索作品、720° 全景机位、技术栈或快捷命令…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" class="cmdk-esc" data-cmdk-close>ESC</button>
+    </div>
+    <div class="cmdk-body">
+      <div class="cmdk-list" data-cmdk-list></div>
+      <div class="cmdk-empty" data-cmdk-empty hidden>未找到匹配结果，试试搜索「720」「Unity」「HDRP」「WebGL」或「简历」</div>
+    </div>
+    <div class="cmdk-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 打开</span>
+      <span><kbd>Ctrl</kbd>+<kbd>K</kbd> 呼出 / 关闭</span>
+    </div>
+  </div>
+</div>

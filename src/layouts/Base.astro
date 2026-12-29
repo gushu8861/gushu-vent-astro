@@ -7,6 +7,7 @@ import "@fontsource/sora/700.css";
 import "../styles/global.css";
 import { site } from "../lib/site";
 import StoreCard from "../components/StoreCard.astro";
+import CommandPalette from "../components/CommandPalette.astro";
 
 interface Props {
   title?: string;
@@ -47,6 +48,7 @@ const ogImage = siteUrl ? `${siteUrl}/assets/og.jpg` : undefined;
   </head>
   <body>
     <slot />
+    <CommandPalette />
     {import.meta.env.PUBLIC_STORE_BADGE === "true" && <StoreCard />}
     <script>import "../scripts/entry";</script>
   </body>

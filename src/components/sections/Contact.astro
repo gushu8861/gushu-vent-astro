@@ -22,6 +22,27 @@ const { contact } = site;
       <p class="body-sb" style="color: var(--grey)">{contact.label}</p>
       <p class="body balance">{contact.text}</p>
       <form class="form" data-contact-form data-email={site.email}>
+        <div class="brief-box">
+          <div class="brief-group">
+            <span class="caption muted brief-label">项目类型（可多选，自动写入咨询单）</span>
+            <div class="brief-chips" role="group" aria-label="选择项目需求类型">
+              <button type="button" class="brief-chip" data-brief-scope="720° 空间全景" aria-pressed="false">720° 空间全景</button>
+              <button type="button" class="brief-chip" data-brief-scope="商业空间渲染" aria-pressed="false">商业空间渲染</button>
+              <button type="button" class="brief-chip" data-brief-scope="Unity 游戏与 VFX" aria-pressed="false">Unity 游戏与 VFX</button>
+              <button type="button" class="brief-chip" data-brief-scope="WebGL 交互开发" aria-pressed="false">WebGL 交互开发</button>
+              <button type="button" class="brief-chip" data-brief-scope="商业品牌包装" aria-pressed="false">商业品牌包装</button>
+              <button type="button" class="brief-chip" data-brief-scope="实习 / 面试沟通" aria-pressed="false">实习 / 面试沟通</button>
+            </div>
+          </div>
+          <div class="brief-group">
+            <span class="caption muted brief-label">预期周期</span>
+            <div class="brief-chips" role="group" aria-label="选择预期周期">
+              <button type="button" class="brief-chip" data-brief-timeline="加急（1 周内）" aria-pressed="false">加急（1 周内）</button>
+              <button type="button" class="brief-chip" data-brief-timeline="常规（2–4 周）" aria-pressed="false">常规（2–4 周）</button>
+              <button type="button" class="brief-chip" data-brief-timeline="长期合作 / 实习" aria-pressed="false">长期合作 / 实习</button>
+            </div>
+          </div>
+        </div>
         <input class="input" type="text" name="name" placeholder="你的称呼 / 公司" autocomplete="name" />
         <input class="input" type="email" name="email" placeholder="你的联系邮箱" autocomplete="email" required />
         <textarea class="input" name="message" placeholder="简单介绍项目需求（空间全景 / 游戏开发 / 品牌平面等）" rows="4"></textarea>

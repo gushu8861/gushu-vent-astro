@@ -2,14 +2,15 @@ import type { PanoramaHotspot, PanoramaScene } from "../data/panoramas";
 import { clamp } from "./lib";
 
 /**
- * 720yun-grade WebGL Equirectangular 360°/720° Panorama Viewer.
- * - Zero external dependencies; pure fragment-shader ray projection (zero pole pinch).
- * - Smooth animated transitions between Standard Rectilinear, Little Planet (stereographic),
- *   and Wide Fisheye modes.
- * - Real 3D-projected HTML hotspots (walkthrough scene portals + architectural info cards).
- * - Progressive preview -> 4K WebP texture swap via off-main-thread createImageBitmap.
- * - Full pointer drag inertia, pinch-to-zoom, wheel zoom (Lenis-safe), keyboard nav,
- *   auto-rotate tour, gyroscope support, compass heading, and fullscreen.
+ * 720yun-Pro WebGL Equirectangular 360°/720° Panorama Viewer.
+ * Features:
+ * - Zero-pinch fragment shader ray projection with smooth Rectilinear / Fisheye / Little Planet transitions
+ * - Real-time Exposure & FOV monitor controls (uExposure uniform)
+ * - Auto-Tour mode (auto-rotates and seamlessly glides across venue scenes)
+ * - Instant PNG Snapshot capture directly from the WebGL render frame
+ * - Deep-Link Share (?scene=&yaw=&pitch=&fov=) for exact viewpoint bookmarking
+ * - Dynamic FOV Radar Cone inside the live compass HUD
+ * - Progressive preview -> 4K WebP swap via createImageBitmap
  */
 
 const VERT = `
@@ -30,9 +31,10 @@ uniform float uAspect;
 uniform float uYaw;
 uniform float uPitch;
 uniform float uFov;
-uniform float uPlanet;   // 0.0 = normal/fisheye, 1.0 = stereographic Little Planet
-uniform float uFisheye;  // 0.0 = rectilinear, 1.0 = fisheye
-uniform float uFade;     // 0.0..1.0 crossfade brightness
+uniform float uPlanet;
+uniform float uFisheye;
+uniform float uFade;
+uniform float uExposure;
 
 const float PI = 3.14159265359;
 const float TWO_PI = 6.28318530718;
@@ -68,7 +70,6 @@ vec3 dirFisheye(vec2 ndc, float aspect, float yaw, float pitch, float fov) {
 }
 
 vec3 dirLittlePlanet(vec2 ndc, float aspect, float yaw, float fov) {
-  // Inverse stereographic projection centered on nadir (-Y) so floor forms the planet core
   float zoom = clamp(fov / 1.35, 0.55, 1.85);
   vec2 q = vec2(ndc.x * aspect, ndc.y) * (1.28 * zoom);
   float d2 = dot(q, q);
@@ -96,13 +97,12 @@ void main() {
   float lon = atan(dir.x, dir.z);
   float lat = asin(clamp(dir.y, -1.0, 1.0));
   vec2 uv = vec2(0.5 + lon / TWO_PI, 0.5 - lat / PI);
-  vec3 col = texture2D(uTex, uv).rgb * uFade;
+  vec3 col = clamp(texture2D(uTex, uv).rgb * uExposure, 0.0, 1.0) * uFade;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
 
 const DEG = Math.PI / 180;
-const RAD = 180 / Math.PI;
 
 export function initPanoramaViewer(root: HTMLElement) {
   const scenes: PanoramaScene[] = JSON.parse(root.dataset.scenes || "[]");
@@ -116,17 +116,28 @@ export function initPanoramaViewer(root: HTMLElement) {
   const specEl = root.querySelector<HTMLElement>("[data-pano-spec]");
   const qualityEl = root.querySelector<HTMLElement>("[data-pano-quality]");
   const compassNeedle = root.querySelector<HTMLElement>("[data-pano-compass-needle]");
+  const compassCone = root.querySelector<SVGPathElement>("[data-pano-radar-cone]");
   const compassDeg = root.querySelector<HTMLElement>("[data-pano-compass-deg]");
   const hintEl = root.querySelector<HTMLElement>("[data-pano-hint]");
+  const toastEl = root.querySelector<HTMLElement>("[data-pano-toast]");
   const popover = root.querySelector<HTMLElement>("[data-pano-popover]");
   const popTitle = root.querySelector<HTMLElement>("[data-pano-pop-title]");
   const popBody = root.querySelector<HTMLElement>("[data-pano-pop-body]");
   const popClose = root.querySelector<HTMLButtonElement>("[data-pano-pop-close]");
   const dockEl = root.querySelector<HTMLElement>("[data-pano-dock]");
+  const tunePanel = root.querySelector<HTMLElement>("[data-pano-tune-panel]");
+  const expInput = root.querySelector<HTMLInputElement>("[data-pano-exposure]");
+  const expValEl = root.querySelector<HTMLElement>("[data-pano-exposure-val]");
+  const fovInput = root.querySelector<HTMLInputElement>("[data-pano-fov]");
+  const fovValEl = root.querySelector<HTMLElement>("[data-pano-fov-val]");
 
   const btnAuto = root.querySelector<HTMLButtonElement>("[data-pano-auto]");
+  const btnTour = root.querySelector<HTMLButtonElement>("[data-pano-tour]");
   const btnPlanet = root.querySelector<HTMLButtonElement>("[data-pano-planet]");
   const btnFisheye = root.querySelector<HTMLButtonElement>("[data-pano-fisheye]");
+  const btnTune = root.querySelector<HTMLButtonElement>("[data-pano-tune]");
+  const btnSnap = root.querySelector<HTMLButtonElement>("[data-pano-snapshot]");
+  const btnShare = root.querySelector<HTMLButtonElement>("[data-pano-share]");
   const btnReset = root.querySelector<HTMLButtonElement>("[data-pano-reset]");
   const btnHotspots = root.querySelector<HTMLButtonElement>("[data-pano-toggle-hotspots]");
   const btnGyro = root.querySelector<HTMLButtonElement>("[data-pano-gyro]");
@@ -137,34 +148,56 @@ export function initPanoramaViewer(root: HTMLElement) {
   const venueBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-pano-venue]"));
   const sceneBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-pano-scene]"));
 
-  // Check URL query ?scene=... on dedicated /panorama page
+  let toastTimer = 0;
+  const showToast = (msg: string) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("is-show"), 2400);
+  };
+
+  // Parse deep-link URL params (?scene=&yaw=&pitch=&fov=)
   let initialId = root.dataset.initialScene || scenes[0].id;
+  let urlYaw: number | undefined;
+  let urlPitch: number | undefined;
+  let urlFov: number | undefined;
   if (root.dataset.readUrl === "true") {
-    const qScene = new URLSearchParams(window.location.search).get("scene");
-    if (qScene && scenes.some((s) => s.id === qScene)) {
-      initialId = qScene;
-    }
+    const sp = new URLSearchParams(window.location.search);
+    const qScene = sp.get("scene");
+    if (qScene && scenes.some((s) => s.id === qScene)) initialId = qScene;
+    const qy = Number(sp.get("yaw"));
+    const qp = Number(sp.get("pitch"));
+    const qf = Number(sp.get("fov"));
+    if (sp.has("yaw") && !Number.isNaN(qy)) urlYaw = qy;
+    if (sp.has("pitch") && !Number.isNaN(qp)) urlPitch = clamp(qp, -80, 80);
+    if (sp.has("fov") && !Number.isNaN(qf)) urlFov = clamp(qf, 36, 108);
   }
 
   let currentScene = scenes.find((s) => s.id === initialId) || scenes[0];
 
-  // Camera state (current vs target for smooth damping)
-  let yaw = currentScene.initialYaw;
-  let pitch = currentScene.initialPitch;
-  let fov = currentScene.initialFov;
+  // Camera state
+  let yaw = urlYaw ?? currentScene.initialYaw;
+  let pitch = urlPitch ?? currentScene.initialPitch;
+  let fov = urlFov ?? currentScene.initialFov;
   let targetYaw = yaw;
   let targetPitch = pitch;
   let targetFov = fov;
+  let exposure = 1.0;
 
   // View modes
   let autoRotate = root.dataset.autoRotate !== "false";
+  let autoTour = false;
+  let tourTimer = 0;
   let planetMode = root.dataset.startPlanet === "true";
   let fisheyeMode = false;
   let planetAnim = planetMode ? 1 : 0;
   let fisheyeAnim = 0;
   let hotspotsVisible = true;
+  let tuneOpen = false;
   let cleanUi = false;
   let gyroEnabled = false;
+  let pendingSnapshot = false;
   let fade = 0;
   let targetFade = 1;
   let interacted = false;
@@ -219,6 +252,7 @@ export function initPanoramaViewer(root: HTMLElement) {
       uPlanet: gl.getUniformLocation(prog, "uPlanet"),
       uFisheye: gl.getUniformLocation(prog, "uFisheye"),
       uFade: gl.getUniformLocation(prog, "uFade"),
+      uExposure: gl.getUniformLocation(prog, "uExposure"),
     };
 
     tex = gl.createTexture();
@@ -227,7 +261,6 @@ export function initPanoramaViewer(root: HTMLElement) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    // 1x1 dark placeholder pixel so first frame never warns
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([18, 18, 22, 255]));
     glReady = true;
     return true;
@@ -252,6 +285,18 @@ export function initPanoramaViewer(root: HTMLElement) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
   };
 
+  const loadImgEl = (url: string): Promise<HTMLImageElement> =>
+    new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        texCache.set(url, { w: img.naturalWidth, h: img.naturalHeight, img });
+        resolve(img);
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+
   const fetchBitmap = (url: string): Promise<HTMLImageElement | ImageBitmap> => {
     const cached = texCache.get(url);
     if (cached) return Promise.resolve(cached.img);
@@ -268,19 +313,6 @@ export function initPanoramaViewer(root: HTMLElement) {
     return loadImgEl(url);
   };
 
-  const loadImgEl = (url: string): Promise<HTMLImageElement> =>
-    new Promise((resolve, reject) => {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        texCache.set(url, { w: img.naturalWidth, h: img.naturalHeight, img });
-        resolve(img);
-      };
-      img.onerror = reject;
-      img.src = url;
-    });
-
-  // Hotspot DOM elements
   type HotspotRef = { hs: PanoramaHotspot; el: HTMLButtonElement };
   let activeHotspots: HotspotRef[] = [];
 
@@ -329,7 +361,7 @@ export function initPanoramaViewer(root: HTMLElement) {
   };
 
   let loadToken = 0;
-  const loadScene = (sceneId: string, overrideYaw?: number, overridePitch?: number) => {
+  const loadScene = (sceneId: string, overrideYaw?: number, overridePitch?: number, overrideFov?: number) => {
     const next = scenes.find((s) => s.id === sceneId);
     if (!next) return;
     currentScene = next;
@@ -343,7 +375,6 @@ export function initPanoramaViewer(root: HTMLElement) {
       qualityEl.classList.remove("is-hd");
     }
 
-    // Update venue & scene button states
     venueBtns.forEach((b) => {
       const active = b.dataset.panoVenue === next.venueId;
       b.classList.toggle("is-active", active);
@@ -355,27 +386,29 @@ export function initPanoramaViewer(root: HTMLElement) {
       b.setAttribute("aria-current", active ? "true" : "false");
     });
 
-    // Update URL query gently on /panorama
     if (root.dataset.readUrl === "true" && window.history?.replaceState) {
       const u = new URL(window.location.href);
       u.searchParams.set("scene", next.id);
+      u.searchParams.delete("yaw");
+      u.searchParams.delete("pitch");
+      u.searchParams.delete("fov");
       window.history.replaceState(null, "", u.toString());
     }
 
     targetYaw = overrideYaw ?? next.initialYaw;
     targetPitch = overridePitch ?? next.initialPitch;
-    targetFov = next.initialFov;
+    targetFov = overrideFov ?? next.initialFov;
     yaw = targetYaw;
     pitch = targetPitch;
     fov = targetFov;
+    if (fovInput) fovInput.value = String(Math.round(targetFov));
+    if (fovValEl) fovValEl.textContent = `${Math.round(targetFov)}°`;
 
     rebuildHotspots(next);
 
-    // Fallback image for non-WebGL
     const fbImg = root.querySelector<HTMLImageElement>("[data-pano-fallback]");
     if (fbImg) fbImg.src = next.preview;
 
-    // Progressive load: fast preview first, then crisp 4K
     const highCached = texCache.get(next.highRes);
     if (highCached) {
       uploadTexture(highCached.img);
@@ -407,7 +440,6 @@ export function initPanoramaViewer(root: HTMLElement) {
       });
   };
 
-  // Smooth 720yun walkthrough zoom-in + crossfade transition
   const walkToScene = (
     targetId: string,
     portalYaw: number,
@@ -436,7 +468,14 @@ export function initPanoramaViewer(root: HTMLElement) {
     }
   };
 
-  // Pointer drag + multi-touch pinch zoom
+  const stopTour = () => {
+    if (!autoTour) return;
+    autoTour = false;
+    window.clearInterval(tourTimer);
+    syncModeBtns();
+  };
+
+  // Pointer drag + pinch zoom
   const pointers = new Map<number, { x: number; y: number }>();
   let dragging = false;
   let lastX = 0;
@@ -444,8 +483,9 @@ export function initPanoramaViewer(root: HTMLElement) {
   let lastPinchDist = 0;
 
   stage.addEventListener("pointerdown", (e) => {
-    if ((e.target as HTMLElement).closest("button, a, .pano-popover")) return;
+    if ((e.target as HTMLElement).closest("button, a, input, .pano-popover, .pano-tune-panel")) return;
     markInteracted();
+    stopTour();
     stage.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
@@ -481,9 +521,7 @@ export function initPanoramaViewer(root: HTMLElement) {
     lastY = e.clientY;
     const sens = (fov / 75) * 0.22;
     targetYaw -= dx * sens;
-    if (!planetMode) {
-      targetPitch = clamp(targetPitch + dy * sens, -82, 82);
-    }
+    if (!planetMode) targetPitch = clamp(targetPitch + dy * sens, -82, 82);
   });
 
   const endPointer = (e: PointerEvent) => {
@@ -497,7 +535,6 @@ export function initPanoramaViewer(root: HTMLElement) {
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
 
-  // Wheel zoom (prevent Lenis & page scroll when zooming inside panorama)
   stage.addEventListener(
     "wheel",
     (e) => {
@@ -505,13 +542,14 @@ export function initPanoramaViewer(root: HTMLElement) {
       e.stopPropagation();
       markInteracted();
       targetFov = clamp(targetFov + Math.sign(e.deltaY) * 4.5, 36, 108);
+      if (fovInput) fovInput.value = String(Math.round(targetFov));
+      if (fovValEl) fovValEl.textContent = `${Math.round(targetFov)}°`;
     },
     { passive: false }
   );
 
-  // Double-click to toggle zoom or exit Little Planet
   stage.addEventListener("dblclick", (e) => {
-    if ((e.target as HTMLElement).closest("button, a, .pano-popover")) return;
+    if ((e.target as HTMLElement).closest("button, a, input, .pano-popover, .pano-tune-panel")) return;
     markInteracted();
     if (planetMode) {
       planetMode = false;
@@ -523,42 +561,30 @@ export function initPanoramaViewer(root: HTMLElement) {
     }
   });
 
-  // Keyboard navigation when focused or fullscreen
   root.addEventListener("keydown", (e) => {
     const step = 10;
-    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
-      targetYaw -= step;
-      markInteracted();
-    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
-      targetYaw += step;
-      markInteracted();
-    } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
-      targetPitch = clamp(targetPitch + step * 0.7, -82, 82);
-      markInteracted();
-    } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
-      targetPitch = clamp(targetPitch - step * 0.7, -82, 82);
-      markInteracted();
-    } else if (e.key === "+" || e.key === "=") {
-      targetFov = clamp(targetFov - 6, 36, 108);
-    } else if (e.key === "-") {
-      targetFov = clamp(targetFov + 6, 36, 108);
-    } else if (e.key === " ") {
-      e.preventDefault();
-      autoRotate = !autoRotate;
-      syncModeBtns();
-    } else if (e.key === "Escape") {
-      closePopover();
-    }
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { targetYaw -= step; markInteracted(); }
+    else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { targetYaw += step; markInteracted(); }
+    else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { targetPitch = clamp(targetPitch + step * 0.7, -82, 82); markInteracted(); }
+    else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { targetPitch = clamp(targetPitch - step * 0.7, -82, 82); markInteracted(); }
+    else if (e.key === "+" || e.key === "=") { targetFov = clamp(targetFov - 6, 36, 108); }
+    else if (e.key === "-") { targetFov = clamp(targetFov + 6, 36, 108); }
+    else if (e.key === " ") { e.preventDefault(); autoRotate = !autoRotate; syncModeBtns(); }
+    else if (e.key === "Escape") { closePopover(); tuneOpen = false; syncModeBtns(); }
   });
 
-  // Controls
   const syncModeBtns = () => {
     btnAuto?.classList.toggle("is-active", autoRotate);
     btnAuto?.setAttribute("aria-pressed", String(autoRotate));
+    btnTour?.classList.toggle("is-active", autoTour);
+    btnTour?.setAttribute("aria-pressed", String(autoTour));
     btnPlanet?.classList.toggle("is-active", planetMode);
     btnPlanet?.setAttribute("aria-pressed", String(planetMode));
     btnFisheye?.classList.toggle("is-active", fisheyeMode);
     btnFisheye?.setAttribute("aria-pressed", String(fisheyeMode));
+    btnTune?.classList.toggle("is-active", tuneOpen);
+    tunePanel?.classList.toggle("is-open", tuneOpen);
+    tunePanel?.setAttribute("aria-hidden", String(!tuneOpen));
     btnHotspots?.classList.toggle("is-active", hotspotsVisible);
     btnHotspots?.setAttribute("aria-pressed", String(hotspotsVisible));
     btnGyro?.classList.toggle("is-active", gyroEnabled);
@@ -570,40 +596,101 @@ export function initPanoramaViewer(root: HTMLElement) {
 
   btnAuto?.addEventListener("click", () => {
     autoRotate = !autoRotate;
+    if (!autoRotate) stopTour();
     syncModeBtns();
+  });
+
+  btnTour?.addEventListener("click", () => {
+    markInteracted();
+    if (autoTour) {
+      stopTour();
+      showToast("已暂停自动巡游导览");
+    } else {
+      autoTour = true;
+      autoRotate = true;
+      planetMode = false;
+      fisheyeMode = false;
+      syncModeBtns();
+      showToast("已开启全馆自动巡游导览（每 12 秒切换机位）");
+      tourTimer = window.setInterval(() => {
+        if (!autoTour || !inView) return;
+        const idx = scenes.findIndex((s) => s.id === currentScene.id);
+        const next = scenes[(idx + 1) % scenes.length];
+        if (next) {
+          fade = 0.25;
+          loadScene(next.id);
+        }
+      }, 12000);
+    }
   });
 
   btnPlanet?.addEventListener("click", () => {
     markInteracted();
+    stopTour();
     planetMode = !planetMode;
-    if (planetMode) {
-      fisheyeMode = false;
-      targetFov = 95;
-    } else {
-      targetFov = currentScene.initialFov;
-      targetPitch = currentScene.initialPitch;
-    }
+    if (planetMode) { fisheyeMode = false; targetFov = 95; }
+    else { targetFov = currentScene.initialFov; targetPitch = currentScene.initialPitch; }
     syncModeBtns();
   });
 
   btnFisheye?.addEventListener("click", () => {
     markInteracted();
+    stopTour();
     fisheyeMode = !fisheyeMode;
-    if (fisheyeMode) {
-      planetMode = false;
-      targetFov = 92;
-    } else {
-      targetFov = currentScene.initialFov;
-    }
+    if (fisheyeMode) { planetMode = false; targetFov = 92; }
+    else { targetFov = currentScene.initialFov; }
     syncModeBtns();
   });
 
+  btnTune?.addEventListener("click", () => {
+    tuneOpen = !tuneOpen;
+    syncModeBtns();
+  });
+
+  expInput?.addEventListener("input", () => {
+    exposure = Number(expInput.value) || 1.0;
+    if (expValEl) expValEl.textContent = `${exposure.toFixed(2)}×`;
+  });
+
+  fovInput?.addEventListener("input", () => {
+    targetFov = clamp(Number(fovInput.value) || 75, 36, 108);
+    if (fovValEl) fovValEl.textContent = `${Math.round(targetFov)}°`;
+  });
+
+  btnSnap?.addEventListener("click", () => {
+    if (!glReady) return;
+    pendingSnapshot = true;
+    showToast("正在导出当前视角高清截图 PNG…");
+  });
+
+  btnShare?.addEventListener("click", async () => {
+    const base = `${window.location.origin}/panorama/`;
+    const u = new URL(base);
+    u.searchParams.set("scene", currentScene.id);
+    u.searchParams.set("yaw", String(Math.round(((yaw % 360) + 360) % 360)));
+    u.searchParams.set("pitch", String(Math.round(pitch)));
+    u.searchParams.set("fov", String(Math.round(fov)));
+    const link = u.toString();
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast("已复制精准视角分享链接 ✓");
+    } catch {
+      showToast(link);
+    }
+  });
+
   btnReset?.addEventListener("click", () => {
+    stopTour();
     planetMode = false;
     fisheyeMode = false;
+    exposure = 1.0;
+    if (expInput) expInput.value = "1";
+    if (expValEl) expValEl.textContent = "1.00×";
     targetYaw = currentScene.initialYaw;
     targetPitch = currentScene.initialPitch;
     targetFov = currentScene.initialFov;
+    if (fovInput) fovInput.value = String(Math.round(targetFov));
+    if (fovValEl) fovValEl.textContent = `${Math.round(targetFov)}°`;
     closePopover();
     syncModeBtns();
   });
@@ -624,13 +711,9 @@ export function initPanoramaViewer(root: HTMLElement) {
     btnDockToggle.setAttribute("aria-expanded", String(!collapsed));
   });
 
-  // Fullscreen
   btnFull?.addEventListener("click", () => {
-    if (!document.fullscreenElement) {
-      root.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
+    if (!document.fullscreenElement) root.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
   });
   document.addEventListener("fullscreenchange", () => {
     const isFs = document.fullscreenElement === root;
@@ -639,7 +722,7 @@ export function initPanoramaViewer(root: HTMLElement) {
     window.setTimeout(resize, 60);
   });
 
-  // Gyroscope (mobile)
+  // Mobile Gyroscope
   let gyroHandler: ((ev: DeviceOrientationEvent) => void) | null = null;
   let lastBeta: number | null = null;
   let lastAlpha: number | null = null;
@@ -651,7 +734,6 @@ export function initPanoramaViewer(root: HTMLElement) {
       return;
     }
     try {
-      // iOS 13+ permission
       const DOE = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
       if (typeof DOE?.requestPermission === "function") {
         const res = await DOE.requestPermission();
@@ -659,6 +741,7 @@ export function initPanoramaViewer(root: HTMLElement) {
       }
       gyroEnabled = true;
       autoRotate = false;
+      stopTour();
       lastBeta = null;
       lastAlpha = null;
       gyroHandler = (ev: DeviceOrientationEvent) => {
@@ -681,13 +764,13 @@ export function initPanoramaViewer(root: HTMLElement) {
     }
   });
 
-  // Venue & scene buttons
   venueBtns.forEach((b) => {
     b.addEventListener("click", () => {
       const vid = b.dataset.panoVenue!;
       const first = scenes.find((s) => s.venueId === vid);
       if (first) {
         markInteracted();
+        stopTour();
         planetMode = false;
         fisheyeMode = false;
         syncModeBtns();
@@ -702,6 +785,7 @@ export function initPanoramaViewer(root: HTMLElement) {
       const sid = b.dataset.panoScene!;
       if (sid === currentScene.id) return;
       markInteracted();
+      stopTour();
       planetMode = false;
       fisheyeMode = false;
       syncModeBtns();
@@ -710,7 +794,6 @@ export function initPanoramaViewer(root: HTMLElement) {
     });
   });
 
-  // 3D Hotspot projection onto 2D viewport
   const updateHotspots = () => {
     if (!hotspotsVisible || planetAnim > 0.35 || fisheyeAnim > 0.35) {
       for (const item of activeHotspots) item.el.style.display = "none";
@@ -724,10 +807,8 @@ export function initPanoramaViewer(root: HTMLElement) {
     const cy = Math.cos(yawR);
     const sy = Math.sin(yawR);
     const Fx = sy * cp, Fy = sp, Fz = cy * cp;
-    // R = normalize(cross((0,1,0), F)) = normalize((Fz, 0, -Fx))
     const rLen = Math.hypot(Fz, Fx) || 1;
     const Rx = Fz / rLen, Ry = 0, Rz = -Fx / rLen;
-    // U = cross(F, R)
     const Ux = Fy * Rz - Fz * Ry;
     const Uy = Fz * Rx - Fx * Rz;
     const Uz = Fx * Ry - Fy * Rx;
@@ -741,18 +822,12 @@ export function initPanoramaViewer(root: HTMLElement) {
       const Hz = Math.cos(hy) * Math.cos(hp);
 
       const z = Hx * Fx + Hy * Fy + Hz * Fz;
-      if (z <= 0.12) {
-        el.style.display = "none";
-        continue;
-      }
+      if (z <= 0.12) { el.style.display = "none"; continue; }
       const x = Hx * Rx + Hy * Ry + Hz * Rz;
       const y = Hx * Ux + Hy * Uy + Hz * Uz;
       const ndcX = x / (z * halfTan * aspect);
       const ndcY = y / (z * halfTan);
-      if (Math.abs(ndcX) > 1.15 || Math.abs(ndcY) > 1.15) {
-        el.style.display = "none";
-        continue;
-      }
+      if (Math.abs(ndcX) > 1.15 || Math.abs(ndcY) > 1.15) { el.style.display = "none"; continue; }
       const px = (ndcX * 0.5 + 0.5) * viewW;
       const py = (0.5 - ndcY * 0.5) * viewH;
       el.style.display = "flex";
@@ -760,7 +835,6 @@ export function initPanoramaViewer(root: HTMLElement) {
     }
   };
 
-  // Main render loop (pauses when offscreen!)
   let lastT = performance.now();
   let running = false;
   let initialized = false;
@@ -770,7 +844,7 @@ export function initPanoramaViewer(root: HTMLElement) {
     lastT = now;
 
     if (autoRotate && !dragging && !gyroEnabled) {
-      targetYaw += (planetMode ? 10 : 4.2) * dt;
+      targetYaw += (planetMode ? 10 : autoTour ? 7.5 : 4.2) * dt;
     }
 
     const k = 1 - Math.exp(-10 * dt);
@@ -782,9 +856,7 @@ export function initPanoramaViewer(root: HTMLElement) {
     fade += (targetFade - fade) * (1 - Math.exp(-9 * dt));
 
     if (glReady && gl) {
-      if (viewW !== Math.round(stage.clientWidth) || viewH !== Math.round(stage.clientHeight)) {
-        resize();
-      }
+      if (viewW !== Math.round(stage.clientWidth) || viewH !== Math.round(stage.clientHeight)) resize();
       gl.uniform1i(uni.uTex, 0);
       gl.uniform1f(uni.uAspect, viewW / viewH);
       gl.uniform1f(uni.uYaw, yaw * DEG);
@@ -793,12 +865,38 @@ export function initPanoramaViewer(root: HTMLElement) {
       gl.uniform1f(uni.uPlanet, planetAnim);
       gl.uniform1f(uni.uFisheye, fisheyeAnim);
       gl.uniform1f(uni.uFade, fade);
+      gl.uniform1f(uni.uExposure, exposure);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      if (pendingSnapshot) {
+        pendingSnapshot = false;
+        try {
+          const url = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `gushu-720-${currentScene.id}.png`;
+          a.click();
+          showToast("截图已保存 PNG ✓");
+        } catch {
+          showToast("当前浏览器不支持导出截图");
+        }
+      }
     }
 
-    // Update compass HUD
+    // Update Radar Cone Compass
     const normYaw = ((yaw % 360) + 360) % 360;
     if (compassNeedle) compassNeedle.style.transform = `rotate(${(-normYaw).toFixed(1)}deg)`;
+    if (compassCone) {
+      const halfAngle = clamp(fov * 0.55, 22, 65) * DEG;
+      const r = 18;
+      const x1 = 20 - Math.sin(halfAngle) * r;
+      const y1 = 20 - Math.cos(halfAngle) * r;
+      const x2 = 20 + Math.sin(halfAngle) * r;
+      const y2 = 20 - Math.cos(halfAngle) * r;
+      compassCone.setAttribute("d", `M20,20 L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z`);
+      compassCone.style.transformOrigin = "20px 20px";
+      compassCone.style.transform = `rotate(${(-normYaw).toFixed(1)}deg)`;
+    }
     if (compassDeg) compassDeg.textContent = `${Math.round(normYaw)}°`;
 
     updateHotspots();
@@ -813,7 +911,7 @@ export function initPanoramaViewer(root: HTMLElement) {
       setupGL();
       resize();
       syncModeBtns();
-      loadScene(currentScene.id);
+      loadScene(currentScene.id, urlYaw, urlPitch, urlFov);
     }
     if (!running) {
       running = true;

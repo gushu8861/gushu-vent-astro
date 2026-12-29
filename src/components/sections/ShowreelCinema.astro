@@ -1,0 +1,94 @@
+---
+import { SHOWREEL_ITEMS } from "../../data/showreel";
+import ScrollWords from "../ScrollWords.astro";
+import Icon from "../Icon.astro";
+---
+<section id="showreel" class="showreel container" data-showreel>
+  <div class="showreel-head">
+    <div class="showreel-title-col">
+      <div class="pano-page-kicker">
+        <span class="pano-kicker-dot" aria-hidden="true"></span>
+        <span>REAL-TIME SHOWREEL · 实机动态演示剧场</span>
+      </div>
+      <ScrollWords as="h2" class="h2 balance" text="实时引擎与交互实机演示" />
+    </div>
+    <p class="body muted showreel-desc">
+      鼠标悬停即可静音预览实时运行画面，点击任意卡片进入影院模式（支持 0.5× 慢放检视特效细节、时间轴拖动与画中画）。
+    </p>
+  </div>
+
+  <div class="reel-grid" data-gsap-stagger>
+    {SHOWREEL_ITEMS.map((item) => (
+      <article
+        class="reel-card"
+        data-reel-card
+        data-video={item.video}
+        data-poster={item.poster}
+        data-title={item.title}
+        data-desc={item.description}
+        data-cat={item.category}
+        data-href={item.projectHref || ""}
+        data-audio={item.hasAudio ? "true" : "false"}
+      >
+        <button type="button" class="reel-media" data-reel-open aria-label={`播放实机视频：${item.title}`}>
+          <img class="reel-poster" src={item.poster} alt={item.title} loading="lazy" />
+          <video
+            class="reel-preview"
+            data-reel-preview
+            data-src={item.video}
+            muted
+            loop
+            playsinline
+            preload="none"
+          ></video>
+          <div class="reel-overlay">
+            <span class="reel-badge">{item.category}</span>
+            <span class="reel-dur">{item.duration}</span>
+          </div>
+          <span class="reel-play-btn" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+        </button>
+        <div class="reel-body">
+          <div class="reel-tags">
+            {item.tech.map((t) => <span class="archive-tag">{t}</span>)}
+          </div>
+          <h3 class="reel-title">{item.title}</h3>
+          <p class="reel-desc">{item.description}</p>
+          {item.projectHref && (
+            <a class="archive-link" href={item.projectHref}>
+              <span>进入关联页面</span>
+              <Icon name="arrow-up-right" size={14} stroke={2} />
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<!-- Cinema Video Modal -->
+<div class="reel-modal" data-reel-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="实机演示视频播放">
+  <div class="lightbox-backdrop" data-reel-close></div>
+  <div class="reel-modal-panel" data-lenis-prevent>
+    <div class="lightbox-topbar">
+      <span class="caption muted" data-reel-cat></span>
+      <div class="lightbox-actions">
+        <div class="reel-speeds" role="group" aria-label="播放倍速">
+          <button type="button" class="reel-speed-btn" data-reel-speed="0.5">0.5×</button>
+          <button type="button" class="reel-speed-btn is-active" data-reel-speed="1">1.0×</button>
+          <button type="button" class="reel-speed-btn" data-reel-speed="1.5">1.5×</button>
+        </div>
+        <a class="lightbox-ext" data-reel-href href="/">查看详情 ↗</a>
+        <button type="button" class="lightbox-close" data-reel-close aria-label="关闭视频">✕</button>
+      </div>
+    </div>
+    <div class="reel-modal-stage">
+      <video class="reel-modal-video" data-reel-player controls playsinline loop></video>
+    </div>
+    <div class="lightbox-caption">
+      <h3 data-reel-title></h3>
+      <p class="body muted" data-reel-desc></p>
+    </div>
+  </div>
+</div>

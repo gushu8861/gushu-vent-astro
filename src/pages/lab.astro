@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import Topbar from "../components/Topbar.astro";
+import Footer from "../components/sections/Footer.astro";
+import { site } from "../lib/site";
+---
+<Base
+  title={`WebGL2 实时图形实验室 | ${site.name}`}
+  description="在线实时交互 WebGL2 / GLSL 片元着色器实验室：参数化丝绸经纬织造、水墨星轨流场与空间体积等高线，支持实时调参与导出 PNG 壁纸。"
+>
+  <Topbar path="/lab" />
+  <main class="lab-page container" data-shader-lab>
+    <section class="lab-head">
+      <div class="pano-page-kicker">
+        <span class="pano-kicker-dot" aria-hidden="true"></span>
+        <span>REAL-TIME WEBGL2 GLSL PLAYGROUND</span>
+      </div>
+      <h1 class="h2 balance">WebGL2 实时图形实验室</h1>
+      <p class="body muted lab-lead">
+        纯原生 WebGL2 GLSL 片元着色器实时演算（零贴图、纯数学场生成）。移动鼠标触发空间力场交互，实时调节右侧参数，并可一键导出当前帧作为高分辨率 PNG 壁纸。
+      </p>
+    </section>
+
+    <section class="lab-grid">
+      <div class="lab-canvas-wrap">
+        <canvas class="lab-canvas" data-lab-canvas></canvas>
+        <div class="lab-telemetry">
+          <span class="lab-pill"><span class="pano-live-dot"></span> WebGL2 实时运行</span>
+          <span class="lab-pill" data-lab-fps>60 FPS</span>
+          <span class="lab-pill" data-lab-res>1280 × 720 px</span>
+        </div>
+        <div class="lab-toast" data-lab-toast role="status" aria-live="polite"></div>
+      </div>
+
+      <aside class="lab-panel">
+        <div class="lab-group">
+          <p class="caption muted">着色器模式（GLSL Shaders）</p>
+          <div class="lab-modes">
+            <button type="button" class="lab-mode-btn is-active" data-lab-mode="0" aria-pressed="true">01 · 参数化丝绸织造</button>
+            <button type="button" class="lab-mode-btn" data-lab-mode="1" aria-pressed="false">02 · 水墨星轨流场</button>
+            <button type="button" class="lab-mode-btn" data-lab-mode="2" aria-pressed="false">03 · 空间体积等高线</button>
+          </div>
+        </div>
+
+        <div class="lab-group">
+          <p class="caption muted">色彩预设（Color Palette）</p>
+          <div class="lab-palettes">
+            <button type="button" class="lab-pal-btn is-active" data-lab-palette="jade">翠玉鎏金</button>
+            <button type="button" class="lab-pal-btn" data-lab-palette="astral">星渊曜蓝</button>
+            <button type="button" class="lab-pal-btn" data-lab-palette="vermilion">朱砂宫廷</button>
+            <button type="button" class="lab-pal-btn" data-lab-palette="obsidian">黑曜极光</button>
+          </div>
+        </div>
+
+        <div class="lab-group lab-sliders">
+          <label class="lab-slider-row">
+            <span><span>纹理密度</span><strong data-lab-density-val>0.52</strong></span>
+            <input type="range" min="0.1" max="1.0" step="0.01" value="0.52" data-lab-density />
+          </label>
+          <label class="lab-slider-row">
+            <span><span>演化流速</span><strong data-lab-speed-val>0.75</strong></span>
+            <input type="range" min="0.0" max="2.0" step="0.02" value="0.75" data-lab-speed />
+          </label>
+          <label class="lab-slider-row">
+            <span><span>流场扭曲</span><strong data-lab-warp-val>0.65</strong></span>
+            <input type="range" min="0.0" max="1.6" step="0.02" value="0.65" data-lab-warp />
+          </label>
+          <label class="lab-slider-row">
+            <span><span>泛光对比</span><strong data-lab-glow-val>1.05</strong></span>
+            <input type="range" min="0.3" max="1.8" step="0.02" value="1.05" data-lab-glow />
+          </label>
+        </div>
+
+        <div class="lab-actions">
+          <button type="button" class="lab-act-primary" data-lab-export>导出高清 PNG 壁纸</button>
+          <div class="lab-act-row">
+            <button type="button" class="lab-act-sec" data-lab-pause>暂停画面</button>
+            <button type="button" class="lab-act-sec" data-lab-reset>重置参数</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <Footer />
+</Base>
