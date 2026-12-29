@@ -49,6 +49,28 @@ export const SHOWREEL_ITEMS: ShowreelItem[] = [
     projectHref: "/projects/tussah-loom",
   },
   {
+    id: "reel-webgl2-tide",
+    title: "WebGL2 实时生态潮汐流体与生物发光着色器",
+    category: "WebGL2 · 流体仿真",
+    duration: "00:11",
+    tech: ["WebGL2 GLSL", "水文盐度驱动", "生物发光着色"],
+    description: "实机运行演示：熔金落日至蓝眼泪生物发光态的实时切换，展示潮汐分形脉络、粒子飞鸟与零延迟参数调校。",
+    video: "/assets/videos/webgl2-tide-reel.mp4",
+    poster: "/assets/videos/webgl2-tide-poster.webp",
+    projectHref: "/projects/webgl-interactive-matrix",
+  },
+  {
+    id: "reel-guofeng-game",
+    title: "Unity 2.5D 国风节气物候交互与场景演出实录",
+    category: "Unity · 国风交互",
+    duration: "00:10",
+    tech: ["Unity 2022.3", "节气气象粒子", "东方像素美术"],
+    description: "2K 高帧率实机截取：展现江南春谷花瓣飘落、飞鸟动态路径、水上乌篷船与朱金亭台光影交互流程。",
+    video: "/assets/videos/guofeng-game-reel.mp4",
+    poster: "/assets/videos/guofeng-game-poster.webp",
+    projectHref: "/projects/jingzhe",
+  },
+  {
     id: "reel-flower-interactive",
     title: "Arduino 传感 × Processing 实时水墨花卉交互",
     category: "传感交互 · 生成艺术",
@@ -98,6 +120,18 @@ export const COMPARE_PAIRS: ComparePair[] = [
     ctaHref: "/projects/xinghe-vfx",
   },
   {
+    id: "cmp-millet-unbox",
+    label: "商业礼盒开箱对照",
+    title: "高端商业礼盒设计 · 朱红烫金立体外观 vs 俯拍开箱五袋内构",
+    subtitle: "展示从外盒结构烫金版画到内部五袋分装、原木量勺与随盒食谱卡的一体化商业包装落地细节。",
+    beforeSrc: "/assets/works/brand/millet-red-hero.webp",
+    beforeLabel: "礼盒立体外观",
+    afterSrc: "/assets/works/brand/millet-red-open.webp",
+    afterLabel: "开箱内构陈列",
+    ctaLabel: "查看品牌与包装全案",
+    ctaHref: "/projects/brand-visuals",
+  },
+  {
     id: "cmp-pack-colorway",
     label: "商业包装配色对照",
     title: "高端商业包装视觉 · 朱红金箔 vs 深翠鎏金延展",
@@ -114,12 +148,12 @@ export const COMPARE_PAIRS: ComparePair[] = [
 export const RESUME_DATA = {
   headline: "数字媒体技术美术 · 3D 空间全景 · 实时交互与商业视觉",
   summary:
-    "沈阳航空航天大学数字媒体艺术专业本科在读（2024–2028）。兼具商业视觉审美与全栈图形工程执行力，覆盖 Blender 4K/8K 720° 空间全景与会展特装表现、Unity URP/HDRP 3D 游戏与 HLSL 实时特效、Unreal Engine 5.7 C++ 原型、WebGL2 / Three.js 生成式交互以及 Python + FunASR ONNX + FFmpeg AI 视频自动化工具研发。",
+    "深耕数字媒体艺术与实时图形工程的跨界创作者。兼具商业视觉审美与全栈技术落地能力，覆盖 Blender 4K/8K 720° 空间全景与会展特装表现、Unity URP/HDRP 3D 游戏与 HLSL 实时特效、Unreal Engine 5.7 C++ 原型、WebGL2 / Three.js 流体与无人机编队仿真，以及 Python + FunASR ONNX + FFmpeg AI 视频自动化工具研发。",
   metrics: [
     { value: "11", label: "线上 4K/8K 720° 全景机位" },
-    { value: "8+", label: "完整跨领域落地案例" },
+    { value: "10+", label: "完整跨领域落地案例" },
+    { value: "6", label: "组实机动态视频演示" },
     { value: "12", label: "自研 HDRP HLSL 着色器" },
-    { value: "4", label: "实时渲染与交互引擎栈" },
   ],
   skills: [
     {

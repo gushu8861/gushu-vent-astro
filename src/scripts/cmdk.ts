@@ -10,7 +10,7 @@ export interface CmdItem {
   subtitle: string;
   keywords: string;
   href?: string;
-  action?: "copy-email" | "copy-phone" | "print-resume";
+  action?: "copy-email" | "print-resume";
   badge?: string;
 }
 
@@ -20,7 +20,6 @@ export function initCommandPalette() {
 
   const items: CmdItem[] = JSON.parse(modal.dataset.items || "[]");
   const email = modal.dataset.email || "gushugushu91@gmail.com";
-  const phone = modal.dataset.phone || "18633938861";
 
   const input = modal.querySelector<HTMLInputElement>("[data-cmdk-input]")!;
   const listEl = modal.querySelector<HTMLElement>("[data-cmdk-list]")!;
@@ -66,13 +65,12 @@ export function initCommandPalette() {
     close();
     if (item.action === "copy-email") {
       copyQuick(email, `已复制邮箱：${email} ✓`);
-    } else if (item.action === "copy-phone") {
-      copyQuick(phone, `已复制电话：${phone} ✓`);
     } else if (item.action === "print-resume") {
       if (window.location.pathname.startsWith("/resume")) window.print();
       else window.location.href = "/resume/?print=1";
     } else if (item.href) {
-      window.location.href = item.href;
+      if (item.href.startsWith("http")) window.open(item.href, "_blank", "noopener,noreferrer");
+      else window.location.href = item.href;
     }
   };
 

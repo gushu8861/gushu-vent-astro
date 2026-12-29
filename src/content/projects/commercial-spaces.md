@@ -1,7 +1,7 @@
 ---
 title: Blender 8K 商业空间与会展渲染
 category: Cycles 8K 全景 · 企业特装空间表现
-order: 6
+order: 7
 featured: true
 role: 三维空间建模 · 灯光渲染 · 全景输出
 timeline: 2026.06 – 09

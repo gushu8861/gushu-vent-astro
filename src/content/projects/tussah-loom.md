@@ -1,7 +1,7 @@
 ---
 title: WebGL2 参数化织造交互系统
 category: WebGL2 GLSL · Three.js 实时生成艺术
-order: 5
+order: 6
 featured: true
 role: 独立视觉、交互与全栈图形开发
 timeline: "2026.12"

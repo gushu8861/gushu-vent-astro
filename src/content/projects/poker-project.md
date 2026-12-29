@@ -1,7 +1,7 @@
 ---
 title: Arduino × Unity 跨端 3D 策略游戏
 category: 串口 / UDP 实时通信 · Unity URP 交互
-order: 7
+order: 8
 featured: false
 role: 玩法系统 · 硬件通信 · Unity 3D 视觉表现
 timeline: 2026.09 – 10

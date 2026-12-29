@@ -15,10 +15,10 @@ const cmdItems: CmdItem[] = [
 
   // Quick Actions
   { id: "act-email", group: "快捷操作", title: `一键复制联系邮箱（${site.email}）`, subtitle: "复制到剪贴板，便于直接发信合作", keywords: "email mail 邮箱 复制 联系", action: "copy-email", badge: "复制" },
-  { id: "act-phone", group: "快捷操作", title: "一键复制联系电话（18633938861）", subtitle: "直接复制到剪贴板", keywords: "phone tel 电话 联系", action: "copy-phone", badge: "复制" },
+  { id: "act-github", group: "快捷操作", title: "访问 GitHub 开源主页（@gushu8861）", subtitle: "查看公开代码仓库与技术项目", keywords: "github code 开源 仓库", href: "https://github.com/gushu8861", badge: "外链" },
   { id: "act-print", group: "快捷操作", title: "打印 / 导出 PDF 个人简历", subtitle: "打开打印精排模式保存离线简历", keywords: "print pdf 简历 导出", action: "print-resume", badge: "PDF" },
 
-  // All 8 Case Studies
+  // All Case Studies
   ...projects.map((p) => ({
     id: `proj-${p.id}`,
     group: "深度案例",
@@ -69,7 +69,6 @@ const cmdItems: CmdItem[] = [
   data-cmdk
   data-items={JSON.stringify(cmdItems)}
   data-email={site.email}
-  data-phone="18633938861"
   aria-hidden="true"
   role="dialog"
   aria-modal="true"
