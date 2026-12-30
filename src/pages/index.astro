@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Topbar from "../components/Topbar.astro";
 import Hero from "../components/sections/Hero.astro";
+import MascotStage from "../components/sections/MascotStage.astro";
 import PanoramaSpotlight from "../components/sections/PanoramaSpotlight.astro";
 import ShowreelCinema from "../components/sections/ShowreelCinema.astro";
 import CompareShowcase from "../components/sections/CompareShowcase.astro";
@@ -20,7 +21,9 @@ import Footer from "../components/sections/Footer.astro";
   <Topbar path="/" />
   <main>
     <Hero />
-    <PanoramaSpotlight />
+    <MascotStage>
+      <PanoramaSpotlight />
+    </MascotStage>
     <ShowreelCinema />
     <CompareShowcase />
     <PortfolioArchive />

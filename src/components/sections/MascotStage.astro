@@ -1,0 +1,89 @@
+---
+/**
+ * Peeking Mascot + 4px Aurora Color Divider + Interactive 10×10px Pixel Grid Trail
+ * Wraps the Panorama Spotlight section directly below Hero, mirroring GitHub's
+ * peeking-mascot + rainbow-divider + interactive pixel-trail composition
+ * tailored for gushu.cc.cd's dark-luxury gallery aesthetic.
+ */
+---
+<div class="mascot-bridge" data-mascot-stage>
+  <!-- Upper Peeking Stage (flush with 4px aurora divider) -->
+  <div class="mascot-peek-stage">
+    <div class="mascot-bubble" data-mascot-bubble role="status" aria-live="polite"></div>
+
+    <!-- Ambient entrance & click pixel-square particles flanking the mascot -->
+    <svg class="mascot-sparks" data-mascot-sparks viewBox="0 0 260 160" aria-hidden="true"></svg>
+
+    <button
+      type="button"
+      class="mascot-trigger"
+      data-mascot-trigger
+      aria-label="互动彩蛋小灰鼠：跟随鼠标张望，点击触发像素火花"
+      title="点我试试 ✨"
+    >
+      <div class="mascot-rig" data-mascot-rig>
+        <img
+          class="mascot-img"
+          src="/assets/site/mascot-peek.webp"
+          alt="戴贝雷帽与眼镜的古树探头小灰鼠"
+          width="528"
+          height="370"
+          loading="eager"
+          decoding="async"
+          draggable="false"
+        />
+
+        <!-- Live Cursor-Tracking Eye Sockets (calibrated to 37.91%/63.66% & 62.48%/63.94%) -->
+        <span class="mascot-eye mascot-eye--left" aria-hidden="true">
+          <span class="mascot-pupil" data-mascot-pupil>
+            <span class="mascot-glint-main"></span>
+            <span class="mascot-glint-sub"></span>
+          </span>
+          <span class="mascot-eyelid" data-mascot-lid></span>
+        </span>
+        <span class="mascot-eye mascot-eye--right" aria-hidden="true">
+          <span class="mascot-pupil" data-mascot-pupil>
+            <span class="mascot-glint-main"></span>
+            <span class="mascot-glint-sub"></span>
+          </span>
+          <span class="mascot-eyelid" data-mascot-lid></span>
+        </span>
+
+        <!-- Subtle Dynamic Glasses Reflection Sheen -->
+        <span class="mascot-glasses-glint" data-mascot-glint aria-hidden="true"></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- 4px 6-Segment Aurora Color Divider Bar -->
+  <div class="mascot-divider" aria-hidden="true">
+    <span class="mascot-div-seg mascot-div-seg--1"></span>
+    <span class="mascot-div-seg mascot-div-seg--2"></span>
+    <span class="mascot-div-seg mascot-div-seg--3"></span>
+    <span class="mascot-div-seg mascot-div-seg--4"></span>
+    <span class="mascot-div-seg mascot-div-seg--5"></span>
+    <span class="mascot-div-seg mascot-div-seg--6"></span>
+  </div>
+
+  <!-- Interactive 10×10px Pixel Grid Trail Zone framing the Panorama Showcase -->
+  <div class="mascot-grid-zone" data-mascot-grid-zone>
+    <div class="mascot-grid-bg" aria-hidden="true">
+      <canvas class="mascot-trail-canvas" data-mascot-trail></canvas>
+      <!-- Breathing Corner Pixel Clusters (left & right top corners) -->
+      <div class="mascot-corner mascot-corner--left">
+        <span class="mc-dot mc-dot--1"></span>
+        <span class="mc-dot mc-dot--2"></span>
+        <span class="mc-dot mc-dot--3"></span>
+      </div>
+      <div class="mascot-corner mascot-corner--right">
+        <span class="mc-dot mc-dot--4"></span>
+        <span class="mc-dot mc-dot--5"></span>
+        <span class="mc-dot mc-dot--6"></span>
+      </div>
+    </div>
+
+    <div class="mascot-slot-content">
+      <slot />
+    </div>
+  </div>
+</div>
