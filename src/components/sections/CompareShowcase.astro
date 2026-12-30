@@ -31,9 +31,9 @@ const first = COMPARE_PAIRS[0];
 
   <div class="compare-card">
     <div class="compare-stage" data-cmp-stage style="--split: 50%">
-      <img class="cmp-img cmp-img--after" data-cmp-after src={first.afterSrc} alt={first.afterLabel} loading="lazy" />
+      <img class="cmp-img cmp-img--after" data-cmp-after src={first.afterSrc} alt={first.afterLabel} loading="lazy" decoding="async" />
       <div class="cmp-before-clip">
-        <img class="cmp-img cmp-img--before" data-cmp-before src={first.beforeSrc} alt={first.beforeLabel} loading="lazy" />
+        <img class="cmp-img cmp-img--before" data-cmp-before src={first.beforeSrc} alt={first.beforeLabel} loading="lazy" decoding="async" />
       </div>
 
       <span class="cmp-pill cmp-pill--left" data-cmp-before-label>{first.beforeLabel}</span>

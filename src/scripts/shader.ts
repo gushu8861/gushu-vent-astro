@@ -334,13 +334,11 @@ export function initShader(canvas: HTMLCanvasElement) {
   let W = 0;
   let H = 0;
   let dpr = 1;
-  let cachedTop = 0;
-  let cachedBottom = 0;
+  let cachedDocTop = 0;
   let cachedHeight = 1;
   const updateRect = () => {
     const r = canvas.getBoundingClientRect();
-    cachedTop = r.top;
-    cachedBottom = r.bottom;
+    cachedDocTop = r.top + (window.scrollY || 0);
     cachedHeight = r.height || 1;
   };
   const resize = () => {
@@ -362,13 +360,13 @@ export function initShader(canvas: HTMLCanvasElement) {
   let running = false;
 
   if (!calm) {
-    window.addEventListener("scroll", () => { if (running) updateRect(); }, { passive: true });
     window.addEventListener(
       "mousemove",
       (e) => {
         if (!running) return;
-        if (e.clientY < cachedTop || e.clientY > cachedBottom) { last = null; return; }
-        const x = e.clientX / cachedHeight, y = -(e.clientY - cachedTop) / cachedHeight;
+        const top = cachedDocTop - (window.scrollY || 0);
+        if (e.clientY < top || e.clientY > top + cachedHeight) { last = null; return; }
+        const x = e.clientX / cachedHeight, y = -(e.clientY - top) / cachedHeight;
         if (last) { push.x += (x - last.x) * 0.1; push.y += (y - last.y) * 0.1; }
         last = { x, y };
       },

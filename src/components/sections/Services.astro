@@ -19,7 +19,7 @@ const pad = (v: number) => String(v).padStart(2, "0");
         </div>
         <div class="services-detail">
           <div class="services-image">
-            {services.map((s, i) => <img class={i === 0 ? "is-on" : undefined} src={s.image} alt={s.alt} loading="lazy" />)}
+            {services.map((s, i) => <img class={i === 0 ? "is-on" : undefined} src={s.image} alt={s.alt} loading="lazy" decoding="async" />)}
           </div>
           <div class="services-captions" data-caps>
             {services[0].captions.map((c) => <p class="body">{c}</p>)}

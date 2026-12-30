@@ -28,22 +28,32 @@ if (el) {
       })
     );
     caps.classList.remove("is-in");
-    void caps.offsetWidth;
-    caps.classList.add("is-in");
+    requestAnimationFrame(() => caps.classList.add("is-in"));
     fill.style.width = `${((i + 1) / n) * 100}%`;
     counter.textContent = String(i + 1).padStart(2, "0");
   };
+
+  // Pre-cache document bounds so scroll NEVER calls getBoundingClientRect() / offsetHeight!
+  let docTop = 0;
+  let totalRange = 1;
+  const measureBounds = () => {
+    const r = el.getBoundingClientRect();
+    docTop = r.top + (window.scrollY || 0);
+    totalRange = Math.max(el.offsetHeight - window.innerHeight, 1);
+  };
+  measureBounds();
+  window.addEventListener("load", measureBounds, { once: true });
+  window.addEventListener("resize", measureBounds, { passive: true });
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(measureBounds).observe(el);
+
   onScrollFrame(() => {
-    const rect = el.getBoundingClientRect();
-    const total = Math.max(el.offsetHeight - window.innerHeight, 1);
-    const p = Math.min(Math.max(-rect.top, 0), total) / total;
+    const p = Math.min(Math.max((window.scrollY || 0) - docTop, 0), totalRange) / totalRange;
     apply(Math.max(0, Math.min(n - 1, Math.floor(p * n * 0.999))));
   });
   names.forEach((nm, i) =>
     nm.addEventListener("click", () => {
-      const rect = el.getBoundingClientRect();
-      const total = Math.max(el.offsetHeight - window.innerHeight, 1);
-      scrollToY(window.scrollY + rect.top + ((i + 0.5) / n) * total);
+      measureBounds();
+      scrollToY(docTop + ((i + 0.5) / n) * totalRange);
     })
   );
 }

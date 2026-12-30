@@ -21,10 +21,13 @@ export function initMotionEnhancements() {
     cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   };
   measureMaxScroll();
+  let maxTimer = 0;
+  const scheduleMaxScroll = () => {
+    window.clearTimeout(maxTimer);
+    maxTimer = window.setTimeout(measureMaxScroll, 180);
+  };
   window.addEventListener("load", measureMaxScroll, { once: true });
-  if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(measureMaxScroll).observe(document.body);
-  }
+  window.addEventListener("resize", scheduleMaxScroll, { passive: true });
 
   onScrollFrame(() => {
     const scrollTop = window.scrollY || 0;

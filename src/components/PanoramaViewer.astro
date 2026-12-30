@@ -52,7 +52,7 @@ const activeScene = scenes.find((s) => s.id === initialSceneId) ?? scenes[0];
 
   <div class="pano-viewport" data-pano-stage data-lenis-prevent>
     <canvas class="pano-canvas" data-pano-canvas></canvas>
-    <img class="pano-fallback-img" data-pano-fallback src={activeScene?.preview} alt={activeScene?.title} loading="lazy" />
+    <img class="pano-fallback-img" data-pano-fallback src={activeScene?.preview} alt={activeScene?.title} loading="lazy" decoding="async" />
     <div class="pano-hotspots" data-pano-hotspots></div>
 
     <!-- Top-Left Info HUD -->
@@ -192,7 +192,7 @@ const activeScene = scenes.find((s) => s.id === initialSceneId) ?? scenes[0];
               data-pano-scene={s.id}
               aria-current={s.id === activeScene?.id ? "true" : "false"}
             >
-              <img src={s.thumb} alt={s.title} loading="lazy" />
+              <img src={s.thumb} alt={s.title} loading="lazy" decoding="async" />
               <span class="pano-thumb-venue">{s.venueName}</span>
               <span class="pano-thumb-name">{s.title.split("·").pop()?.trim() || s.title}</span>
             </button>

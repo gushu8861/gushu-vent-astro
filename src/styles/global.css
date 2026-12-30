@@ -514,7 +514,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .pano-hs:hover .pano-hs-dot { transform: scale(1.14); }
 .pano-hs-label {
   padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap;
-  background: rgba(14, 14, 18, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: rgba(14, 14, 18, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.18); color: #fff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
@@ -526,7 +526,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 }
 .pano-meta-pill {
   pointer-events: auto; max-width: 440px; padding: 12px 16px; border-radius: 14px;
-  background: rgba(14, 14, 18, 0.68); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(14, 14, 18, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .pano-meta-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
@@ -540,7 +540,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 
 .pano-compass {
   display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px;
-  border-radius: 14px; background: rgba(14, 14, 18, 0.65); backdrop-filter: blur(12px);
+  border-radius: 14px; background: rgba(14, 14, 18, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .pano-compass-ring { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); }
@@ -555,7 +555,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .pano-controls {
   position: absolute; right: 16px; top: 96px; z-index: 6;
   display: flex; flex-direction: column; gap: 4px; padding: 5px; border-radius: 14px;
-  background: rgba(14, 14, 18, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(14, 14, 18, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
@@ -585,7 +585,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .pano-popover {
   position: absolute; left: 20px; bottom: 136px; z-index: 7; width: min(360px, calc(100% - 40px));
   padding: 16px 18px; border-radius: 16px;
-  background: rgba(16, 16, 20, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: rgba(16, 16, 20, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
 }
@@ -598,7 +598,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .pano-hint {
   position: absolute; left: 50%; bottom: 130px; transform: translateX(-50%); z-index: 5;
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-  background: rgba(14, 14, 18, 0.72); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(14, 14, 18, 0.88); border: 1px solid rgba(255,255,255,0.16);
   color: rgba(255,255,255,0.88); font-size: 12.5px; white-space: nowrap; pointer-events: none;
   transition: opacity 0.4s ease;
 }
@@ -612,13 +612,13 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .pano-dock-toggle {
   pointer-events: auto; display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16);
-  background: rgba(14, 14, 18, 0.74); backdrop-filter: blur(10px); color: rgba(255,255,255,0.85);
+  background: rgba(14, 14, 18, 0.88); color: rgba(255,255,255,0.85);
   font-size: 12px; cursor: pointer;
 }
 .pano-dock.is-collapsed .pano-dock-toggle svg { transform: rotate(180deg); }
 .pano-strip {
   pointer-events: auto; display: flex; gap: 8px; max-width: 100%; overflow-x: auto;
-  padding: 8px; border-radius: 16px; background: rgba(14, 14, 18, 0.72); backdrop-filter: blur(14px);
+  padding: 8px; border-radius: 16px; background: rgba(14, 14, 18, 0.88);
   border: 1px solid rgba(255,255,255,0.14); scrollbar-width: none; -ms-overflow-style: none;
   transition: max-height 0.28s ease, opacity 0.25s ease, padding 0.25s ease;
   max-height: 110px;
@@ -659,7 +659,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .venue-card:hover .venue-card-media img { transform: scale(1.05); }
 .venue-card-badge {
   position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px;
-  background: rgba(14,14,18,0.76); backdrop-filter: blur(8px); color: #a7f3d0; font-size: 11.5px; font-weight: 600;
+  background: rgba(14,14,18,0.88); color: #a7f3d0; font-size: 11.5px; font-weight: 600;
 }
 .venue-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; }
 .venue-card-top { display: flex; justify-content: space-between; align-items: center; }
@@ -686,7 +686,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 /* ============================================================================
  * Filterable Complete Works Archive & High-Res Lightbox
  * ========================================================================== */
-.archive { padding: 96px 20px 110px; display: flex; flex-direction: column; gap: 36px; }
+.archive { padding: 96px 20px 110px; display: flex; flex-direction: column; gap: 36px; content-visibility: auto; contain-intrinsic-size: auto 1800px; }
 .archive-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .archive-title-col { display: flex; flex-direction: column; gap: 8px; }
 .archive-desc { max-width: 520px; }
@@ -726,11 +726,11 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 }
 .archive-cat-pill {
   padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
-  background: rgba(14,14,18,0.72); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(14,14,18,0.86); color: #fff; border: 1px solid rgba(255,255,255,0.14);
 }
 .archive-zoom-pill {
   padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
-  background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); color: #fff; opacity: 0; transform: translateY(-4px);
+  background: rgba(18,18,24,0.82); color: #fff; opacity: 0; transform: translateY(-4px);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .archive-card:hover .archive-zoom-pill { opacity: 1; transform: translateY(0); }
@@ -868,7 +868,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 }
 .pano-pro-bar {
   display: inline-flex; align-items: center; gap: 4px; padding: 5px; border-radius: 13px;
-  background: rgba(14, 14, 18, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(14, 14, 18, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .pano-pro-btn {
@@ -885,7 +885,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .pano-tune-panel {
   position: absolute; top: 96px; right: 74px; z-index: 7; width: 224px;
   padding: 14px 16px; border-radius: 14px; display: flex; flex-direction: column; gap: 12px;
-  background: rgba(14, 14, 18, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: rgba(14, 14, 18, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -901,7 +901,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
   position: absolute; left: 50%; top: 18px; z-index: 9;
   transform: translateX(-50%) translateY(-10px); opacity: 0; pointer-events: none;
   padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
-  background: rgba(16, 28, 24, 0.92); backdrop-filter: blur(12px);
+  background: rgba(16, 28, 24, 0.95);
   border: 1px solid rgba(52, 211, 153, 0.48); color: #d1fae5; white-space: nowrap;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   transition: opacity 0.24s ease, transform 0.24s ease;
@@ -942,7 +942,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
   width: 44px; height: 44px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(18, 18, 22, 0.84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(18, 18, 22, 0.94);
   color: var(--white); cursor: pointer; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s var(--ease-out), border-color 0.2s ease, background 0.2s ease;
@@ -954,7 +954,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
   position: fixed; left: 50%; bottom: 32px; z-index: 80;
   transform: translateX(-50%) translateY(14px); opacity: 0; pointer-events: none;
   padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 500;
-  background: rgba(16, 26, 22, 0.94); backdrop-filter: blur(14px);
+  background: rgba(16, 26, 22, 0.96);
   border: 1px solid rgba(52, 211, 153, 0.5); color: #d1fae5;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   transition: opacity 0.24s ease, transform 0.24s var(--ease-out);
@@ -1035,7 +1035,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 }
 
 /* --- Showreel Cinema Section & Modal --- */
-.showreel { padding: 80px 20px 44px; display: flex; flex-direction: column; gap: 32px; }
+.showreel { padding: 80px 20px 44px; display: flex; flex-direction: column; gap: 32px; content-visibility: auto; contain-intrinsic-size: auto 920px; }
 .showreel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .showreel-title-col { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
 .showreel-desc { max-width: 440px; }
@@ -1063,7 +1063,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 }
 .reel-badge, .reel-dur {
   padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
-  background: rgba(12, 12, 16, 0.74); backdrop-filter: blur(8px);
+  background: rgba(12, 12, 16, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14); color: #fff;
 }
 .reel-badge { color: #a7f3d0; }
@@ -1071,7 +1071,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
   position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
   width: 54px; height: 54px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; padding-left: 3px;
-  background: rgba(16, 16, 20, 0.74); backdrop-filter: blur(10px);
+  background: rgba(16, 16, 20, 0.88);
   border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff;
   transition: transform 0.25s var(--ease-out), background 0.25s ease, opacity 0.25s ease;
 }
@@ -1108,7 +1108,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 }
 
 /* --- Before / After Interactive Diff Slider --- */
-.compare { padding: 56px 20px 44px; display: flex; flex-direction: column; gap: 28px; }
+.compare { padding: 56px 20px 44px; display: flex; flex-direction: column; gap: 28px; content-visibility: auto; contain-intrinsic-size: auto 760px; }
 .compare-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .compare-title-col { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
 .compare-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1130,7 +1130,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .cmp-pill {
   position: absolute; top: 16px; z-index: 4; padding: 6px 14px; border-radius: 999px;
   font-size: 12px; font-weight: 600; pointer-events: none;
-  background: rgba(14, 14, 18, 0.78); backdrop-filter: blur(10px);
+  background: rgba(14, 14, 18, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.18); color: #fff;
 }
 .cmp-pill--left { left: 16px; color: #a7f3d0; }
@@ -1181,7 +1181,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .lab-pill {
   display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px;
   font-size: 11.5px; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.86);
-  background: rgba(12, 12, 16, 0.72); backdrop-filter: blur(10px);
+  background: rgba(12, 12, 16, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .lab-toast {
@@ -1323,15 +1323,15 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
   position: relative;
   width: 100%;
   overflow-x: clip;
-  margin-top: 4px;
+  margin-top: -68px;
   z-index: 4;
 }
 
 .mascot-peek-stage {
   position: relative;
   width: 100%;
-  height: 256px;
-  padding-top: 64px;
+  height: 304px;
+  padding-top: 66px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1342,7 +1342,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 
 .mascot-bubble {
   position: absolute;
-  bottom: 204px;
+  bottom: 242px;
   left: 50%;
   transform: translateX(-50%) translateY(10px) scale(0.92);
   opacity: 0;
@@ -1443,8 +1443,8 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 
 .mascot-trigger {
   position: relative;
-  width: 260px;
-  height: 188px;
+  width: 300px;
+  height: 238px;
   padding: 0;
   margin: 0;
   border: 0;
@@ -1554,9 +1554,10 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 }
 
 @media (max-width: 809px) {
-  .mascot-peek-stage { height: 214px; padding-top: 62px; }
-  .mascot-trigger { width: 204px; height: 148px; }
-  .mascot-bubble { bottom: 162px; font-size: 12.5px; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
+  .mascot-bridge { margin-top: -24px; }
+  .mascot-peek-stage { height: 254px; padding-top: 64px; }
+  .mascot-trigger { width: 236px; height: 186px; }
+  .mascot-bubble { bottom: 194px; font-size: 12.5px; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
   .mascot-bubble.is-cmdk { padding: 9px 16px; font-size: 14px; }
   .mb-kbd { font-size: 12.5px; padding: 1.5px 6px; }
   .mascot-grid-bg { height: 320px; }

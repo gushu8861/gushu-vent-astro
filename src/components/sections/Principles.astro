@@ -25,7 +25,7 @@ const icons: Record<string, string> = {
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[c.icon]} />
           </div>
           <div class="pcard-face pcard-back">
-            <img src={c.image} alt={c.alt} loading="lazy" />
+            <img src={c.image} alt={c.alt} loading="lazy" decoding="async" />
             <p>{c.description}</p>
           </div>
         </div>

@@ -10,7 +10,7 @@ const { contact } = site;
       <ScrollWords as="h2" class="h2 balance" text={contact.heading} />
       <div class="contact-cards-row">
         <div class="contact-card">
-          <div class="contact-avatar"><img src="/assets/site/avatar.webp" alt={site.name} loading="lazy" /></div>
+          <div class="contact-avatar"><img src="/assets/site/avatar.webp" alt={site.name} loading="lazy" decoding="async" /></div>
           <a class="body" href={site.phone.href} target="_blank" rel="noreferrer">{site.phone.label}</a>
         </div>
         <button type="button" class="contact-copy-btn" data-copy-email={site.email}>

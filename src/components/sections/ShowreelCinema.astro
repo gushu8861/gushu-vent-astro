@@ -31,7 +31,7 @@ import Icon from "../Icon.astro";
         data-audio={item.hasAudio ? "true" : "false"}
       >
         <button type="button" class="reel-media" data-reel-open aria-label={`播放实机视频：${item.title}`}>
-          <img class="reel-poster" src={item.poster} alt={item.title} loading="lazy" />
+          <img class="reel-poster" src={item.poster} alt={item.title} loading="lazy" decoding="async" />
           <video
             class="reel-preview"
             data-reel-preview

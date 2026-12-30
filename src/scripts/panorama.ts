@@ -930,12 +930,27 @@ export function initPanoramaViewer(root: HTMLElement) {
   };
 
   if (typeof IntersectionObserver !== "undefined") {
+    // Pre-decode & upload initial panorama during idle BEFORE user scrolls down to avoid texImage2D scroll hitch!
+    const prewarm = () => {
+      if (!initialized) {
+        initialized = true;
+        setupGL();
+        resize();
+        if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(stage);
+        syncModeBtns();
+        loadScene(currentScene.id, urlYaw, urlPitch, urlFov);
+      }
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+    if (ric) ric(prewarm, { timeout: 1400 });
+    else window.setTimeout(prewarm, 900);
+
     new IntersectionObserver(
       (entries) => {
         inView = entries[0]?.isIntersecting ?? true;
         if (inView) boot();
       },
-      { rootMargin: "220px 0px" }
+      { rootMargin: "260px 0px" }
     ).observe(root);
   } else {
     boot();

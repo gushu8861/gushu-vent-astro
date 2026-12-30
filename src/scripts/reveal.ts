@@ -37,11 +37,13 @@ if (!reducedMotion() && (words.length || blocks.length)) {
   };
 
   measureAll();
+  let measureTimer = 0;
+  const scheduleMeasure = () => {
+    window.clearTimeout(measureTimer);
+    measureTimer = window.setTimeout(measureAll, 160);
+  };
   window.addEventListener("load", measureAll, { once: true });
-  window.addEventListener("resize", measureAll, { passive: true });
-  if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(measureAll).observe(document.body);
-  }
+  window.addEventListener("resize", scheduleMeasure, { passive: true });
 
   onScrollFrame(() => {
     const sy = window.scrollY || 0;

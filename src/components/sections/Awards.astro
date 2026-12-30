@@ -15,7 +15,7 @@ import ScrollWords from "../ScrollWords.astro";
               <h4 class="h4 balance">{r.project}</h4>
               <p class="body muted">{r.award}</p>
             </div>
-            <div class="award-preview"><img src={r.cover} alt={r.alt} loading="lazy" /></div>
+            <div class="award-preview"><img src={r.cover} alt={r.alt} loading="lazy" decoding="async" /></div>
           </a>
         </>
       ))}
@@ -23,7 +23,7 @@ import ScrollWords from "../ScrollWords.astro";
   </div>
   <div class="award-cursor" aria-hidden="true" data-cursor>
     <div class="award-cursor-inner">
-      {site.awards.map((r) => <img src={r.cover} alt="" loading="lazy" />)}
+      {site.awards.map((r) => <img src={r.cover} alt="" loading="lazy" decoding="async" />)}
     </div>
   </div>
 </section>

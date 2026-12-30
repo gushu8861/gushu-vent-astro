@@ -47,7 +47,7 @@ const n = slides.length;
         <div class="pc-fallback">
           {slides.map((s) => (
             <section class="pc-fb-slide pc-ref-active">
-              <div class="pc-fb-media"><img src={s.src} alt={s.alt} loading="lazy" /></div>
+              <div class="pc-fb-media"><img src={s.src} alt={s.alt} loading="lazy" decoding="async" /></div>
               <div class="pc-center">
                 <a class="pc-ref-link" href={s.link} aria-label={`打开 ${s.title}`}>
                   <span class="pc-ref-ltr pc-cat">{s.category}</span>
