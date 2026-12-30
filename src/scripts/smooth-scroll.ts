@@ -1,11 +1,15 @@
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { reducedMotion } from "./lib";
 
-// lenis smooth scrolling (lerp 0.1), exposed on window for programmatic scrolls.
-// Skipped entirely when the visitor prefers reduced motion.
+// Native high-refresh-rate (60–240Hz+) Lenis smooth scrolling synced with GSAP ScrollTrigger.
 if (!reducedMotion()) {
-  const lenis = new Lenis({ lerp: 0.1 });
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.ticker.lagSmoothing(0);
+  const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
   window.__lenis = lenis;
+  lenis.on("scroll", ScrollTrigger.update);
   const loop = (t: number) => {
     lenis.raf(t);
     requestAnimationFrame(loop);

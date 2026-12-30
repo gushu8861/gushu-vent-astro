@@ -838,9 +838,11 @@ export function initPanoramaViewer(root: HTMLElement) {
   let lastT = performance.now();
   let running = false;
   let initialized = false;
+  let lastConeFov = -1;
+  let lastCompassDeg = -1;
 
   const tick = (now: number) => {
-    const dt = Math.min(0.05, (now - lastT) / 1000);
+    const dt = Math.min(0.05, Math.max(0.0005, (now - lastT) / 1000));
     lastT = now;
 
     if (autoRotate && !dragging && !gyroEnabled) {
@@ -856,7 +858,6 @@ export function initPanoramaViewer(root: HTMLElement) {
     fade += (targetFade - fade) * (1 - Math.exp(-9 * dt));
 
     if (glReady && gl) {
-      if (viewW !== Math.round(stage.clientWidth) || viewH !== Math.round(stage.clientHeight)) resize();
       gl.uniform1i(uni.uTex, 0);
       gl.uniform1f(uni.uAspect, viewW / viewH);
       gl.uniform1f(uni.uYaw, yaw * DEG);
@@ -883,21 +884,28 @@ export function initPanoramaViewer(root: HTMLElement) {
       }
     }
 
-    // Update Radar Cone Compass
+    // Update Radar Cone Compass (zero redundant SVG path/DOM churn at 240fps!)
     const normYaw = ((yaw % 360) + 360) % 360;
     if (compassNeedle) compassNeedle.style.transform = `rotate(${(-normYaw).toFixed(1)}deg)`;
     if (compassCone) {
-      const halfAngle = clamp(fov * 0.55, 22, 65) * DEG;
-      const r = 18;
-      const x1 = 20 - Math.sin(halfAngle) * r;
-      const y1 = 20 - Math.cos(halfAngle) * r;
-      const x2 = 20 + Math.sin(halfAngle) * r;
-      const y2 = 20 - Math.cos(halfAngle) * r;
-      compassCone.setAttribute("d", `M20,20 L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z`);
-      compassCone.style.transformOrigin = "20px 20px";
+      if (Math.abs(fov - lastConeFov) > 0.25) {
+        lastConeFov = fov;
+        const halfAngle = clamp(fov * 0.55, 22, 65) * DEG;
+        const r = 18;
+        const x1 = 20 - Math.sin(halfAngle) * r;
+        const y1 = 20 - Math.cos(halfAngle) * r;
+        const x2 = 20 + Math.sin(halfAngle) * r;
+        const y2 = 20 - Math.cos(halfAngle) * r;
+        compassCone.setAttribute("d", `M20,20 L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z`);
+        compassCone.style.transformOrigin = "20px 20px";
+      }
       compassCone.style.transform = `rotate(${(-normYaw).toFixed(1)}deg)`;
     }
-    if (compassDeg) compassDeg.textContent = `${Math.round(normYaw)}°`;
+    const roundedDeg = Math.round(normYaw);
+    if (compassDeg && roundedDeg !== lastCompassDeg) {
+      lastCompassDeg = roundedDeg;
+      compassDeg.textContent = `${roundedDeg}°`;
+    }
 
     updateHotspots();
 
@@ -910,6 +918,7 @@ export function initPanoramaViewer(root: HTMLElement) {
       initialized = true;
       setupGL();
       resize();
+      if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(stage);
       syncModeBtns();
       loadScene(currentScene.id, urlYaw, urlPitch, urlFov);
     }

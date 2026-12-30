@@ -13,7 +13,6 @@ import { initCompareShowcase } from "./compare";
 import { initCommandPalette } from "./cmdk";
 import { initMotionEnhancements } from "./motion-enhance";
 import { initShaderLab } from "./shader-lab";
-import { initMascotStage } from "./mascot-stage";
 import "./reveal";
 import "./fx/about";
 import "./fx/awards";
@@ -33,4 +32,8 @@ initCompareShowcase();
 initCommandPalette();
 initMotionEnhancements();
 initShaderLab();
-initMascotStage();
+
+// Code-split Three.js + GLTFLoader strictly onto pages with the 3D Mascot Stage
+if (document.querySelector("[data-mascot-stage]")) {
+  import("./mascot-stage").then(({ initMascotStage }) => initMascotStage());
+}

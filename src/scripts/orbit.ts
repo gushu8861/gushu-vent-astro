@@ -73,14 +73,24 @@ export function initOrbit(root: HTMLElement) {
     return root;
   };
   let scroller = findScroller();
+  let scrollerDocTop = 0;
+  let scrollerRange = 1;
+  let rootRect = { left: 0, top: 0, width: 1, height: 1 };
+  const measureBounds = () => {
+    const sy = window.scrollY || 0;
+    const sr = scroller.getBoundingClientRect();
+    scrollerDocTop = sr.top + sy;
+    scrollerRange = Math.max(1, scroller.offsetHeight - window.innerHeight);
+    const rr = root.getBoundingClientRect();
+    rootRect = { left: rr.left, top: rr.top, width: rr.width || 1, height: rr.height || 1 };
+  };
+  measureBounds();
+  window.addEventListener("load", measureBounds, { once: true });
+
   const progress = new Spring(0, 80, 24, 0.6);
   const mx = new Spring(0, 40, 18, 0.8);
   const my = new Spring(0, 40, 18, 0.8);
-  const readProgress = () => {
-    const rect = scroller.getBoundingClientRect();
-    const range = scroller.offsetHeight - window.innerHeight;
-    return range > 0 ? clamp01(-rect.top / range) : 0;
-  };
+  const readProgress = () => clamp01(((window.scrollY || 0) - scrollerDocTop) / scrollerRange);
   progress.jump(readProgress());
 
   const render = () => {
@@ -94,13 +104,11 @@ export function initOrbit(root: HTMLElement) {
       const r = spreadPx * c.laneR * s;
       const fade = smoothstep(0.08, 0.26, p) * (1 - smoothstep(0.66, 0.9, p));
       const hole = smoothstep(holeR * 0.82, holeR * 1.08, r);
-      const blur = Math.max(0, (0.55 - s) * 5);
       const x = c.dirX * r + mx.x * par * Math.min(s, 1.6);
       const y = c.dirY * r + my.x * par * Math.min(s, 1.6);
       c.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
       c.el.style.opacity = (fade * hole).toFixed(3);
       c.el.style.zIndex = String(Math.round(s * 100));
-      c.el.style.filter = `blur(${blur.toFixed(2)}px)`;
     }
   };
 
@@ -108,7 +116,7 @@ export function initOrbit(root: HTMLElement) {
   let last = 0;
   let inView = false;
   const tick = (t: number) => {
-    const dt = last ? (t - last) / 1000 : 1 / 60;
+    const dt = last ? Math.min((t - last) / 1000, 0.05) : 1 / 60;
     last = t;
     progress.set(readProgress());
     if (calm) progress.jump(progress.target);
@@ -124,7 +132,10 @@ export function initOrbit(root: HTMLElement) {
   };
   new IntersectionObserver((entries) => {
     inView = entries[0]?.isIntersecting ?? false;
-    if (inView && !raf) raf = requestAnimationFrame(tick);
+    if (inView) {
+      measureBounds();
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
   }).observe(root);
   render();
 
@@ -134,12 +145,12 @@ export function initOrbit(root: HTMLElement) {
     isMobile = size.w < 700;
     if (wasMobile !== isMobile) build();
     scroller = findScroller();
+    measureBounds();
     render();
   });
   window.addEventListener("mousemove", (e) => {
-    if (isMobile || calm) return;
-    const r = root.getBoundingClientRect();
-    mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-    my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-  });
+    if (!inView || isMobile || calm) return;
+    mx.set(((e.clientX - rootRect.left) / rootRect.width - 0.5) * 2);
+    my.set(((e.clientY - rootRect.top) / rootRect.height - 0.5) * 2);
+  }, { passive: true });
 }

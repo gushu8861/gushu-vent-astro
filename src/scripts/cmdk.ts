@@ -137,6 +137,7 @@ export function initCommandPalette() {
 
   triggers.forEach((t) => t.addEventListener("click", open));
   closeEls.forEach((c) => c.addEventListener("click", close));
+  window.addEventListener("gushu:open-cmdk", open);
 
   window.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

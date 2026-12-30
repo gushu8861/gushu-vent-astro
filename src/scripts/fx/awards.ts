@@ -46,7 +46,7 @@ if (root) {
   window.addEventListener(
     "mousemove",
     (e) => {
-      if (!desktop.matches) return;
+      if (!desktop.matches || hover === null) return;
       if (reducedMotion()) {
         sx.jump(e.clientX);
         sy.jump(e.clientY);

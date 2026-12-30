@@ -297,7 +297,7 @@ const COLORS: [number, number, number][] = [
 
 export function initShader(canvas: HTMLCanvasElement) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const gl: any = canvas.getContext("webgl2", { antialias: false, alpha: false });
+  const gl: any = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
   if (!gl) return;
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type);
@@ -334,6 +334,15 @@ export function initShader(canvas: HTMLCanvasElement) {
   let W = 0;
   let H = 0;
   let dpr = 1;
+  let cachedTop = 0;
+  let cachedBottom = 0;
+  let cachedHeight = 1;
+  const updateRect = () => {
+    const r = canvas.getBoundingClientRect();
+    cachedTop = r.top;
+    cachedBottom = r.bottom;
+    cachedHeight = r.height || 1;
+  };
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.5;
     W = canvas.clientWidth || 1;
@@ -341,20 +350,25 @@ export function initShader(canvas: HTMLCanvasElement) {
     canvas.width = Math.max(1, Math.round(W * dpr));
     canvas.height = Math.max(1, Math.round(H * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
+    updateRect();
   };
   resize();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
 
   const calm = reducedMotion();
-  // Cursor push: the pattern drags with the pointer's movement, then relaxes.
   const push = { x: 0, y: 0 };
   let last: { x: number; y: number } | null = null;
+  let raf = 0;
+  let running = false;
+
   if (!calm) {
+    window.addEventListener("scroll", () => { if (running) updateRect(); }, { passive: true });
     window.addEventListener(
       "mousemove",
       (e) => {
-        const r = canvas.getBoundingClientRect();
-        if (e.clientY < r.top || e.clientY > r.bottom) { last = null; return; }
-        const x = e.clientX / r.height, y = -(e.clientY - r.top) / r.height;
+        if (!running) return;
+        if (e.clientY < cachedTop || e.clientY > cachedBottom) { last = null; return; }
+        const x = e.clientX / cachedHeight, y = -(e.clientY - cachedTop) / cachedHeight;
         if (last) { push.x += (x - last.x) * 0.1; push.y += (y - last.y) * 0.1; }
         last = { x, y };
       },
@@ -378,15 +392,17 @@ export function initShader(canvas: HTMLCanvasElement) {
     return;
   }
 
-  let raf = 0;
-  let running = false;
   const t0 = performance.now();
-  const frame = () => {
+  let lastNow = t0;
+  const frame = (now: number) => {
     if (!running) return;
-    if (W !== canvas.clientWidth || H !== canvas.clientHeight) resize();
-    push.x *= 0.96;
-    push.y *= 0.96;
-    draw((performance.now() - t0) / 1000);
+    const dt = Math.min(0.05, Math.max(0.0005, (now - lastNow) / 1000));
+    lastNow = now;
+    // Frame-rate independent decay (identical feel at 60Hz & 240Hz!)
+    const decay = Math.pow(0.96, dt * 60);
+    push.x *= decay;
+    push.y *= decay;
+    draw((now - t0) / 1000);
     raf = requestAnimationFrame(frame);
   };
   new IntersectionObserver(
@@ -394,6 +410,8 @@ export function initShader(canvas: HTMLCanvasElement) {
       const vis = entries[0]?.isIntersecting ?? true;
       if (vis && !running) {
         running = true;
+        updateRect();
+        lastNow = performance.now();
         raf = requestAnimationFrame(frame);
       } else if (!vis) {
         running = false;

@@ -248,10 +248,13 @@ export function initShaderLab() {
   let smoothMx = 0.5;
   let smoothMy = 0.5;
 
+  let canvasRect = { left: 0, top: 0, width: 1, height: 1 };
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    const r = canvas.getBoundingClientRect();
+    canvasRect = { left: r.left, top: r.top, width: Math.max(1, r.width), height: Math.max(1, r.height) };
+    const w = Math.max(1, Math.round(r.width * dpr));
+    const h = Math.max(1, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -260,24 +263,37 @@ export function initShaderLab() {
     }
   };
   resize();
-  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
+  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("scroll", () => {
+    const r = canvas.getBoundingClientRect();
+    canvasRect = { left: r.left, top: r.top, width: Math.max(1, r.width), height: Math.max(1, r.height) };
+  }, { passive: true });
 
   canvas.addEventListener("pointermove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    mouseX = (e.clientX - r.left) / Math.max(1, r.width);
-    mouseY = 1.0 - (e.clientY - r.top) / Math.max(1, r.height);
-  });
+    mouseX = (e.clientX - canvasRect.left) / canvasRect.width;
+    mouseY = 1.0 - (e.clientY - canvasRect.top) / canvasRect.height;
+  }, { passive: true });
+
+  let valDensity = Number(inDensity.value);
+  let valSpeed = Number(inSpeed.value);
+  let valWarp = Number(inWarp.value);
+  let valGlow = Number(inGlow.value);
 
   const syncOutputs = () => {
-    const map: Array<[HTMLInputElement, string]> = [
-      [inDensity, "[data-lab-density-val]"],
-      [inSpeed, "[data-lab-speed-val]"],
-      [inWarp, "[data-lab-warp-val]"],
-      [inGlow, "[data-lab-glow-val]"],
+    valDensity = Number(inDensity.value);
+    valSpeed = Number(inSpeed.value);
+    valWarp = Number(inWarp.value);
+    valGlow = Number(inGlow.value);
+    const map: Array<[number, string]> = [
+      [valDensity, "[data-lab-density-val]"],
+      [valSpeed, "[data-lab-speed-val]"],
+      [valWarp, "[data-lab-warp-val]"],
+      [valGlow, "[data-lab-glow-val]"],
     ];
-    map.forEach(([inp, sel]) => {
+    map.forEach(([val, sel]) => {
       const el = root.querySelector<HTMLElement>(sel);
-      if (el) el.textContent = Number(inp.value).toFixed(2);
+      if (el) el.textContent = val.toFixed(2);
     });
   };
   [inDensity, inSpeed, inWarp, inGlow].forEach((inp) => inp.addEventListener("input", syncOutputs));
@@ -329,23 +345,24 @@ export function initShaderLab() {
   let fpsStamp = lastT;
 
   const loop = (now: number) => {
-    const dt = Math.min(0.05, (now - lastT) / 1000);
+    const dt = Math.min(0.05, Math.max(0.0005, (now - lastT) / 1000));
     lastT = now;
     if (!paused) simTime += dt;
 
-    smoothMx += (mouseX - smoothMx) * 0.08;
-    smoothMy += (mouseY - smoothMy) * 0.08;
+    // Frame-rate independent smoothing (silky 240fps!)
+    const mk = 1 - Math.exp(-5.0 * dt);
+    smoothMx += (mouseX - smoothMx) * mk;
+    smoothMy += (mouseY - smoothMy) * mk;
 
-    resize();
     const [cA, cB, cC] = PALETTES[paletteKey] || PALETTES.jade;
     gl.uniform2f(uni.uRes, canvas.width, canvas.height);
     gl.uniform1f(uni.uTime, simTime);
     gl.uniform2f(uni.uMouse, smoothMx, smoothMy);
     gl.uniform1i(uni.uMode, mode);
-    gl.uniform1f(uni.uDensity, Number(inDensity.value));
-    gl.uniform1f(uni.uSpeed, Number(inSpeed.value));
-    gl.uniform1f(uni.uWarp, Number(inWarp.value));
-    gl.uniform1f(uni.uGlow, Number(inGlow.value));
+    gl.uniform1f(uni.uDensity, valDensity);
+    gl.uniform1f(uni.uSpeed, valSpeed);
+    gl.uniform1f(uni.uWarp, valWarp);
+    gl.uniform1f(uni.uGlow, valGlow);
     gl.uniform3f(uni.uColA, cA[0], cA[1], cA[2]);
     gl.uniform3f(uni.uColB, cB[0], cB[1], cB[2]);
     gl.uniform3f(uni.uColC, cC[0], cC[1], cC[2]);

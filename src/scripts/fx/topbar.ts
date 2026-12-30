@@ -62,6 +62,15 @@ phone.addEventListener("change", () => {
   if (!phone.matches && open) setOpen(false);
 });
 
+let cachedHeroBottom = 140;
+const measureHero = () => {
+  const hero = document.getElementById("hero");
+  cachedHeroBottom = hero ? hero.getBoundingClientRect().bottom + (window.scrollY || 0) : 140;
+};
+measureHero();
+window.addEventListener("load", measureHero, { once: true });
+window.addEventListener("resize", measureHero, { passive: true });
+
 const onScroll = () => {
   const cur = window.scrollY || 0;
   if (Date.now() < suppress || open) {
@@ -69,11 +78,9 @@ const onScroll = () => {
     setHidden(0);
     return;
   }
-  const hero = document.getElementById("hero");
-  const heroBottom = hero ? hero.getBoundingClientRect().bottom + cur : 140;
   const down = cur > lastY + 2;
   const up = cur < lastY - 2;
-  if (cur < heroBottom - 40) setHidden(0);
+  if (cur < cachedHeroBottom - 40) setHidden(0);
   else if (down) setHidden(1);
   else if (up) setHidden(0);
   header.classList.toggle("is-scrolled", cur > 24);
@@ -81,4 +88,3 @@ const onScroll = () => {
 };
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
-window.addEventListener("resize", onScroll);

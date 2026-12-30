@@ -21,12 +21,15 @@ document.querySelectorAll<HTMLElement>("[data-ring]").forEach((root) => {
 
   let target = 0;
   let current = 0;
-  window.addEventListener("wheel", (e) => (target += e.deltaY * speed), { passive: true });
+  let inView = false;
+  let raf = 0;
+  window.addEventListener("wheel", (e) => { if (inView) target += e.deltaY * speed; }, { passive: true });
   let lastTouch: number | null = null;
   window.addEventListener("touchstart", (e) => (lastTouch = e.touches[0]?.clientY ?? null), { passive: true });
   window.addEventListener(
     "touchmove",
     (e) => {
+      if (!inView) return;
       const y = e.touches[0]?.clientY;
       if (y == null || lastTouch == null) return;
       target += (lastTouch - y) * speed * 1.6;
@@ -36,12 +39,29 @@ document.querySelectorAll<HTMLElement>("[data-ring]").forEach((root) => {
   );
   let last = 0;
   const tick = (t: number) => {
-    const dt = last ? Math.min((t - last) / 1000, 0.1) : 1 / 60;
+    const dt = last ? Math.min((t - last) / 1000, 0.05) : 1 / 60;
     last = t;
     target += spin * dt;
-    current += (target - current) * 0.08;
-    wheel.style.transform = `translate(-50%, -50%) rotate(${current}deg)`;
-    requestAnimationFrame(tick);
+    // Frame-rate independent exponential damping (identical feel at 60Hz and 240Hz!)
+    const k = 1 - Math.exp(-5.0 * dt);
+    current += (target - current) * k;
+    wheel.style.transform = `translate3d(-50%, -50%, 0) rotate(${current.toFixed(3)}deg)`;
+    if (inView) raf = requestAnimationFrame(tick);
+    else {
+      raf = 0;
+      last = 0;
+    }
   };
-  requestAnimationFrame(tick);
+  if (typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+        if (inView && !raf) raf = requestAnimationFrame(tick);
+      },
+      { rootMargin: "160px 0px" }
+    ).observe(root);
+  } else {
+    inView = true;
+    raf = requestAnimationFrame(tick);
+  }
 });
