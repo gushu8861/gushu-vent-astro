@@ -38,19 +38,21 @@ document.querySelectorAll<HTMLElement>("[data-ring]").forEach((root) => {
     { passive: true }
   );
   let last = 0;
+  const MIN_FRAME_MS = 1000 / 122;
   const tick = (t: number) => {
+    if (!inView) {
+      raf = 0;
+      last = 0;
+      return;
+    }
+    raf = requestAnimationFrame(tick);
+    if (last && t - last < MIN_FRAME_MS) return;
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 1 / 60;
     last = t;
     target += spin * dt;
-    // Frame-rate independent exponential damping (identical feel at 60Hz and 240Hz!)
     const k = 1 - Math.exp(-5.0 * dt);
     current += (target - current) * k;
     wheel.style.transform = `translate3d(-50%, -50%, 0) rotate(${current.toFixed(3)}deg)`;
-    if (inView) raf = requestAnimationFrame(tick);
-    else {
-      raf = 0;
-      last = 0;
-    }
   };
   if (typeof IntersectionObserver !== "undefined") {
     new IntersectionObserver(

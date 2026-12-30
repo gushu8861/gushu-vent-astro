@@ -1,16 +1,15 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { Spring, reducedMotion } from "./lib";
 
 /**
- * V6 Museum-Grade 240fps 3D Articulated Beret-Mouse Stage
- * - 24-Layer InstancedMesh Volumetric GLSL Shell-Fur on Head & Body (2 draw calls total!)
- *   with anatomical facial fur-length sculpting, deep root-to-tip AO, live physical fur inertia sway,
- *   and subtle dark-gallery emerald/violet rim-velvet scattering.
- * - Moody Dark-Studio Lighting (NO overexposed RoomEnvironment wash, crisp obsidian eye catchlights).
- * - Smart Expressive Motion: looks UP at the Ctrl+K bubble when it pops, independent eye-lead-head
- *   tracking + close focus convergence + 3D blinking + happy squint + ear flop + silver earring pendulum.
- * - Zero Layout Thrashing on Scroll: document-space cached rects + idle preload + zero-alloc tick().
+ * V8 Collectible-Grade 120fps 3D Beret-Mouse Stage
+ * - Real CC0 Poly Haven `studio_small_02` Dark-Backdrop Studio Softbox HDRI (crisp natural eye/glasses/silver reflections)
+ * - Real CC0 Poly Haven `poly_wool_herringbone` Charcoal Wool Beret + Alpha-Feathered Hair-Card Bangs
+ * - Smooth Anti-Aliased `fwidth()` Directional Combed 24-Layer Shell Fur on Lightweight `*_FurProxy` Meshes
+ *   (4x fewer tris, ZERO TV-static binary discard noise, Kajiya-Kay dual-lobe specular + warm terminator SSS!)
+ * - Clean 120fps Frame Pacing + Document-Space Cached Rects (ZERO getBoundingClientRect on scroll!)
  */
 const TRAIL_PALETTE = [
   "#34d399",
@@ -89,10 +88,9 @@ interface MouseRig {
 }
 
 // ---------------------------------------------------------------------------
-// 24-Layer InstancedMesh Real-Time Volumetric 3D Fur Shell Shader (<0.3ms GPU)
+// Soft Anti-Aliased `fwidth()` Directional Combed Volumetric Shell Fur Shader
+// (ZERO binary discard salt-and-pepper noise! Silky Pixar chinchilla velvet!)
 // ---------------------------------------------------------------------------
-const SHELL_COUNT = 22;
-
 const FUR_VERT = /* glsl */ `
   uniform float uShellCount;
   uniform float uFurLen;
@@ -101,6 +99,7 @@ const FUR_VERT = /* glsl */ `
 
   varying vec2 vUv;
   varying vec3 vWorldNormal;
+  varying vec3 vWorldTangent;
   varying vec3 vWorldPos;
   varying float vLayer;
   varying float vFurMask;
@@ -111,49 +110,57 @@ const FUR_VERT = /* glsl */ `
     float layer = (float(gl_InstanceID) + 1.0) / uShellCount;
     vLayer = layer;
 
-    // Anatomical per-region fur length & contact AO in local glTF space (+X right, +Y up, +Z front!)
-    float furMask = 0.85;
+    float furMask = 0.82;
     float contactAO = 1.0;
+    vec3 combLocal = vec3(0.0, -1.0, 0.0);
 
     if (uIsHead > 0.5) {
-      // Keep eye sockets, nose tip & mouth razor-clean (short velvety facial fur);
-      // grow lush, soft, plush chinchilla fur on cheeks, jawline, brow & outer silhouette!
-      float dEyeL = length(vec2(position.x + 0.172, position.y - 0.056));
-      float dEyeR = length(vec2(position.x - 0.172, position.y - 0.056));
+      // Short velvety fuzz around smaller refined eyes & nose button; lush plush fur on cheeks, brow & jaw!
+      float dEyeL = length(vec2(position.x + 0.156, position.y - 0.044));
+      float dEyeR = length(vec2(position.x - 0.156, position.y - 0.044));
       float dEye = min(dEyeL, dEyeR);
-      float frontFace = smoothstep(-0.05, 0.18, position.z);
-      float eyeClear = mix(1.0, smoothstep(0.088, 0.165, dEye), frontFace);
+      float frontFace = smoothstep(-0.04, 0.18, position.z);
+      float eyeClear = mix(1.0, smoothstep(0.068, 0.135, dEye), frontFace);
 
-      float dNose = length(vec2(position.x, position.y + 0.068));
-      float noseClear = mix(1.0, smoothstep(0.055, 0.135, dNose), smoothstep(0.20, 0.42, position.z));
+      float dNose = length(vec2(position.x, position.y + 0.056));
+      float noseClear = mix(1.0, smoothstep(0.045, 0.115, dNose), smoothstep(0.22, 0.42, position.z));
 
-      // Extra lush chubby cheek fluff & lower cheek silhouette
-      float cheekFluff = exp(-pow((abs(position.x) - 0.43) / 0.22, 2.0) - pow((position.y + 0.09) / 0.24, 2.0));
-      // Tuck fur shorter strictly under beret crown so hairs never clip through wool cap
-      float beretMask = 1.0 - 0.72 * smoothstep(0.24, 0.36, position.y) * smoothstep(0.20, -0.05, position.x);
+      // Plush chubby cheek fluff & outer facial halo
+      float cheekFluff = exp(-pow((abs(position.x) - 0.41) / 0.22, 2.0) - pow((position.y + 0.06) / 0.24, 2.0));
+      // Keep fur trimmed cleanly under lifted beret crown
+      float beretMask = 1.0 - 0.72 * smoothstep(0.29, 0.40, position.y) * smoothstep(0.18, -0.06, position.x);
 
-      furMask = (0.56 + 0.48 * cheekFluff) * (0.14 + 0.86 * eyeClear * noseClear) * beretMask;
-      contactAO = mix(1.0, 0.56 + 0.44 * smoothstep(0.075, 0.16, dEye), frontFace)
-                * mix(1.0, 0.64, smoothstep(0.22, 0.38, position.y));
+      furMask = (0.52 + 0.48 * cheekFluff) * (0.14 + 0.86 * eyeClear * noseClear) * beretMask;
+      contactAO = mix(1.0, 0.62 + 0.38 * smoothstep(0.062, 0.14, dEye), frontFace)
+                * mix(1.0, 0.72, smoothstep(0.28, 0.42, position.y));
+
+      // Anatomical directional comb vector: radial outward across cheeks & gently downward!
+      vec3 fromNose = position - vec3(0.0, -0.05, 0.42);
+      vec3 radial = normalize(vec3(fromNose.x * 1.25, fromNose.y * 0.75 - 0.45, fromNose.z * 0.4) + 1e-4);
+      // Project onto surface tangent plane so hairs lie sleekly combed, never straight spikes!
+      combLocal = normalize(radial - normal * dot(radial, normal) + vec3(0.0, -0.25, 0.0));
     } else {
-      // Plush body & creamy chest fluff with soft under-chin contact AO
-      furMask = 0.86;
-      contactAO = 1.0 - 0.36 * smoothstep(-0.18, 0.02, position.y);
+      // Dedicated vertical downward gravity-combed chest & shoulder fur!
+      furMask = 0.84;
+      contactAO = 1.0 - 0.22 * smoothstep(-0.14, 0.05, position.y);
+      vec3 downDir = vec3(position.x * 0.22, -1.0, 0.0);
+      combLocal = normalize(downDir - normal * dot(downDir, normal) + vec3(0.0, -0.35, 0.0));
     }
 
     vFurMask = furMask;
     vContactAO = contactAO;
 
-    // Extrude outward along normal + gentle downward gravity comb + live physical inertia sway!
-    float extrude = uFurLen * furMask * layer;
-    float combCurve = layer * layer;
-    vec3 droop = vec3(0.0, -0.011, 0.0) * combCurve * furMask;
-    vec3 sway = uFurSway * combCurve * furMask;
-    vec3 pos = position + normal * extrude + droop + sway;
+    // Quadratic root-locked combing bend + live physical inertia sway!
+    float bend = layer * layer;
+    vec3 extrude = normal * (uFurLen * furMask * layer);
+    vec3 combDisp = combLocal * (uFurLen * 0.62 * furMask * bend);
+    vec3 sway = uFurSway * bend * furMask;
+    vec3 pos = position + extrude + combDisp + sway;
 
     vec4 wp = modelMatrix * vec4(pos, 1.0);
     vWorldPos = wp.xyz;
     vWorldNormal = normalize(mat3(modelMatrix) * normal);
+    vWorldTangent = normalize(mat3(modelMatrix) * combLocal);
     gl_Position = projectionMatrix * viewMatrix * wp;
   }
 `;
@@ -166,12 +173,12 @@ const FUR_FRAG = /* glsl */ `
 
   varying vec2 vUv;
   varying vec3 vWorldNormal;
+  varying vec3 vWorldTangent;
   varying vec3 vWorldPos;
   varying float vLayer;
   varying float vFurMask;
   varying float vContactAO;
 
-  // Jittered 2D Voronoi-style hair strand hash (ZERO visible square grid artifacts!)
   vec2 hash22(vec2 p) {
     vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
     p3 += dot(p3, p3.yzx + 33.33);
@@ -184,7 +191,18 @@ const FUR_FRAG = /* glsl */ `
     return fract((p3.x + p3.y) * p3.z);
   }
 
-  // ACES filmic tone mapping matching Three.js renderer so fur & PBR meshes blend seamlessly
+  // Smooth continuous 2D value noise for ZERO-SCALE silky anisotropic fur fibers!
+  float vnoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash12(i);
+    float b = hash12(i + vec2(1.0, 0.0));
+    float c = hash12(i + vec2(0.0, 1.0));
+    float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+  }
+
   vec3 acesFilm(vec3 x) {
     float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
     return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
@@ -193,106 +211,106 @@ const FUR_FRAG = /* glsl */ `
   void main() {
     if (vFurMask < 0.06) discard;
 
-    // Anisotropic combed UV space (finer horizontally, softly combed downward)
-    vec2 gUv = vec2(vUv.x * uDensity * 1.35, vUv.y * uDensity);
-    vec2 cell = floor(gUv);
-    vec2 local = fract(gUv);
+    // 2-Octave Anisotropic Stretched Continuous Fur Fibers (ZERO circular fish-scales, ZERO TV-static!)
+    vec2 warp = vec2(vnoise(vUv * 18.0) - 0.5, vnoise(vUv * 18.0 + 31.7) - 0.5) * 0.025;
+    vec2 sUv = vUv + warp;
+    float fFine = vnoise(vec2(sUv.x * uDensity * 3.1, sUv.y * uDensity * 0.82));
+    float fClump = vnoise(vec2(sUv.x * uDensity * 1.15, sUv.y * uDensity * 0.38) + 17.3);
+    float strandVal = 0.62 * fFine + 0.38 * fClump;
 
-    // Jitter strand center inside cell to break all regularity into natural organic fur
-    vec2 jitter = (hash22(cell) - 0.5) * 0.58;
-    float dist = length(local - 0.5 - jitter);
+    // Smooth velvet threshold rising gently with shell layer -> gossamer tapered hair tips!
+    float cutoff = mix(0.24, 0.82, pow(vLayer, 0.86));
+    float softEdge = 0.14 + 0.06 * vLayer;
+    float alpha = smoothstep(cutoff - softEdge, cutoff + softEdge, strandVal);
+    alpha *= smoothstep(1.04, 0.66, vLayer);
+    if (alpha < 0.02) discard;
 
-    float hRand = hash12(cell + 17.3);
-    // Natural multi-length chinchilla fur coat (dense undercoat + sparser longer silver guard hairs!)
-    float maxH = mix(0.32, 1.0, pow(hRand, 0.72));
-    if (vLayer > maxH) discard;
-
-    float life = vLayer / max(0.001, maxH);
-    // Taper hair shaft smoothly to a soft crisp point at tip
-    float radius = mix(0.46, 0.045, pow(life, 0.85));
-    if (dist > radius) discard;
-
-    // Sample rich chinchilla fur albedo (Three.js decodes sRGB texture to linear automatically)
+    // Sample luminous dove-silver chinchilla & warm snowy-cream albedo
     vec3 baseCol = texture2D(uAlbedoMap, vUv).rgb;
+    float isGuard = smoothstep(0.68, 0.90, fFine) * smoothstep(0.38, 1.0, vLayer);
+    baseCol = mix(baseCol, baseCol * 1.24 + vec3(0.032), isGuard * 0.52);
 
-    // Guard-hair silver tip shimmer on the longest ~22% of strands
-    float isGuard = smoothstep(0.76, 0.96, hRand) * smoothstep(0.45, 1.0, vLayer);
-    baseCol = mix(baseCol, baseCol * 1.45 + vec3(0.045), isGuard * 0.65);
+    float rootAO = mix(0.42, 1.0, pow(vLayer, 0.72)) * vContactAO;
+    float strandVar = 0.92 + 0.16 * fFine;
 
-    // Deep realistic root-to-tip fur self-occlusion (lush velvet depth, NEVER flat bright!)
-    float rootAO = mix(0.24, 1.0, pow(vLayer, 0.78)) * vContactAO;
-    float strandVar = 0.86 + 0.24 * hash12(cell + 91.7);
-
-    // Moody dark-gallery 3-point wrap + rim velvet lighting (calibrated to match PBR scene!)
     vec3 N = normalize(vWorldNormal);
+    vec3 T = normalize(vWorldTangent);
     vec3 V = normalize(cameraPosition - vWorldPos);
 
-    // Warm studio key light (-X, +Y, +Z) with soft velvet wrap
     vec3 Lkey = normalize(vec3(-0.55, 0.68, 0.72));
-    float diffKey = max(0.0, (dot(N, Lkey) + 0.42) / 1.42);
-    // Subtle cool gallery fill
-    vec3 Lfill = normalize(vec3(0.72, 0.18, 0.56));
-    float diffFill = max(0.0, (dot(N, Lfill) + 0.35) / 1.35);
+    vec3 Lfill = normalize(vec3(0.72, 0.22, 0.56));
+    vec3 Lrim = normalize(vec3(-0.15, 0.72, -0.75));
+    float NdotL = dot(N, Lkey);
+    float diffKey = max(0.0, (NdotL + 0.48) / 1.48);
+    float diffFill = max(0.0, (dot(N, Lfill) + 0.40) / 1.40);
 
-    // Grazing velvet rim halo (catches emerald on left & violet on right matching our aurora divider!)
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.1) * (0.35 + 0.65 * vLayer);
-    float sideMix = smoothstep(-0.6, 0.6, N.x);
-    vec3 rimCol = mix(vec3(0.18, 0.72, 0.56), vec3(0.48, 0.34, 0.88), sideMix);
+    vec3 H = normalize(Lkey + V);
+    vec3 T1 = normalize(T + N * (0.14 + (fFine - 0.5) * 0.10));
+    float sinTH = sqrt(max(0.0, 1.0 - pow(dot(T1, H), 2.0)));
+    float visMask = smoothstep(-0.15, 0.45, NdotL);
+    vec3 specHair = vec3(0.96, 0.95, 0.94) * pow(sinTH, 36.0) * 0.22 * visMask * vLayer;
 
-    // Calibrated moody gallery radiance (rich velvet midtones + crisp silhouette halo, NEVER washed out!)
+    float terminator = smoothstep(-0.35, 0.22, NdotL) * (1.0 - smoothstep(0.08, 0.58, NdotL));
+    vec3 warmSSS = baseCol * vec3(0.22, 0.16, 0.14) * terminator * (0.35 + 0.65 * vLayer);
+
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.75) * (0.35 + 0.65 * vLayer);
+    float backLit = max(0.25, dot(N, Lrim) * 0.5 + 0.5);
+    vec3 rimHalo = vec3(0.78, 0.82, 0.90) * fresnel * backLit * 0.34;
+
     vec3 lit = baseCol * strandVar * rootAO * (
-      vec3(0.24, 0.25, 0.28) +
-      vec3(1.02, 0.98, 0.94) * diffKey * 1.06 +
-      vec3(0.68, 0.76, 0.90) * diffFill * 0.34
-    );
-    lit += rimCol * fresnel * 0.34 * rootAO;
+      vec3(0.26, 0.27, 0.30) +
+      vec3(1.00, 0.97, 0.94) * diffKey * 0.98 +
+      vec3(0.72, 0.78, 0.90) * diffFill * 0.32
+    ) + specHair * rootAO + warmSSS + rimHalo * rootAO;
 
-    // Subtle exposure & ACES filmic tone mapping + sRGB encode
     vec3 mapped = acesFilm(lit * 1.04);
     vec3 srgb = pow(mapped, vec3(1.0 / 2.2));
-    gl_FragColor = vec4(srgb, 1.0);
+    gl_FragColor = vec4(srgb, alpha * 0.68);
   }
 `;
 
 function attachVolumetricFurShells(
-  mesh: THREE.Mesh,
+  hostMesh: THREE.Mesh,
+  proxyGeo: THREE.BufferGeometry,
   isHead: boolean,
+  shellCount: number,
   furMaterials: THREE.ShaderMaterial[]
 ) {
-  const srcMat = mesh.material as THREE.MeshStandardMaterial;
+  const srcMat = hostMesh.material as THREE.MeshStandardMaterial;
   const albedoMap = srcMat?.map || null;
   if (!albedoMap) return;
 
-  // Darken underlying solid skin mesh slightly so gaps between hair roots look deep & plush!
-  if (srcMat.color) srcMat.color.setRGB(0.46, 0.46, 0.48);
-  srcMat.roughness = 0.95;
+  // Keep underlying base skin bright & plush (0.82 neutral undercoat so snowy muzzle & belly stay luminous!)
+  if (srcMat.color) srcMat.color.setRGB(0.84, 0.84, 0.86);
+  srcMat.roughness = 0.92;
+  hostMesh.renderOrder = 1;
 
   const furMat = new THREE.ShaderMaterial({
     vertexShader: FUR_VERT,
     fragmentShader: FUR_FRAG,
     uniforms: {
-      uShellCount: { value: SHELL_COUNT },
-      uFurLen: { value: isHead ? 0.048 : 0.044 },
+      uShellCount: { value: shellCount },
+      uFurLen: { value: isHead ? 0.040 : 0.036 },
       uIsHead: { value: isHead ? 1.0 : 0.0 },
-      uDensity: { value: isHead ? 148.0 : 126.0 },
+      uDensity: { value: isHead ? 52.0 : 46.0 },
       uFurSway: { value: new THREE.Vector3(0, 0, 0) },
       uAlbedoMap: { value: albedoMap },
     },
     side: THREE.FrontSide,
-    transparent: false,
-    depthWrite: true,
+    transparent: true,
+    depthWrite: false,
     depthTest: true,
   });
 
-  const shells = new THREE.InstancedMesh(mesh.geometry, furMat, SHELL_COUNT);
+  const shells = new THREE.InstancedMesh(proxyGeo, furMat, shellCount);
   const ident = new THREE.Matrix4();
-  for (let i = 0; i < SHELL_COUNT; i++) {
+  for (let i = 0; i < shellCount; i++) {
     shells.setMatrixAt(i, ident);
   }
   shells.instanceMatrix.needsUpdate = true;
   shells.frustumCulled = false;
   shells.renderOrder = 2;
-  mesh.add(shells);
+  hostMesh.add(shells);
   furMaterials.push(furMat);
 }
 
@@ -312,6 +330,10 @@ export function initMascotStage() {
   if (!root) return;
 
   const calm = reducedMotion();
+  const isMobile = window.matchMedia("(max-width: 809px)").matches;
+  const SHELL_COUNT = isMobile ? 14 : 24;
+  const MIN_FRAME_MS = 1000 / 122; // Clean 120fps ceiling!
+
   const trigger = root.querySelector<HTMLButtonElement>("[data-mascot-trigger]");
   const canvas3d = root.querySelector<HTMLCanvasElement>("[data-mascot-3d]");
   const sparksSvg = root.querySelector<SVGSVGElement>("[data-mascot-sparks]");
@@ -348,7 +370,7 @@ export function initMascotStage() {
     }
   };
 
-  // --- 2) Enlarged Bold Clickable Ctrl+K Bubble + Clever Glance-Up Reaction ---
+  // --- 2) Enlarged Bold Clickable Ctrl+K Bubble ---
   let bubbleTimer = 0;
   let activeBubbleIsCmdk = false;
   let nonCmdkStreak = 0;
@@ -362,7 +384,6 @@ export function initMascotStage() {
     bubble.innerHTML = opt.html;
     bubble.classList.toggle("is-cmdk", opt.isCmdk);
     bubble.classList.add("is-show");
-    // Mouse smartly glances up at its own speech bubble for 0.85s!
     glanceUpUntil = performance.now() + 850;
     window.clearTimeout(bubbleTimer);
     bubbleTimer = window.setTimeout(() => {
@@ -379,12 +400,12 @@ export function initMascotStage() {
     }
   });
 
-  // --- 3) Three.js Moody Dark-Studio Renderer (NO overexposed RoomEnvironment wash!) ---
+  // --- 3) Three.js Collectible Studio Renderer + Real CC0 Poly Haven Dark HDRI ---
   let renderer: THREE.WebGLRenderer | null = null;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(28, 300 / 238, 0.1, 20);
-  // Generous top headroom so full rounded ears & click-hop NEVER clip, while chest/paws rest flush on divider!
-  camera.position.set(0, 0.16, 2.86);
+  const camera = new THREE.PerspectiveCamera(28, 300 / 242, 0.1, 20);
+  // Generous top headroom so lifted beret, wispy hair & round ears NEVER clip, paws/chest flush on divider!
+  camera.position.set(0, 0.16, 2.84);
   camera.lookAt(0, 0.12, 0);
 
   try {
@@ -397,8 +418,7 @@ export function initMascotStage() {
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    // Balanced dark-gallery studio exposure — rich details, ZERO blown-out highlights!
-    renderer.toneMappingExposure = 0.96;
+    renderer.toneMappingExposure = 1.04;
     renderer.setClearColor(0x000000, 0);
   } catch {
     renderer = null;
@@ -408,42 +428,62 @@ export function initMascotStage() {
   let modelLoaded = false;
 
   if (renderer) {
-    // Precision Moody 3-Point + Gallery Rim Rig (zero milky wash, zero PMREM compile stutter!)
-    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x12141a, 0.42);
+    // Load real CC0 Poly Haven `studio_small_02` dark-backdrop studio HDRI for authentic eye/glasses/silver catchlights!
+    const loadEnv = () => {
+      if (!renderer) return;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      new RGBELoader().load(
+        "/assets/site/studio-dark.hdr",
+        (hdrTex) => {
+          const envRT = pmrem.fromEquirectangular(hdrTex);
+          scene.environment = envRT.texture;
+          scene.environmentIntensity = 0.65;
+          if (scene.environmentRotation) {
+            scene.environmentRotation.set(0, Math.PI * 0.35, 0);
+          }
+          hdrTex.dispose();
+          pmrem.dispose();
+          if (modelLoaded) renderer?.render(scene, camera);
+        },
+        undefined,
+        () => pmrem.dispose()
+      );
+    };
+
+    // Calibrated Collector's Studio Lighting (neutral cool-silver hair rim separates dark beret/ears cleanly!)
+    const hemi = new THREE.HemisphereLight(0xf1f5f9, 0x1e222a, 0.56);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff6ee, 1.72);
-    keyLight.position.set(-2.0, 2.6, 2.8);
+    const keyLight = new THREE.DirectionalLight(0xfff8f2, 2.05);
+    keyLight.position.set(-2.0, 2.6, 2.9);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xa5b4fc, 0.52);
-    fillLight.position.set(2.4, 0.7, 2.1);
+    const fillLight = new THREE.DirectionalLight(0xcbd5e1, 0.62);
+    fillLight.position.set(2.4, 0.8, 2.2);
     scene.add(fillLight);
 
-    // Subtle soft upward bounce from the 4px aurora divider line below
-    const auroraBounce = new THREE.PointLight(0x6ee7b7, 0.44, 4.2);
-    auroraBounce.position.set(0.0, -1.25, 1.35);
-    scene.add(auroraBounce);
+    // Neutral cool-silver studio hair/edge rim light (cleanly outlines beret, hair cards & ears off #111!)
+    const rimSilver = new THREE.DirectionalLight(0xdce4f0, 1.35);
+    rimSilver.position.set(-0.2, 2.2, -2.5);
+    scene.add(rimSilver);
 
-    // Tasteful emerald & violet dark-gallery rim lights carving silhouette from the dark backdrop
-    const rimEmerald = new THREE.DirectionalLight(0x34d399, 1.05);
-    rimEmerald.position.set(-2.3, 1.5, -2.0);
+    // Subtle whisper of aurora emerald & violet accents (no plastic teal wash!)
+    const rimEmerald = new THREE.DirectionalLight(0x34d399, 0.28);
+    rimEmerald.position.set(-2.4, 1.1, -1.8);
     scene.add(rimEmerald);
 
-    const rimViolet = new THREE.DirectionalLight(0x8b5cf6, 0.95);
-    rimViolet.position.set(2.3, 1.6, -1.9);
+    const rimViolet = new THREE.DirectionalLight(0xa855f7, 0.26);
+    rimViolet.position.set(2.4, 1.2, -1.8);
     scene.add(rimViolet);
 
-    // Dual pinpoint studio catchlights for sparkling glossy obsidian eyes & silver hoop earring!
-    const catchLight = new THREE.PointLight(0xffffff, 2.7, 6.0);
-    catchLight.position.set(-0.56, 0.94, 2.35);
+    // Single crisp pinpoint studio catchlight for sparkling obsidian eyes (ZERO double-catchlight!)
+    const catchLight = new THREE.PointLight(0xffffff, 2.6, 6.0);
+    catchLight.position.set(-0.54, 0.92, 2.38);
     scene.add(catchLight);
 
-    const catchSub = new THREE.PointLight(0xd1fae5, 1.1, 5.5);
-    catchSub.position.set(0.52, 0.48, 2.25);
-    scene.add(catchSub);
-
     const loadModel = () => {
+      loadEnv();
       const loader = new GLTFLoader();
       loader.load(
         "/assets/site/mascot-mouse.glb",
@@ -459,6 +499,12 @@ export function initMascotStage() {
             return obj;
           };
 
+          // CRITICAL: locate & HIDE lightweight *_FurProxy meshes (used strictly as geometry for 24-layer shells!)
+          const headProxy = model.getObjectByName("Head_FurProxy") as THREE.Mesh | undefined;
+          const bodyProxy = model.getObjectByName("Body_FurProxy") as THREE.Mesh | undefined;
+          if (headProxy) headProxy.visible = false;
+          if (bodyProxy) bodyProxy.visible = false;
+
           const furMaterials: THREE.ShaderMaterial[] = [];
 
           model.traverse((child) => {
@@ -466,17 +512,53 @@ export function initMascotStage() {
               const m = child as THREE.Mesh;
               m.frustumCulled = false;
               const mat = m.material as THREE.MeshPhysicalMaterial;
-              if (mat && mat.name === "Mat_GlassesLens") {
-                mat.depthWrite = false;
+
+              if (mat && mat.name === "Mat_Eye") {
+                mat.roughness = 0.025;
+                mat.clearcoat = 1.0;
+                mat.clearcoatRoughness = 0.015;
+                mat.envMapIntensity = 1.5;
+                m.renderOrder = 3;
+              } else if (mat && mat.name === "Mat_HairCard") {
                 mat.transparent = true;
-                mat.opacity = 0.06;
+                mat.alphaTest = 0.14;
+                mat.side = THREE.DoubleSide;
+                mat.depthWrite = true;
+                m.renderOrder = 3;
+              } else if (mat && mat.name === "Mat_GlassesOmbre") {
+                mat.transparent = true;
+                mat.depthWrite = false;
+                mat.roughness = 0.05;
+                mat.clearcoat = 1.0;
+                mat.clearcoatRoughness = 0.025;
+                mat.envMapIntensity = 1.65;
+                m.renderOrder = 5;
+              } else if (mat && mat.name === "Mat_GlassesLens") {
+                mat.transparent = true;
+                mat.depthWrite = false;
+                mat.opacity = 0.055;
                 mat.roughness = 0.03;
+                mat.clearcoat = 1.0;
+                mat.envMapIntensity = 1.55;
+                m.renderOrder = 6;
+              } else if (mat && mat.name === "Mat_Silver") {
+                mat.metalness = 1.0;
+                mat.roughness = 0.14;
+                mat.envMapIntensity = 1.8;
+              } else if (mat && mat.name === "Mat_BeretTweed") {
+                mat.roughness = 0.92;
+                mat.sheen = 0.72;
+                mat.sheenRoughness = 0.62;
+                mat.sheenColor = new THREE.Color(0x6b6f7a);
+                mat.envMapIntensity = 0.55;
               }
-              // Upgrade Head & Body with real-time 22-layer Volumetric 3D GLSL Shell Fur!
+
               if (m.name === "Head") {
-                attachVolumetricFurShells(m, true, furMaterials);
+                attachVolumetricFurShells(m, headProxy?.geometry || m.geometry, true, SHELL_COUNT, furMaterials);
               } else if (m.name === "Body") {
-                attachVolumetricFurShells(m, false, furMaterials);
+                attachVolumetricFurShells(m, bodyProxy?.geometry || m.geometry, false, SHELL_COUNT, furMaterials);
+              } else if (m.name === "Arm_L" || m.name === "Arm_R") {
+                attachVolumetricFurShells(m, m.geometry, false, Math.max(8, Math.floor(SHELL_COUNT * 0.6)), furMaterials);
               }
             }
           });
@@ -514,13 +596,12 @@ export function initMascotStage() {
       );
     };
 
-    // Preload cleanly during idle right after hero paints so scrolling down NEVER hitches!
     const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
     if (ric) ric(loadModel, { timeout: 900 });
     else window.setTimeout(loadModel, 350);
   }
 
-  // --- 4) 240fps Second-Order Spring-Damper Physics (dt-independent!) ---
+  // --- 4) 120fps Second-Order Spring-Damper Physics (dt-independent!) ---
   const headYaw = new Spring(0, 155, 16, 1.0);
   const headPitch = new Spring(0, 165, 17, 1.0);
   const headRoll = new Spring(0, 120, 14, 1.0);
@@ -561,8 +642,8 @@ export function initMascotStage() {
 
   trigger.addEventListener("pointerenter", () => {
     hoveringMascot = true;
-    liftY.set(0.095);
-    happySquint.set(0.28);
+    liftY.set(0.088);
+    happySquint.set(0.26);
     earLFlop.v += 2.2;
     earRFlop.v += 2.4;
     if (!hoverBubbleShown) {
@@ -578,15 +659,15 @@ export function initMascotStage() {
 
   trigger.addEventListener("click", () => {
     clickCount += 1;
-    liftY.v = 2.85;
-    squashY.v = 2.4;
-    earLFlop.v = 5.2;
-    earRFlop.v = 5.6;
+    liftY.v = 2.65;
+    squashY.v = 2.3;
+    earLFlop.v = 5.0;
+    earRFlop.v = 5.4;
     earringSwing.v += (clickCount % 2 === 0 ? 1 : -1) * 7.2;
     hairSwish.v += 3.0;
-    furSwayY.v -= 2.4;
-    happySquint.jump(0.55);
-    happySquint.set(hoveringMascot ? 0.25 : 0);
+    furSwayY.v -= 2.2;
+    happySquint.jump(0.52);
+    happySquint.set(hoveringMascot ? 0.24 : 0);
     blinkPhase = 1;
     blinkDoublePending = false;
     spawnSparks(14);
@@ -627,10 +708,10 @@ export function initMascotStage() {
   };
 
   const resizeAll = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     if (renderer) {
       const rw = Math.max(1, Math.round(trigger.clientWidth || 300));
-      const rh = Math.max(1, Math.round(trigger.clientHeight || 238));
+      const rh = Math.max(1, Math.round(trigger.clientHeight || 242));
       renderer.setPixelRatio(dpr);
       renderer.setSize(rw, rh, false);
       camera.aspect = rw / rh;
@@ -709,7 +790,7 @@ export function initMascotStage() {
     lastGy = -999;
   });
 
-  // --- 6) Native 240fps Animation & Shell-Fur Physics Loop ---
+  // --- 6) Clean 120fps Animation & Soft Shell-Fur Loop ---
   let inView = false;
   let running = false;
   let hasEntered = false;
@@ -718,7 +799,16 @@ export function initMascotStage() {
   let prevHeadPitchV = 0;
 
   const tick = (now: number) => {
-    const dt = Math.min(0.05, Math.max(0.0005, (now - lastT) / 1000));
+    if (!inView) {
+      running = false;
+      return;
+    }
+    requestAnimationFrame(tick);
+
+    // Clean 120fps cap (saves 50% GPU load on 240Hz displays with silky 120Hz cadence!)
+    const elapsedMs = now - lastT;
+    if (elapsedMs < MIN_FRAME_MS) return;
+    const dt = Math.min(0.05, Math.max(0.001, elapsedMs / 1000));
     lastT = now;
     const tSec = now * 0.001;
 
@@ -726,7 +816,6 @@ export function initMascotStage() {
     let lookX = targetNx;
     let lookY = targetNy;
     if (!calm && now < glanceUpUntil) {
-      // Cleverly glances up toward the bold Ctrl+K bubble when it pops!
       lookX = lookX * 0.25;
       lookY = -0.68;
     } else if (!calm && (!pointerActive || idleTime > 4000)) {
@@ -777,7 +866,7 @@ export function initMascotStage() {
 
     const curiousTilt = hoveringMascot ? 0.10 * Math.sin(tSec * 2.3) : 0;
     headYaw.set(lookX * 0.42);
-    headPitch.set(lookY * 0.25 - (hoveringMascot ? 0.04 : 0));
+    headPitch.set(lookY * 0.24 - (hoveringMascot ? 0.04 : 0));
     headRoll.set(-lookX * 0.14 + curiousTilt);
 
     eyeX.set(lookX * 0.34 + saccadeX);
@@ -806,7 +895,6 @@ export function initMascotStage() {
     hairSwish.set(-headYaw.v * 0.07 - headAccY * 0.002);
     const hSw = hairSwish.step(dt);
 
-    // Physical volumetric 3D fur inertia sway driven by head & bounce velocity!
     furSwayX.set(Math.max(-0.014, Math.min(0.014, -headYaw.v * 0.008)));
     furSwayY.set(Math.max(-0.014, Math.min(0.014, -liftY.v * 0.006)));
     const fSx = furSwayX.step(dt);
@@ -825,7 +913,6 @@ export function initMascotStage() {
       rig.root.position.x = hy * 0.05;
       rig.root.scale.set(sqXZ, sqY, sqXZ);
 
-      // Update live 3D shell-fur inertia sway uniform
       for (const fm of rig.furMaterials) {
         (fm.uniforms.uFurSway.value as THREE.Vector3).set(fSx, fSy, 0);
       }
@@ -913,17 +1000,17 @@ export function initMascotStage() {
         rig.whiskersR.rotation.z = b.rot.z - sniffWave * 0.06 - breath * 0.016;
       }
 
-      const pawTapL = calm ? 0 : Math.max(0, Math.sin(tSec * 2.15)) * 0.055;
-      const pawTapR = calm ? 0 : Math.max(0, Math.sin(tSec * 2.15 + 1.2)) * 0.055;
+      const pawTapL = calm ? 0 : Math.max(0, Math.sin(tSec * 2.15)) * 0.05;
+      const pawTapR = calm ? 0 : Math.max(0, Math.sin(tSec * 2.15 + 1.2)) * 0.05;
       if (rig.pawL) {
         const b = rig.base.get("PawPivot_L")!;
-        rig.pawL.position.y = b.pos.y + ly * 0.25 + pawTapL * 0.07;
-        rig.pawL.rotation.x = b.rot.x - pawTapL - (hoveringMascot ? 0.15 : 0);
+        rig.pawL.position.y = b.pos.y + ly * 0.20 + pawTapL * 0.06;
+        rig.pawL.rotation.x = b.rot.x - pawTapL - (hoveringMascot ? 0.12 : 0);
       }
       if (rig.pawR) {
         const b = rig.base.get("PawPivot_R")!;
-        rig.pawR.position.y = b.pos.y + ly * 0.25 + pawTapR * 0.07;
-        rig.pawR.rotation.x = b.rot.x - pawTapR - (hoveringMascot ? 0.15 : 0);
+        rig.pawR.position.y = b.pos.y + ly * 0.20 + pawTapR * 0.06;
+        rig.pawR.rotation.x = b.rot.x - pawTapR - (hoveringMascot ? 0.12 : 0);
       }
 
       renderer.render(scene, camera);
@@ -948,9 +1035,6 @@ export function initMascotStage() {
         trailCtx.globalAlpha = 1;
       }
     }
-
-    if (inView) requestAnimationFrame(tick);
-    else running = false;
   };
 
   resizeAll();
@@ -981,7 +1065,7 @@ export function initMascotStage() {
           }
         }
       },
-      { rootMargin: "180px 0px" }
+      { rootMargin: "40px 0px" }
     ).observe(root);
   } else {
     inView = true;

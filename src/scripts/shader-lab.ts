@@ -344,8 +344,11 @@ export function initShaderLab() {
   let frameCount = 0;
   let fpsStamp = lastT;
 
+  const MIN_FRAME_MS = 1000 / 122;
   const loop = (now: number) => {
-    const dt = Math.min(0.05, Math.max(0.0005, (now - lastT) / 1000));
+    requestAnimationFrame(loop);
+    if (now - lastT < MIN_FRAME_MS) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
     if (!paused) simTime += dt;
 
@@ -386,7 +389,6 @@ export function initShaderLab() {
       frameCount = 0;
       fpsStamp = now;
     }
-    requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
 }

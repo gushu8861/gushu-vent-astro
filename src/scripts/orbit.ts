@@ -115,7 +115,15 @@ export function initOrbit(root: HTMLElement) {
   let raf = 0;
   let last = 0;
   let inView = false;
+  const MIN_FRAME_MS = 1000 / 122;
   const tick = (t: number) => {
+    if (!inView) {
+      raf = 0;
+      last = 0;
+      return;
+    }
+    raf = requestAnimationFrame(tick);
+    if (last && t - last < MIN_FRAME_MS) return;
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 1 / 60;
     last = t;
     progress.set(readProgress());
@@ -124,11 +132,6 @@ export function initOrbit(root: HTMLElement) {
     mx.step(dt);
     my.step(dt);
     render();
-    if (inView) raf = requestAnimationFrame(tick);
-    else {
-      raf = 0;
-      last = 0;
-    }
   };
   new IntersectionObserver((entries) => {
     inView = entries[0]?.isIntersecting ?? false;

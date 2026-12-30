@@ -210,26 +210,34 @@ export function initCarousel(root: HTMLElement) {
       })
       .catch(() => loadImage(i));
   };
-  // The first two covers are on screen at the top of the page; the rest follow
-  // once the page has loaded, or on the first scroll if that comes sooner.
+  // Stagger remaining slide uploads one-by-one during idle so first scroll NEVER bursts 8 texImage2D calls!
   let restDone = false;
   const rest = () => {
     if (restDone) return;
     restDone = true;
-    srcs.forEach((_, i) => i > 1 && loadSlide(i));
+    const queue = srcs.map((_, i) => i).filter((i) => i > 1);
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+    const pump = () => {
+      const nextIdx = queue.shift();
+      if (nextIdx === undefined) return;
+      loadSlide(nextIdx);
+      if (queue.length) {
+        if (ric) ric(pump, { timeout: 300 });
+        else window.setTimeout(pump, 140);
+      }
+    };
+    window.setTimeout(pump, 260);
   };
   srcs.slice(0, 2).forEach((_, i) => loadSlide(i));
   if (document.readyState === "complete") rest();
-  else {
-    window.addEventListener("load", rest, { once: true });
-    window.addEventListener("scroll", rest, { once: true, passive: true });
-  }
+  else window.addEventListener("load", rest, { once: true });
 
   let W = 0;
   let H = 0;
   let rootDocTop = 0;
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap full-viewport Hero WebGL DPR at 1.5 (cuts GPU pixel fill-rate 44% at 120fps!)
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = canvas.clientWidth || window.innerWidth;
     H = canvas.clientHeight || window.innerHeight;
     canvas.width = Math.round(W * dpr);
@@ -244,6 +252,7 @@ export function initCarousel(root: HTMLElement) {
   const { baseTilt, skewStrength, curve, parallax, smoothness, distortion, chroma, maxWidth, radius, tint } = CFG;
   const easeRate = -Math.log(1 - clamp(smoothness, 0.02, 0.99)) * 60;
   const imgEaseRate = -Math.log(1 - clamp(smoothness * (1 - 0.75 * clamp(parallax, 0, 1)), 0.02, 0.99)) * 60;
+  const MIN_FRAME_MS = 1000 / 122; // Clean 120fps cap!
   let smooth: number | null = null;
   let smoothImg: number | null = null;
   let lastS = 0;
@@ -255,7 +264,14 @@ export function initCarousel(root: HTMLElement) {
   let lastNow = t0;
 
   const frame = (now: number) => {
-    const dt = Math.min(0.05, Math.max(0.0005, (now - lastNow) / 1000));
+    if (!inView) {
+      running = false;
+      return;
+    }
+    raf = requestAnimationFrame(frame);
+    const elapsedMs = now - lastNow;
+    if (elapsedMs < MIN_FRAME_MS) return;
+    const dt = Math.min(0.05, Math.max(0.001, elapsedMs / 1000));
     lastNow = now;
     const t = calm ? 0 : (now - t0) / 1000;
     const target = (window.scrollY || 0) - rootDocTop;
@@ -332,9 +348,6 @@ export function initCarousel(root: HTMLElement) {
 
     // hysteresis: only switch when clearly closer, kills midpoint flicker
     if (best !== active && bestDist < Math.abs(active * step - s) - step * 0.15) setActive(best);
-
-    if (inView) raf = requestAnimationFrame(frame);
-    else running = false;
   };
   const start = () => {
     if (running) return;

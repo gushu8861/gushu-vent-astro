@@ -392,16 +392,18 @@ export function initShader(canvas: HTMLCanvasElement) {
 
   const t0 = performance.now();
   let lastNow = t0;
+  const MIN_FRAME_MS = 1000 / 122;
   const frame = (now: number) => {
     if (!running) return;
-    const dt = Math.min(0.05, Math.max(0.0005, (now - lastNow) / 1000));
+    raf = requestAnimationFrame(frame);
+    const elapsedMs = now - lastNow;
+    if (elapsedMs < MIN_FRAME_MS) return;
+    const dt = Math.min(0.05, Math.max(0.001, elapsedMs / 1000));
     lastNow = now;
-    // Frame-rate independent decay (identical feel at 60Hz & 240Hz!)
     const decay = Math.pow(0.96, dt * 60);
     push.x *= decay;
     push.y *= decay;
     draw((now - t0) / 1000);
-    raf = requestAnimationFrame(frame);
   };
   new IntersectionObserver(
     (entries) => {

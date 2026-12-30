@@ -1330,8 +1330,8 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .mascot-peek-stage {
   position: relative;
   width: 100%;
-  height: 304px;
-  padding-top: 66px;
+  height: 318px;
+  padding-top: 70px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1342,7 +1342,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 
 .mascot-bubble {
   position: absolute;
-  bottom: 242px;
+  bottom: 254px;
   left: 50%;
   transform: translateX(-50%) translateY(10px) scale(0.92);
   opacity: 0;
@@ -1444,7 +1444,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 .mascot-trigger {
   position: relative;
   width: 300px;
-  height: 238px;
+  height: 242px;
   padding: 0;
   margin: 0;
   border: 0;
