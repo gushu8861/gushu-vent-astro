@@ -288,11 +288,11 @@ void main() {
 `;
 
 const COLORS: [number, number, number][] = [
-  [245 / 255, 121 / 255, 74 / 255],
-  [245 / 255, 96 / 255, 120 / 255],
-  [233 / 255, 86 / 255, 154 / 255],
-  [154 / 255, 95 / 255, 208 / 255],
-  [90 / 255, 78 / 255, 200 / 255],
+  [14 / 255, 15 / 255, 13 / 255],
+  [26 / 255, 42 / 255, 34 / 255],
+  [49 / 255, 82 / 255, 65 / 255],
+  [109 / 255, 159 / 255, 130 / 255],
+  [168 / 255, 132 / 255, 78 / 255],
 ];
 
 export function initShader(canvas: HTMLCanvasElement) {
@@ -317,11 +317,11 @@ export function initShader(canvas: HTMLCanvasElement) {
   gl.enableVertexAttribArray(aPos);
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
   const u = (n: string) => gl.getUniformLocation(prog, n);
-  // Instance settings from the Framer footer shader.
+  // Harmonized low-saturation obsidian -> patina moss -> aged bronze fluid aura
   const SETTINGS: Record<string, number> = {
-    u_loop: 0, u_speed: 1.8, u_seed: 412, u_scale: 0.8, u_turbAmp: 0.5, u_turbFreq: 0.35, u_turbIter: 7,
-    u_waveFreq: 3.2, u_distBias: -0.2, u_jellify: 1, u_dither: 0.05, u_ditherMode: 1, u_exposure: 1.1,
-    u_contrast: 1.1, u_saturation: 1.4,
+    u_loop: 0, u_speed: 1.15, u_seed: 412, u_scale: 0.78, u_turbAmp: 0.46, u_turbFreq: 0.34, u_turbIter: 7,
+    u_waveFreq: 2.8, u_distBias: -0.1, u_jellify: 1, u_dither: 0.04, u_ditherMode: 1, u_exposure: 0.84,
+    u_contrast: 1.06, u_saturation: 0.88,
   };
   for (const k in SETTINGS) gl.uniform1f(u(k), SETTINGS[k]);
   gl.uniform4fv(u("u_colors"), new Float32Array(COLORS.flatMap((c) => [...c, 1])));

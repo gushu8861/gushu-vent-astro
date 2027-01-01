@@ -50,10 +50,25 @@ const activeScene = scenes.find((s) => s.id === initialSceneId) ?? scenes[0];
     </div>
   )}
 
-  <div class="pano-viewport" data-pano-stage data-lenis-prevent>
+  <div
+    class="pano-viewport"
+    data-pano-stage
+    data-pano-embedded={compact ? "true" : "false"}
+    data-cursor="drag"
+  >
     <canvas class="pano-canvas" data-pano-canvas></canvas>
     <img class="pano-fallback-img" data-pano-fallback src={activeScene?.preview} alt={activeScene?.title} loading="lazy" decoding="async" />
     <div class="pano-hotspots" data-pano-hotspots></div>
+
+    {compact && (
+      <button type="button" class="pano-engage-veil" data-pano-engage aria-label="点击激活 720° 交互全景漫游">
+        <span class="pano-engage-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>点击进入 720° 交互漫游</span>
+          <span class="pano-engage-sub">拖拽环视 · 按住 Ctrl/⌘ 滚轮缩放</span>
+        </span>
+      </button>
+    )}
 
     <!-- Top-Left Info HUD -->
     <div class="pano-hud-top">
@@ -139,6 +154,14 @@ const activeScene = scenes.find((s) => s.id === initialSceneId) ?? scenes[0];
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <span>热点</span>
       </button>
+      <button type="button" class="pano-ctrl-btn" data-pano-zoom-in title="放大视角 (+)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+        <span>放大</span>
+      </button>
+      <button type="button" class="pano-ctrl-btn" data-pano-zoom-out title="缩小视角 (-)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+        <span>缩小</span>
+      </button>
       <button type="button" class="pano-ctrl-btn" data-pano-reset title="复位初始视角">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         <span>复位</span>
@@ -174,7 +197,7 @@ const activeScene = scenes.find((s) => s.id === initialSceneId) ?? scenes[0];
     <!-- Subtle First-Visit Gesture Hint -->
     <div class="pano-hint" data-pano-hint>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-      <span>拖拽 360° 环视 · 滚轮缩放 · 点击场景箭头漫游</span>
+      <span>{compact ? "拖拽 360° 环视 · 按住 Ctrl/⌘ 滚轮或用右侧按钮缩放" : "拖拽 360° 环视 · 滚轮缩放 · 点击场景箭头漫游"}</span>
     </div>
 
     <!-- Bottom Collapsible Thumbnail Scene Strip -->

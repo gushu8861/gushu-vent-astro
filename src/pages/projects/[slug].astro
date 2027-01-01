@@ -20,6 +20,13 @@ const { project, next } = Astro.props;
 const p = project.data;
 const hasBody = Boolean(project.body?.trim());
 
+// Category-aware editorial case layout so every project reads with distinct rhythm
+const layoutVariant = p.panoramaVenue
+  ? "case-layout--space"
+  : /Unity|HDRP|WebGL|策略|游戏|特效/i.test(`${p.category} ${p.title}`)
+  ? "case-layout--realtime"
+  : "case-layout--editorial";
+
 const panoScenes =
   p.panoramaVenue === "lotus"
     ? PANORAMA_SCENES.filter((s) => s.venueId === "lotus")
@@ -34,55 +41,63 @@ const panoVenues =
     ? PANORAMA_VENUES.filter((v) => v.id !== "lotus")
     : [];
 ---
-<Base title={`${p.title} | ${site.name}`} description={p.overview}>
+<Base title={`${p.title} | ${site.name} · GUSHU`} description={p.overview}>
   <Topbar path={`/projects/${project.id}`} />
-  <main>
-    <section class="project-hero">
-      <div class="project-head">
-        <p class="body muted">{p.category}</p>
-        <h1 class="h1 project-title-zh">{p.title}</h1>
-        <div class="project-meta">
-          <div class="project-meta-col"><p class="body muted">担任角色</p><p class="body">{p.role}</p></div>
-          <div class="project-meta-col"><p class="body muted">创作周期</p><p class="body">{p.timeline}</p></div>
-          <div class="project-meta-col"><p class="body muted">完成年份</p><p class="body">{p.year}</p></div>
-        </div>
-        {p.tools.length > 0 && (
-          <div class="project-tools">
-            {p.tools.map((tool) => <span class="project-tool-chip">{tool}</span>)}
+  <main class:list={["case-page", layoutVariant]}>
+    <section class="project-hero container">
+      <div class="project-hero-grid">
+        <div class="project-head">
+          <p class="caption project-cat">{p.category}</p>
+          <h1 class="h1 project-title-zh">{p.title}</h1>
+          <p class="body muted project-lead">{p.overview}</p>
+          <div class="project-meta">
+            <div class="project-meta-col"><p class="caption muted">担任角色</p><p class="body">{p.role}</p></div>
+            <div class="project-meta-col"><p class="caption muted">创作周期</p><p class="body latin">{p.timeline}</p></div>
+            <div class="project-meta-col"><p class="caption muted">年份</p><p class="body latin">{p.year}</p></div>
           </div>
-        )}
-      </div>
-
-      <div class="project-cover"><img src={p.cover} alt={p.coverAlt} /></div>
-
-      <div class="project-content">
-        <div class="project-col">
-          <h2 class="body muted">项目背景</h2>
-          <p class="body">{p.overview}</p>
-          {hasBody && <div class="project-md" set:html={project.rendered?.html} />}
+          {p.tools.length > 0 && (
+            <div class="project-tools">
+              {p.tools.map((tool) => <span class="project-tool-chip">{tool}</span>)}
+            </div>
+          )}
         </div>
-        <div class="project-col">
-          <h2 class="body muted">核心需求与挑战</h2>
-          <p class="body">{p.challenge}</p>
+
+        <div class="project-cover">
+          <img src={p.cover} alt={p.coverAlt} />
         </div>
       </div>
 
-      {(p.solution || p.results) && (
-        <div class="project-content project-content--secondary">
+      <!-- Expandable Process & Craft Decision Layer -->
+      <details class="case-process-drawer" open>
+        <summary class="case-process-summary">
+          <div>
+            <span class="caption muted latin">PROCESS &amp; CRAFT DECISIONS</span>
+            <h2 class="h3">创作过程、挑战与技术取舍</h2>
+          </div>
+          <span class="case-process-toggle" aria-hidden="true">展开 / 收起</span>
+        </summary>
+
+        <div class="case-process-grid">
+          <div class="project-box">
+            <p class="caption case-box-k">01 · 核心挑战</p>
+            <p class="body">{p.challenge}</p>
+          </div>
           {p.solution && (
-            <div class="project-col project-box">
-              <h2 class="body muted">视觉与技术方案</h2>
+            <div class="project-box">
+              <p class="caption case-box-k">02 · 方案与迭代取舍</p>
               <p class="body">{p.solution}</p>
             </div>
           )}
           {p.results && (
-            <div class="project-col project-box">
-              <h2 class="body muted">落地成果</h2>
+            <div class="project-box">
+              <p class="caption case-box-k">03 · 交付成果</p>
               <p class="body">{p.results}</p>
             </div>
           )}
         </div>
-      )}
+
+        {hasBody && <div class="project-md" set:html={project.rendered?.html} />}
+      </details>
     </section>
 
     {panoScenes.length > 0 && (
@@ -91,7 +106,7 @@ const panoVenues =
           <div>
             <div class="pano-page-kicker">
               <span class="pano-kicker-dot" aria-hidden="true"></span>
-              <span>INTERACTIVE 720° WALKTHROUGH</span>
+              <span class="latin">INTERACTIVE 720° WALKTHROUGH</span>
             </div>
             <h2 class="h3">内置 720° 全景漫游体验</h2>
           </div>
@@ -137,16 +152,16 @@ const panoVenues =
         </div>
       </section>
     ) : (
-      <div class="project-showcase-wrap">
+      <div class="project-showcase-wrap container">
         <div class="project-showcase"><img src={p.showcase} alt={p.showcaseAlt} loading="lazy" /></div>
       </div>
     )}
 
     {next && (
-      <section class="next-project">
+      <section class="next-project container">
         <a class="next-link" href={`/projects/${next.id}`} aria-label={`下一个项目：${next.data.title}`}>
           <span class="next-text">
-            <span class="body muted">下一个项目 · {next.data.category}</span>
+            <span class="caption muted">下一个项目 · {next.data.category}</span>
             <span class="h2">{next.data.title}</span>
           </span>
           <span class="round-btn" aria-hidden="true"><Icon name="arrow-up-right" size={24} /></span>
@@ -160,9 +175,9 @@ const panoVenues =
   <!-- Project Gallery Lightbox Modal -->
   <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="作品高清预览">
     <div class="lightbox-backdrop" data-lb-close></div>
-    <div class="lightbox-panel" data-lenis-prevent>
+    <div class="lightbox-panel">
       <div class="lightbox-topbar">
-        <div class="lightbox-counter" data-lb-counter>1 / 1</div>
+        <div class="lightbox-counter latin" data-lb-counter>1 / 1</div>
         <div class="lightbox-actions">
           <a class="lightbox-ext is-hidden" data-lb-pano-btn href="/panorama">720° 漫游 ↗</a>
           <a class="lightbox-ext is-hidden" data-lb-href-btn href="/">案例详情 ↗</a>

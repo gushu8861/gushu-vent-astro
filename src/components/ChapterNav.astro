@@ -1,0 +1,31 @@
+---
+/**
+ * Floating editorial chapter index for the 5-chapter curated homepage.
+ * Highlights the active chapter on scroll and allows instant navigation.
+ */
+const chapters = [
+  { id: "hero", num: "01", label: "我是谁" },
+  { id: "featured", num: "02", label: "代表作" },
+  { id: "craft", num: "03", label: "方法与历程" },
+  { id: "archive", num: "04", label: "全部作品" },
+  { id: "contact", num: "05", label: "联系" },
+];
+---
+<nav class="chapter-nav no-print" aria-label="章节索引" data-chapter-nav>
+  <ol class="chapter-nav-list">
+    {chapters.map((c, i) => (
+      <li>
+        <a
+          class:list={["chapter-nav-link", { "is-active": i === 0 }]}
+          href={`#${c.id}`}
+          data-chapter-link={c.id}
+          aria-current={i === 0 ? "true" : undefined}
+        >
+          <span class="chapter-nav-num latin">{c.num}</span>
+          <span class="chapter-nav-bar" aria-hidden="true"></span>
+          <span class="chapter-nav-label">{c.label}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

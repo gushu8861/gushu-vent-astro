@@ -1,0 +1,126 @@
+---
+import PanoramaViewer from "../PanoramaViewer.astro";
+import Icon from "../Icon.astro";
+import ScrollWords from "../ScrollWords.astro";
+import { PANORAMA_SCENES, PANORAMA_VENUES } from "../../data/panoramas";
+import { getProjects } from "../../lib/site";
+
+const allProjects = await getProjects();
+const spreadIds = ["goose-glory", "xinghe-vfx", "tussah-loom"];
+const spreads = spreadIds
+  .map((id) => allProjects.find((p) => p.id === id))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+<section id="featured" class="featured container" data-chapter-section="featured">
+  <!-- Chapter 02 Editorial Header -->
+  <div class="chapter-head">
+    <div class="chapter-head-left">
+      <div class="pano-page-kicker">
+        <span class="ch-num latin">02</span>
+        <span class="hero-kicker-line" aria-hidden="true"></span>
+        <span class="latin">FEATURED WORKS · 代表作策展</span>
+      </div>
+      <ScrollWords as="h2" class="h2 balance" text="从可漫游空间，到实时交互系统" />
+    </div>
+    <p class="body muted chapter-head-desc">
+      精选四组最具代表性的完整工程——每一件都可以直接在页面内互动体验，或展开背后的设计取舍与技术实现过程。
+    </p>
+  </div>
+
+  <!-- Spread 01: Flagship 720° Lotus Hall Panorama Embedded Inside Chapter 02 -->
+  <article class="spread-flagship">
+    <div class="spread-flagship-bar">
+      <div class="spread-flagship-info">
+        <span class="spread-index latin">02.1</span>
+        <div>
+          <h3 class="h3">荷花展厅 720° 全景</h3>
+          <p class="body muted">
+            Blender 5.0 Cycles 导出 4K/8K 等距圆柱全景图，接入自研 WebGL 球面光线投影引擎，支持 5 座展馆 · 11 机位自由穿梭。
+          </p>
+        </div>
+      </div>
+      <div class="spread-flagship-links">
+        <a class="btn-ghost" href="/projects/lotus-hall-720">
+          <span>案例详情</span>
+          <Icon name="arrow-up-right" size={15} stroke={2} />
+        </a>
+        <a class="pano-cta-btn" href="/panorama">
+          <span class="body-sb">打开完整 11 机位展厅</span>
+          <Icon name="arrow-up-right" size={16} stroke={2} />
+        </a>
+      </div>
+    </div>
+
+    <PanoramaViewer
+      scenes={PANORAMA_SCENES}
+      venues={PANORAMA_VENUES}
+      initialSceneId="lotus-center"
+      compact={true}
+      showVenueBar={true}
+    />
+  </article>
+
+  <!-- Spreads 02–04: Asymmetric Magazine Spreads with Expandable Process Layer -->
+  <div class="spreads-stack">
+    {spreads.map((proj, idx) => {
+      const p = proj.data;
+      const isReverse = idx % 2 === 1;
+      return (
+        <article class:list={["spread-row", { "is-reverse": isReverse }]}>
+          <a class="spread-media" href={`/projects/${proj.id}`} aria-label={`进入案例：${p.title}`}>
+            <img src={p.cover} alt={p.coverAlt} loading="lazy" decoding="async" />
+            <span class="spread-media-tag">{p.category}</span>
+          </a>
+
+          <div class="spread-body">
+            <div class="spread-meta-line">
+              <span class="spread-index latin">02.{idx + 2}</span>
+              <span class="caption muted">{p.role}</span>
+            </div>
+            <h3 class="h3 balance">
+              <a class="spread-title-link" href={`/projects/${proj.id}`}>{p.title}</a>
+            </h3>
+            <p class="body muted">{p.overview}</p>
+
+            <div class="spread-tools">
+              {p.tools.slice(0, 3).map((t) => <span class="archive-tag">{t}</span>)}
+            </div>
+
+            <!-- Expandable Process & Craft Decision Drawer -->
+            <details class="spread-process">
+              <summary class="spread-process-summary">
+                <span>展开创作过程与技术取舍</span>
+                <svg class="spread-process-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="spread-process-content">
+                <div class="spread-process-block">
+                  <span class="caption spread-process-k">核心难点</span>
+                  <p class="caption">{p.challenge}</p>
+                </div>
+                {p.solution && (
+                  <div class="spread-process-block">
+                    <span class="caption spread-process-k">方案与取舍</span>
+                    <p class="caption">{p.solution}</p>
+                  </div>
+                )}
+                {p.results && (
+                  <div class="spread-process-block">
+                    <span class="caption spread-process-k">最终交付</span>
+                    <p class="caption">{p.results}</p>
+                  </div>
+                )}
+              </div>
+            </details>
+
+            <div class="spread-actions">
+              <a class="archive-link" href={`/projects/${proj.id}`}>
+                <span>阅读完整深度案例</span>
+                <Icon name="arrow-up-right" size={15} stroke={2} />
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>

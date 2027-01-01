@@ -2,41 +2,85 @@
 import { ARCHIVE_CATEGORIES, ARCHIVE_ITEMS } from "../../data/archive";
 import ScrollWords from "../ScrollWords.astro";
 import Icon from "../Icon.astro";
+
+const years = Array.from(new Set(ARCHIVE_ITEMS.map((i) => i.year))).sort((a, b) => Number(b) - Number(a));
+const graphPayload = ARCHIVE_ITEMS.map((it) => ({
+  id: it.id,
+  title: it.title,
+  subtitle: it.subtitle,
+  category: it.category,
+  categoryLabel: it.categoryLabel,
+  year: it.year,
+  image: it.image,
+  tags: it.tags,
+  projectHref: it.projectHref || "",
+  panoHref: it.panoHref || "",
+}));
 ---
-<section id="archive" class="archive container" data-archive>
+<section
+  id="archive"
+  class="archive container"
+  data-chapter-section="archive"
+  data-archive
+  data-archive-items={JSON.stringify(graphPayload)}
+>
   <div class="archive-head">
     <div class="archive-title-col">
-      <p class="body muted">2024 – 2026 全量作品归档</p>
-      <ScrollWords as="h2" class="h2 balance" text="精选作品与实机图集" />
+      <div class="pano-page-kicker">
+        <span class="ch-num latin">04</span>
+        <span class="hero-kicker-line" aria-hidden="true"></span>
+        <span class="latin">COMPLETE INDEX · 全部作品归档</span>
+      </div>
+      <ScrollWords as="h2" class="h2 balance" text="作品索引与关联图谱" />
     </div>
     <p class="body muted archive-desc">
-      涵盖荷花 720° 展厅与商业空间渲染、企业会展特装、自研 Unity 游戏与 HDRP 特效、WebGL 非遗交互、商业品牌包装及插画手作。点击任意作品可高清放大阅览或进入深度案例页。
+      支持画册网格、按年份分组的策展列表，以及按学科与技术栈串联的交互式关系图；悬停实时类作品可预览实机动态。
     </p>
   </div>
 
-  <div class="archive-tabs" role="tablist" aria-label="作品分类筛选">
-    {ARCHIVE_CATEGORIES.map((cat, idx) => {
-      const count = cat.id === "all" ? ARCHIVE_ITEMS.length : ARCHIVE_ITEMS.filter((it) => it.category === cat.id).length;
-      return (
-        <button
-          type="button"
-          role="tab"
-          class:list={["archive-tab", { "is-active": idx === 0 }]}
-          aria-selected={idx === 0 ? "true" : "false"}
-          data-filter={cat.id}
-        >
-          <span>{cat.label}</span>
-          <span class="archive-tab-count">{count}</span>
-        </button>
-      );
-    })}
+  <!-- Filter Tabs + 3 View Mode Switchers -->
+  <div class="archive-controls">
+    <div class="archive-tabs" role="tablist" aria-label="作品分类筛选">
+      {ARCHIVE_CATEGORIES.map((cat, idx) => {
+        const count = cat.id === "all" ? ARCHIVE_ITEMS.length : ARCHIVE_ITEMS.filter((it) => it.category === cat.id).length;
+        return (
+          <button
+            type="button"
+            role="tab"
+            class:list={["archive-tab", { "is-active": idx === 0 }]}
+            aria-selected={idx === 0 ? "true" : "false"}
+            data-filter={cat.id}
+          >
+            <span>{cat.label}</span>
+            <span class="archive-tab-count latin">{count}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="archive-views" role="group" aria-label="切换作品视图">
+      <button type="button" class="view-pill is-active" data-archive-view="grid" aria-pressed="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>网格</span>
+      </button>
+      <button type="button" class="view-pill" data-archive-view="list" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        <span>列表</span>
+      </button>
+      <button type="button" class="view-pill" data-archive-view="graph" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="18" r="2"/><path d="m7 7 3.2 3.2M17 7l-3.2 3.2M8 17.5 10.4 14.3M16.2 16.6 13.8 14.2"/></svg>
+        <span>关系图</span>
+      </button>
+    </div>
   </div>
 
-  <div class="archive-grid" data-archive-grid>
+  <!-- VIEW 1: Clean Editorial Grid (initial 12 curated items -> 1-click expand all 45 for disciplined page rhythm) -->
+  <div class="archive-grid" data-archive-grid data-view-panel="grid">
     {ARCHIVE_ITEMS.map((item, index) => (
       <article
-        class:list={["archive-card", item.aspect && `archive-card--${item.aspect}`]}
+        class:list={["archive-card", item.aspect && `archive-card--${item.aspect}`, { "is-collapsed": index >= 12 }]}
         data-category={item.category}
+        data-card-idx={index}
         data-lightbox-item
         data-lb-src={item.image}
         data-lb-title={item.title}
@@ -47,32 +91,41 @@ import Icon from "../Icon.astro";
         data-lb-index={index}
       >
         <button type="button" class="archive-media-btn" aria-label={`查看大图：${item.title}`}>
-          <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+          <img
+            src={item.image}
+            alt={item.title}
+            loading={index < 9 ? "eager" : "lazy"}
+            decoding="async"
+          />
+          {item.video && (
+            <video
+              class="archive-hover-video"
+              data-hover-video={item.video}
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+          )}
           <div class="archive-media-overlay">
             <span class="archive-cat-pill">{item.categoryLabel}</span>
-            <span class="archive-zoom-pill">点击高清预览</span>
+            <span class="archive-zoom-pill">{item.video ? "实时预览 · 点击放大" : "点击高清预览"}</span>
           </div>
         </button>
         <div class="archive-card-body">
-          <div class="archive-card-top">
-            <span class="caption muted">{item.year}</span>
-            <div class="archive-tags">
-              {item.tags.slice(0, 3).map((t) => <span class="archive-tag">{t}</span>)}
-            </div>
-          </div>
           <h3 class="archive-card-title">{item.title}</h3>
           <p class="archive-card-sub">{item.subtitle}</p>
           {(item.projectHref || item.panoHref) && (
             <div class="archive-card-actions">
               {item.projectHref && (
                 <a class="archive-link" href={item.projectHref}>
-                  <span>查看案例详情</span>
+                  <span>查看案例</span>
                   <Icon name="arrow-up-right" size={14} stroke={2} />
                 </a>
               )}
               {item.panoHref && (
                 <a class="archive-link archive-link--pano" href={item.panoHref}>
-                  <span>720° 全景漫游</span>
+                  <span>720° 全景</span>
                   <Icon name="arrow-up-right" size={14} stroke={2} />
                 </a>
               )}
@@ -82,14 +135,77 @@ import Icon from "../Icon.astro";
       </article>
     ))}
   </div>
+
+  <div class="archive-expand-wrap" data-archive-expand-wrap>
+    <button type="button" class="btn-ghost" data-archive-expand>
+      <span data-archive-expand-label>展开全部 {ARCHIVE_ITEMS.length} 件作品归档（其余 {ARCHIVE_ITEMS.length - 12} 件）</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- VIEW 2: Scannable Year-Grouped Curatorial List (HR / Creative Director fast scan) -->
+  <div class="archive-list-view" data-view-panel="list" hidden>
+    {years.map((yr) => (
+      <div class="archive-year-group" data-year-group={yr}>
+        <div class="archive-year-heading">
+          <span class="h3 latin">{yr}</span>
+          <span class="divider" aria-hidden="true"></span>
+        </div>
+        <div class="archive-list-rows">
+          {ARCHIVE_ITEMS.filter((it) => it.year === yr).map((item) => (
+            <div
+              class="archive-list-row"
+              data-category={item.category}
+              data-lightbox-item
+              data-lb-src={item.image}
+              data-lb-title={item.title}
+              data-lb-sub={item.subtitle}
+              data-lb-meta={`${item.categoryLabel} · ${item.year}`}
+              data-lb-href={item.projectHref || ""}
+              data-lb-pano={item.panoHref || ""}
+            >
+              <button type="button" class="archive-list-thumb" data-lb-trigger aria-label={`预览 ${item.title}`}>
+                <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+              </button>
+              <div class="archive-list-main">
+                <span class="archive-list-title">{item.title}</span>
+                <span class="caption muted archive-list-sub">{item.subtitle}</span>
+              </div>
+              <span class="archive-cat-pill archive-list-cat">{item.categoryLabel}</span>
+              <div class="archive-list-links">
+                <button type="button" class="archive-link archive-link-btn" data-lb-trigger>预览</button>
+                {item.panoHref && <a class="archive-link archive-link--pano" href={item.panoHref}>720° ↗</a>}
+                {item.projectHref && <a class="archive-link" href={item.projectHref}>案例 ↗</a>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- VIEW 3: Interactive Discipline & Tech Growth Constellation Graph -->
+  <div class="archive-graph-view" data-view-panel="graph" hidden>
+    <div class="graph-stage">
+      <svg class="graph-svg" data-archive-graph viewBox="0 0 1200 660" role="img" aria-label="作品学科与技术栈关系图谱"></svg>
+      <div class="graph-inspector" data-graph-inspector>
+        <p class="caption muted latin">WORK CONSTELLATION</p>
+        <h3 class="h4" data-gi-title>悬停或点击任意节点</h3>
+        <p class="caption muted" data-gi-sub>中心「古树」向外辐射五大创作领域，并按共用技术（Blender / Unity / WebGL2 / Arduino）建立跨作品关联。</p>
+        <div class="graph-inspector-actions" data-gi-actions hidden>
+          <a class="archive-link" data-gi-href href="/">打开深度案例 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Reusable High-Res Lightbox Modal -->
 <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="作品高清预览">
   <div class="lightbox-backdrop" data-lb-close></div>
-  <div class="lightbox-panel" data-lenis-prevent>
+  <div class="lightbox-panel">
     <div class="lightbox-topbar">
-      <div class="lightbox-counter" data-lb-counter>1 / 1</div>
+      <div class="lightbox-counter latin" data-lb-counter>1 / 1</div>
       <div class="lightbox-actions">
         <a class="lightbox-ext is-hidden" data-lb-pano-btn href="/panorama">720° 漫游 ↗</a>
         <a class="lightbox-ext is-hidden" data-lb-href-btn href="/">案例详情 ↗</a>

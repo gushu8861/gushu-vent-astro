@@ -2,76 +2,108 @@
 import { getProjects, site } from "../../lib/site";
 import Icon from "../Icon.astro";
 
-// Featured slides drive the Hero WebGL cylinder carousel.
 const projects = (await getProjects()).filter((p) => p.data.featured !== false);
 const slides = projects.map((p) => ({
   src: p.data.heroImage,
   alt: p.data.heroAlt,
   category: p.data.category,
   title: p.data.title,
+  year: p.data.year,
   link: `/projects/${p.id}`,
 }));
-const n = slides.length;
 ---
-<section id="hero" class="hero container">
-  <div class="hero-stage">
-    <div style="width: 100%; position: relative; display: flex; flex-direction: column; align-items: center">
-      <div class="pc-root" style={`--n: ${n}`} data-carousel data-slides={JSON.stringify(slides.map((s) => s.src))}>
-        <div class="pc-sticky">
-          <canvas class="pc-canvas"></canvas>
-          <div class="pc-overlays">
-            {slides.map((s, i) => (
-              <div class={"pc-center pc-overlay" + (i === 0 ? " pc-ref-active" : "")} style={`--i: ${i}`} data-overlay>
-                <a class="pc-ref-link" href={s.link} aria-label={`打开 ${s.title}`}>
-                  <span class="pc-ref-ltr pc-cat">{s.category}</span>
-                  <h2 class="pc-title">
-                    {s.title.split("").map((ch, li) => (
-                      <span class="pc-ref-ltr" style={`transition-delay: ${(0.1 + li * 0.025).toFixed(3)}s`}>{ch}</span>
-                    ))}
-                  </h2>
-                  <span class="pc-ref-btn" aria-hidden="true"><Icon name="carousel-arrow" size={22} /></span>
-                </a>
-              </div>
-            ))}
-          </div>
-          {n > 1 && (
-            <div class="pc-bar" data-bar>
-              {slides.map((s, i) => (
-                <button type="button" class="pc-nav-btn" aria-label={`前往 ${s.title}`} aria-current={i === 0 ? "true" : undefined} data-goto={i}>
-                  <span class={"pc-nav-bar" + (i === 0 ? " pc-nav-active" : "")}></span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-        <div class="pc-fallback">
-          {slides.map((s) => (
-            <section class="pc-fb-slide pc-ref-active">
-              <div class="pc-fb-media"><img src={s.src} alt={s.alt} loading="lazy" decoding="async" /></div>
-              <div class="pc-center">
-                <a class="pc-ref-link" href={s.link} aria-label={`打开 ${s.title}`}>
-                  <span class="pc-ref-ltr pc-cat">{s.category}</span>
-                  <h2 class="pc-title">{s.title.split("").map((ch) => <span class="pc-ref-ltr">{ch}</span>)}</h2>
-                  <span class="pc-ref-btn" aria-hidden="true"><Icon name="carousel-arrow" size={22} /></span>
-                </a>
-              </div>
-            </section>
-          ))}
-        </div>
+<section id="hero" class="hero container" data-chapter-section="hero">
+  <div class="hero-grid">
+    <!-- Left Column: Immediate Personal Identity (WHO + WHAT + CTA within 5s) -->
+    <div class="hero-identity">
+      <div class="hero-kicker">
+        <span class="ch-num latin">01</span>
+        <span class="hero-kicker-line" aria-hidden="true"></span>
+        <span class="latin">GUSHU · SPATIAL 720° · REAL-TIME GRAPHICS</span>
+      </div>
+
+      <h1 class="hero-statement">
+        <span class="hero-name-row">
+          <span class="hero-name-zh">古树</span>
+          <span class="hero-name-en latin">GUSHU</span>
+        </span>
+        <span class="hero-thesis">{site.manifesto}</span>
+      </h1>
+
+      <p class="body hero-tagline">{site.tagline}</p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="/panorama">
+          <span class="pano-kicker-dot" aria-hidden="true"></span>
+          <span>进入 720° 荷花展厅</span>
+          <Icon name="arrow-up-right" size={16} stroke={2} />
+        </a>
+        <a class="btn-ghost" href="#featured">
+          <span>浏览代表作</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
+      </div>
+
+      <!-- Subtle Growth-Ring Accent + Numbered Work Switcher -->
+      <div class="hero-index" role="tablist" aria-label="精选作品切换" data-hero-tabs>
+        {slides.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={["hero-idx-btn", { "is-active": i === 0 }]}
+            aria-selected={i === 0 ? "true" : "false"}
+            data-hero-goto={i}
+          >
+            <span class="hero-idx-num latin">{String(i + 1).padStart(2, "0")}</span>
+            <span class="hero-idx-title">{s.title}</span>
+          </button>
+        ))}
       </div>
     </div>
-  </div>
-  <div class="hero-bottom" data-hero-bottom>
-    <h1 class="body balance hero-heading">{site.tagline}</h1>
-    <div class="hero-quick-links">
-      <a class="hero-pill hero-pill--accent" href="/panorama">
-        <span class="pano-kicker-dot" aria-hidden="true"></span>
-        <span>720° 全景展厅</span>
-        <Icon name="arrow-up-right" size={16} stroke={2} />
-      </a>
-      <a class="hero-pill" href="/#archive">
-        <span>全部作品归档</span>
-      </a>
+
+    <!-- Right Column: True-Color Crisp Artwork Frame (dispersion ONLY during 280ms slide transition!) -->
+    <div
+      class="hero-stage-card"
+      data-hero-stage
+      data-slides={JSON.stringify(slides)}
+    >
+      <div class="hero-media-frame">
+        <!-- Crisp native fallback & instant LCP image (zero filter distortion at rest!) -->
+        <img
+          class="hero-lcp-img"
+          src={slides[0].src}
+          alt={slides[0].alt}
+          fetchpriority="high"
+          decoding="sync"
+          data-hero-fallback
+        />
+        <canvas class="hero-gl-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+        <!-- Minimal top-right frame counter & prev/next controls -->
+        <div class="hero-stage-controls">
+          <span class="hero-frame-badge latin" data-hero-counter>01 / {String(slides.length).padStart(2, "0")}</span>
+          <div class="hero-arrows">
+            <button type="button" class="hero-arrow-btn" data-hero-prev aria-label="上一件代表作">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="hero-arrow-btn" data-hero-next aria-label="下一件代表作">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle bottom-only caption bar so artwork remains 100% vivid & unobstructed -->
+        <a class="hero-stage-caption" href={slides[0].link} data-hero-link>
+          <div class="hero-cap-meta">
+            <span class="hero-cap-cat" data-hero-cat>{slides[0].category}</span>
+            <h2 class="hero-cap-title" data-hero-title>{slides[0].title}</h2>
+          </div>
+          <span class="hero-cap-cta" aria-hidden="true">
+            <span>案例详情</span>
+            <Icon name="arrow-up-right" size={16} stroke={2} />
+          </span>
+        </a>
+      </div>
     </div>
   </div>
 </section>

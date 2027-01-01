@@ -4,9 +4,14 @@ import ScrollWords from "../ScrollWords.astro";
 import Icon from "../Icon.astro";
 const { contact } = site;
 ---
-<section id="contact" class="contact container">
+<section id="contact" class="contact container" data-chapter-section="contact">
   <div class="contact-main">
     <div class="contact-left">
+      <div class="pano-page-kicker">
+        <span class="ch-num latin">05</span>
+        <span class="hero-kicker-line" aria-hidden="true"></span>
+        <span class="latin">CONTACT · 联系与合作</span>
+      </div>
       <ScrollWords as="h2" class="h2 balance" text={contact.heading} />
       <div class="contact-cards-row">
         <div class="contact-card">
