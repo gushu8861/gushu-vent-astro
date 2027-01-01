@@ -138,28 +138,12 @@ export function initPanoramaViewer(root: HTMLElement) {
   const btnTune = root.querySelector<HTMLButtonElement>("[data-pano-tune]");
   const btnSnap = root.querySelector<HTMLButtonElement>("[data-pano-snapshot]");
   const btnShare = root.querySelector<HTMLButtonElement>("[data-pano-share]");
-  const btnZoomIn = root.querySelector<HTMLButtonElement>("[data-pano-zoom-in]");
-  const btnZoomOut = root.querySelector<HTMLButtonElement>("[data-pano-zoom-out]");
   const btnReset = root.querySelector<HTMLButtonElement>("[data-pano-reset]");
   const btnHotspots = root.querySelector<HTMLButtonElement>("[data-pano-toggle-hotspots]");
   const btnGyro = root.querySelector<HTMLButtonElement>("[data-pano-gyro]");
   const btnClean = root.querySelector<HTMLButtonElement>("[data-pano-clean]");
   const btnFull = root.querySelector<HTMLButtonElement>("[data-pano-fullscreen]");
   const btnDockToggle = root.querySelector<HTMLButtonElement>("[data-pano-dock-toggle]");
-  const btnEngage = root.querySelector<HTMLButtonElement>("[data-pano-engage]");
-  const isEmbedded = stage.dataset.panoEmbedded === "true";
-  let engaged = !isEmbedded;
-  const engageViewer = () => {
-    if (engaged) return;
-    engaged = true;
-    root.classList.add("is-engaged");
-    if (btnEngage) btnEngage.setAttribute("aria-hidden", "true");
-  };
-  btnEngage?.addEventListener("click", () => {
-    engageViewer();
-    markInteracted();
-    showToast("已激活 720° 交互：拖拽环视，按住 Ctrl / ⌘ + 滚轮缩放");
-  });
 
   const venueBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-pano-venue]"));
   const sceneBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-pano-scene]"));
@@ -552,25 +536,11 @@ export function initPanoramaViewer(root: HTMLElement) {
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
 
-  let lastWheelHintAt = 0;
   stage.addEventListener(
     "wheel",
     (e) => {
-      const inFs = document.fullscreenElement === root;
-      // Never hijack normal page scroll on embedded viewers unless Ctrl/Meta is held or fullscreen!
-      if (isEmbedded && !inFs && !e.ctrlKey && !e.metaKey) {
-        if (engaged) {
-          const now = performance.now();
-          if (now - lastWheelHintAt > 2600) {
-            lastWheelHintAt = now;
-            showToast("按住 Ctrl / ⌘ + 滚轮缩放视角，或直接继续滚动页面");
-          }
-        }
-        return;
-      }
       e.preventDefault();
       e.stopPropagation();
-      engageViewer();
       markInteracted();
       targetFov = clamp(targetFov + Math.sign(e.deltaY) * 4.5, 36, 108);
       if (fovInput) fovInput.value = String(Math.round(targetFov));
@@ -578,21 +548,6 @@ export function initPanoramaViewer(root: HTMLElement) {
     },
     { passive: false }
   );
-
-  btnZoomIn?.addEventListener("click", () => {
-    engageViewer();
-    markInteracted();
-    targetFov = clamp(targetFov - 8, 36, 108);
-    if (fovInput) fovInput.value = String(Math.round(targetFov));
-    if (fovValEl) fovValEl.textContent = `${Math.round(targetFov)}°`;
-  });
-  btnZoomOut?.addEventListener("click", () => {
-    engageViewer();
-    markInteracted();
-    targetFov = clamp(targetFov + 8, 36, 108);
-    if (fovInput) fovInput.value = String(Math.round(targetFov));
-    if (fovValEl) fovValEl.textContent = `${Math.round(targetFov)}°`;
-  });
 
   stage.addEventListener("dblclick", (e) => {
     if ((e.target as HTMLElement).closest("button, a, input, .pano-popover, .pano-tune-panel")) return;

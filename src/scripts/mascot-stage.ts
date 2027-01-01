@@ -18,12 +18,13 @@ import { Spring, reducedMotion } from "./lib";
  * - Clean 120fps Frame Pacing + Document-Space Cached Rects (ZERO getBoundingClientRect on scroll!)
  */
 const TRAIL_PALETTE = [
-  "#6D9F82",
-  "#8EC2A3",
-  "#56846B",
-  "#C9A46B",
-  "#B59461",
-  "#476C58",
+  "#34d399",
+  "#10b981",
+  "#38bdf8",
+  "#6366f1",
+  "#a855f7",
+  "#ec4899",
+  "#f59e0b",
 ];
 
 interface BubbleOption {
@@ -49,7 +50,7 @@ const BUBBLE_OPTIONS: BubbleOption[] = [
     weight: 1.2,
   },
   {
-    html: `<span>光标划过下方网格，留下铜绿与年轮琥珀轨迹 ✦</span>`,
+    html: `<span>光标划过下方网格，会留下极光像素轨迹 ✦</span>`,
     isCmdk: false,
     weight: 1.0,
   },
@@ -234,10 +235,10 @@ export function initMascotStage() {
   let rig: MouseRig | null = null;
   let modelLoaded = false;
   let auroraBounce: THREE.PointLight | null = null;
-  const auroraColor = new THREE.Color(0x6d9f82);
-  const cLeft = new THREE.Color(0x56846b);   // Patina moss left side of divider
-  const cMid = new THREE.Color(0x8ec2a3);    // Celadon mist center of divider
-  const cRight = new THREE.Color(0xc9a46b);  // Growth-ring amber right side of divider
+  const auroraColor = new THREE.Color(0x34d399);
+  const cLeft = new THREE.Color(0x34d399);   // Emerald left side of aurora divider
+  const cMid = new THREE.Color(0x38bdf8);    // Sky-cyan center of aurora divider
+  const cRight = new THREE.Color(0xc084fc);  // Violet-pink right side of aurora divider
 
   if (renderer) {
     // Real CC0 Poly Haven `studio_small_02` Dark Studio Softbox HDRI for genuine curved specular reflections!
@@ -294,17 +295,17 @@ export function initMascotStage() {
     rimSilver.position.set(-0.25, 2.25, -2.40);
     scene.add(rimSilver);
 
-    // 5) Subtle Side Accent Kickers matching Gushu Patina-Moss & Growth-Ring Amber palette
-    const rimEmerald = new THREE.DirectionalLight(0x6d9f82, 0.54);
+    // 5) Subtle Side Accent Kickers matching the portfolio's aurora palette
+    const rimEmerald = new THREE.DirectionalLight(0x34d399, 0.52);
     rimEmerald.position.set(-2.5, 0.85, -1.55);
     scene.add(rimEmerald);
 
-    const rimViolet = new THREE.DirectionalLight(0xc9a46b, 0.48);
+    const rimViolet = new THREE.DirectionalLight(0xa855f7, 0.44);
     rimViolet.position.set(2.5, 0.95, -1.55);
     scene.add(rimViolet);
 
-    // 6) Live Interactive Patina-Amber Ledge Bounce Light kissing rosy paws & knitted cuffs!
-    auroraBounce = new THREE.PointLight(0x6d9f82, 0.86, 2.5, 2.0);
+    // 6) Live Interactive Aurora Ledge Bounce Light kissing rosy paws, knitted cuffs & lower glass rims!
+    auroraBounce = new THREE.PointLight(0x34d399, 0.88, 2.5, 2.0);
     auroraBounce.position.set(0, -0.56, 0.86);
     scene.add(auroraBounce);
 
@@ -422,14 +423,14 @@ export function initMascotStage() {
                 break;
               }
               case "Mat_EmeraldAccent": {
-                // Refined celadon-patina enamel studio lapel gem & cuff accent matching Gushu brand!
-                phys.color.setHex(0x6d9f82);
-                phys.roughness = 0.14;
-                phys.metalness = 0.22;
+                // Luxury enameled aurora-emerald studio lapel gem & cuff accent!
+                phys.color.setHex(0x10b981);
+                phys.roughness = 0.12;
+                phys.metalness = 0.20;
                 phys.clearcoat = 1.0;
-                phys.clearcoatRoughness = 0.05;
-                phys.emissive = new THREE.Color(0x2f5e46);
-                phys.emissiveIntensity = 0.42;
+                phys.clearcoatRoughness = 0.04;
+                phys.emissive = new THREE.Color(0x059669);
+                phys.emissiveIntensity = 0.46;
                 phys.envMapIntensity = 2.0;
                 break;
               }

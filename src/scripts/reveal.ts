@@ -18,7 +18,7 @@ interface TrackedEl {
   lastP: number;
 }
 
-if (!reducedMotion() && !document.documentElement.classList.contains("is-static-mode") && (words.length || blocks.length)) {
+if (!reducedMotion() && (words.length || blocks.length)) {
   const wordItems: TrackedEl[] = words.map((el) => ({ el, docTop: 0, h: 0, lastP: -1 }));
   const blockItems: TrackedEl[] = blocks.map((el) => ({ el, docTop: 0, h: 0, lastP: -1 }));
 

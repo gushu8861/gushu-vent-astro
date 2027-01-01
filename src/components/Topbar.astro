@@ -1,8 +1,8 @@
 ---
 import { site } from "../lib/site";
 import Icon from "./Icon.astro";
-import BrandMark from "./BrandMark.astro";
-
+// The link for the current page is white, the rest sit at 60% (Framer current-page link style).
+// Pages pass their own path ("/", "/404", "/projects/<slug>"), without the trailing slash.
 interface Props {
   path: string;
 }
@@ -11,57 +11,29 @@ const isCurrent = (href: string) => href === path;
 ---
 <header class:list={["topbar", { "is-solid": path !== "/" }]} data-topbar>
   <div class="topbar-bar container">
-    <a href="/" class="topbar-logo" aria-label="古树 GUSHU 首页">
-      <BrandMark size="sm" subtitle={site.role} />
-    </a>
+    <div class="topbar-logo">
+      <a href="/" class="body-sb topbar-brand-title">{site.brandTitle}</a>
+      <p class="caption muted topbar-brand-sub">{site.brandSubtitle}</p>
+    </div>
     <nav class="topbar-links" aria-label="主导航">
-      {site.nav.map((l) => (
-        <a
-          class:list={["nav-link", { "is-current": isCurrent(l.href) }]}
-          href={l.href}
-          aria-current={isCurrent(l.href) ? "page" : undefined}
-        >
-          {l.label}
-        </a>
-      ))}
-      <button
-        type="button"
-        class="topbar-static-btn"
-        data-static-toggle
-        aria-pressed="false"
-        title="切换静态阅览模式（暂停动效，适合评审与快速浏览）"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-        <span data-static-label>静态</span>
-      </button>
-      <button
-        type="button"
-        class="topbar-search-btn"
-        data-cmdk-open
-        aria-label="打开全站快捷搜索与命令面板 (Ctrl+K)"
-        title="全站快捷搜索与命令面板 (Ctrl+K)"
-      >
+      {site.nav.map((l) => <a class:list={["body-sb", { "is-current": isCurrent(l.href) }]} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>)}
+      <button type="button" class="topbar-search-btn" data-cmdk-open aria-label="打开全站快捷搜索 (Ctrl+K)" title="全站快捷搜索 (Ctrl+K)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <span>命令</span>
-        <kbd class="latin">⌘K</kbd>
+        <span>搜索</span>
+        <kbd>⌘K</kbd>
       </button>
     </nav>
     <div class="topbar-mobile-actions">
-      <button type="button" class="topbar-search-icon" data-cmdk-open aria-label="全站搜索与命令">
+      <button type="button" class="topbar-search-icon" data-cmdk-open aria-label="全站搜索">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
       <button type="button" class="topbar-menu" aria-label="打开菜单" aria-expanded="false" data-menu-btn>
-        <span class="topbar-icon" data-icon-open><Icon name="menu" size={24} stroke={1.4} /></span>
-        <span class="topbar-icon" data-icon-close style="opacity: 0"><Icon name="x" size={24} stroke={1.4} /></span>
+        <span class="topbar-icon" data-icon-open><Icon name="menu" size={24} stroke={1} /></span>
+        <span class="topbar-icon" data-icon-close style="opacity: 0"><Icon name="x" size={24} stroke={1} /></span>
       </button>
     </div>
   </div>
   <nav class="topbar-mobile" aria-label="移动端导航" aria-hidden="true" data-mobile-nav>
-    {site.nav.map((l) => (
-      <a class:list={["h3", { "is-current": isCurrent(l.href) }]} href={l.href} tabindex="-1">{l.label}</a>
-    ))}
-    <button type="button" class="mobile-static-row" data-static-toggle aria-pressed="false" tabindex="-1">
-      <span data-static-label>开启静态阅览模式</span>
-    </button>
+    {site.nav.map((l) => <a class:list={["h3", { "is-current": isCurrent(l.href) }]} href={l.href} tabindex="-1">{l.label}</a>)}
   </nav>
 </header>

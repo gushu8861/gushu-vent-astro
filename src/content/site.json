@@ -1,21 +1,20 @@
 {
   "name": "古树",
-  "brandTitle": "古树 · GUSHU",
-  "brandSubtitle": "空间全景 · 实时游戏与图形设计",
-  "wordmark": "古树 · GUSHU",
-  "role": "空间全景 · 实时游戏 · 图形设计",
-  "manifesto": "把空间、游戏与图形，做成可以走进去的体验。",
-  "tagline": "数字媒体创作者与实时图形技术美术——跨越 Blender 720° 空间全景、Unity 3D 游戏与 HDRP 实时特效、WebGL2 参数化交互及商业品牌视觉。",
+  "brandTitle": "精选个人作品集",
+  "brandSubtitle": "数字媒体 · 空间全景 · 游戏与视觉设计——古树",
+  "wordmark": "GUSHU · 古树",
+  "role": "数字媒体 · 空间全景 · 游戏与视觉设计",
+  "tagline": "横跨 Blender 720° 空间全景、Unity 实时游戏特效、WebGL 参数化交互与商业品牌视觉——把创意做成可漫游、可交互、可落地的数字体验。",
   "email": "gushugushu91@gmail.com",
   "phone": { "label": "GitHub · @gushu8861", "href": "https://github.com/gushu8861" },
   "year": "2026",
   "nav": [
-    { "label": "代表作", "href": "/#featured" },
+    { "label": "首页", "href": "/" },
     { "label": "720° 全景", "href": "/panorama" },
     { "label": "图形 Lab", "href": "/lab" },
     { "label": "作品归档", "href": "/#archive" },
-    { "label": "简历", "href": "/resume" },
-    { "label": "联系", "href": "/#contact" }
+    { "label": "个人简历", "href": "/resume" },
+    { "label": "联系我", "href": "/#contact" }
   ],
   "footerNav": [
     { "label": "720° 全景展厅", "href": "/panorama" },

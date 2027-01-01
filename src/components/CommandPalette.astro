@@ -13,14 +13,10 @@ const cmdItems: CmdItem[] = [
   { id: "nav-lab", group: "页面直达", title: "WebGL2 实时图形实验室", subtitle: "3 套交互式 GLSL 着色器 · 实时调参与导出 PNG 壁纸", keywords: "webgl glsl shader lab 实验室 图形", href: "/lab", badge: "交互 Lab" },
   { id: "nav-resume", group: "页面直达", title: "交互式能力矩阵与简历", subtitle: "完整技术栈、AI 剪辑系统与 UE5 工程履历 · 支持导出 PDF", keywords: "resume cv 简历 能力 招聘 面试", href: "/resume", badge: "可导 PDF" },
 
-  // Quick Actions (Power-User Command Palette)
-  { id: "act-email", group: "快捷命令", title: `一键复制联系邮箱（${site.email}）`, subtitle: "复制到剪贴板，便于直接发信合作", keywords: "email mail 邮箱 复制 联系", action: "copy-email", badge: "复制" },
-  { id: "act-static", group: "快捷命令", title: "切换静态阅览模式（关闭页面动效）", subtitle: "关闭滚动过渡与漂浮动画，方便 HR 与评审快速浏览", keywords: "static motion 静态 模式 动效 关闭 快速", action: "toggle-static", badge: "模式" },
-  { id: "act-view-graph", group: "快捷命令", title: "作品归档：切换至「作品关系图」视图", subtitle: "以学科与技术关联图谱方式探索全部作品", keywords: "graph constellation 关系图 视图 归档", action: "view-graph", badge: "视图" },
-  { id: "act-view-list", group: "快捷命令", title: "作品归档：切换至「年份策展列表」视图", subtitle: "按 2026 / 2025 分组紧凑浏览全部作品索引", keywords: "list index 列表 索引 归档", action: "view-list", badge: "视图" },
-  { id: "act-view-grid", group: "快捷命令", title: "作品归档：切换至「画册网格」视图", subtitle: "以视觉画册卡片形式预览全部作品", keywords: "grid gallery 网格 画册 归档", action: "view-grid", badge: "视图" },
-  { id: "act-github", group: "快捷命令", title: "访问 GitHub 开源主页（@gushu8861）", subtitle: "查看公开代码仓库与技术项目", keywords: "github code 开源 仓库", href: "https://github.com/gushu8861", badge: "外链" },
-  { id: "act-print", group: "快捷命令", title: "打印 / 导出 PDF 个人简历", subtitle: "打开打印精排模式保存离线简历", keywords: "print pdf 简历 导出", action: "print-resume", badge: "PDF" },
+  // Quick Actions
+  { id: "act-email", group: "快捷操作", title: `一键复制联系邮箱（${site.email}）`, subtitle: "复制到剪贴板，便于直接发信合作", keywords: "email mail 邮箱 复制 联系", action: "copy-email", badge: "复制" },
+  { id: "act-github", group: "快捷操作", title: "访问 GitHub 开源主页（@gushu8861）", subtitle: "查看公开代码仓库与技术项目", keywords: "github code 开源 仓库", href: "https://github.com/gushu8861", badge: "外链" },
+  { id: "act-print", group: "快捷操作", title: "打印 / 导出 PDF 个人简历", subtitle: "打开打印精排模式保存离线简历", keywords: "print pdf 简历 导出", action: "print-resume", badge: "PDF" },
 
   // All Case Studies
   ...projects.map((p) => ({

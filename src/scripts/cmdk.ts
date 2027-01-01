@@ -1,7 +1,7 @@
 /**
- * Global Command Palette (Ctrl+K / Cmd+K) + Static Mode Controller.
- * Fuzzy searches all pages, 10 case studies, 11 720° panorama scenes, showreel clips,
- * and executes power-user actions (static mode, archive view switcher, copy email, PDF resume).
+ * Global Command Palette (Ctrl+K / Cmd+K) inspired by dip/cmdk.
+ * Fuzzy searches all pages, 8 case studies, 11 720° panorama scenes, showreel clips,
+ * and quick actions (copy email, copy phone, open shader lab, print resume).
  */
 export interface CmdItem {
   id: string;
@@ -10,51 +10,11 @@ export interface CmdItem {
   subtitle: string;
   keywords: string;
   href?: string;
-  action?: "copy-email" | "print-resume" | "toggle-static" | "view-grid" | "view-list" | "view-graph";
+  action?: "copy-email" | "print-resume";
   badge?: string;
 }
 
 export function initCommandPalette() {
-  const showToast = (feedback: string) => {
-    const toast = document.querySelector<HTMLElement>("[data-global-toast]");
-    if (!toast) return;
-    toast.textContent = feedback;
-    toast.classList.add("is-show");
-    window.setTimeout(() => toast.classList.remove("is-show"), 2300);
-  };
-
-  // Global Static Mode toggle (persisted in localStorage, synced across Topbar & Cmd+K)
-  const syncStaticUI = () => {
-    const on = document.documentElement.classList.contains("is-static-mode");
-    document.querySelectorAll<HTMLButtonElement>("[data-static-toggle]").forEach((btn) => {
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-pressed", String(on));
-      const lbl = btn.querySelector<HTMLElement>("[data-static-label]");
-      if (lbl) {
-        lbl.textContent = btn.classList.contains("mobile-static-row")
-          ? on ? "关闭静态阅览模式" : "开启静态阅览模式"
-          : on ? "静态中" : "静态";
-      }
-    });
-  };
-
-  const toggleStaticMode = () => {
-    const next = !document.documentElement.classList.contains("is-static-mode");
-    document.documentElement.classList.toggle("is-static-mode", next);
-    try {
-      localStorage.setItem("gushu:static-mode", next ? "1" : "0");
-    } catch {
-      /* ignore */
-    }
-    syncStaticUI();
-    showToast(next ? "已开启静态阅览模式（动效已暂停）" : "已恢复动态交互模式");
-  };
-
-  syncStaticUI();
-  document.querySelectorAll<HTMLButtonElement>("[data-static-toggle]").forEach((btn) => {
-    btn.addEventListener("click", toggleStaticMode);
-  });
-
   const modal = document.querySelector<HTMLElement>("[data-cmdk]");
   if (!modal) return;
 
@@ -74,6 +34,7 @@ export function initCommandPalette() {
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    window.__lenis?.stop?.();
     input.value = "";
     render("");
     window.setTimeout(() => input.focus(), 30);
@@ -83,22 +44,20 @@ export function initCommandPalette() {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    window.__lenis?.start?.();
   };
 
   const copyQuick = async (text: string, feedback: string) => {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      /* ignore */
+      /* fallback ignored */
     }
-    showToast(feedback);
-  };
-
-  const switchArchiveView = (view: "grid" | "list" | "graph") => {
-    if (document.querySelector("[data-archive]")) {
-      window.dispatchEvent(new CustomEvent("gushu:archive-view", { detail: { view } }));
-    } else {
-      window.location.href = `/#archive`;
+    const toast = document.querySelector<HTMLElement>("[data-global-toast]");
+    if (toast) {
+      toast.textContent = feedback;
+      toast.classList.add("is-show");
+      window.setTimeout(() => toast.classList.remove("is-show"), 2200);
     }
   };
 
@@ -106,14 +65,6 @@ export function initCommandPalette() {
     close();
     if (item.action === "copy-email") {
       copyQuick(email, `已复制邮箱：${email} ✓`);
-    } else if (item.action === "toggle-static") {
-      toggleStaticMode();
-    } else if (item.action === "view-grid") {
-      switchArchiveView("grid");
-    } else if (item.action === "view-list") {
-      switchArchiveView("list");
-    } else if (item.action === "view-graph") {
-      switchArchiveView("graph");
     } else if (item.action === "print-resume") {
       if (window.location.pathname.startsWith("/resume")) window.print();
       else window.location.href = "/resume/?print=1";
@@ -130,7 +81,7 @@ export function initCommandPalette() {
           const hay = `${it.title} ${it.subtitle} ${it.group} ${it.keywords}`.toLowerCase();
           return q.split(/\s+/).every((tok) => hay.includes(tok));
         })
-      : items.slice(0, 15);
+      : items.slice(0, 14);
 
     activeIdx = 0;
     listEl.replaceChildren();

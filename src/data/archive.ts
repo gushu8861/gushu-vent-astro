@@ -8,7 +8,6 @@ export interface ArchiveItem {
   categoryLabel: string;
   year: string;
   image: string;
-  video?: string;
   tags: string[];
   aspect?: "wide" | "tall" | "square";
   projectHref?: string;
@@ -183,7 +182,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     categoryLabel: "Unity 国风 3D",
     year: "2026",
     image: "/assets/works/jingzhe/hero.webp",
-    video: "/assets/videos/guofeng-game-reel.mp4",
     tags: ["Unity 3D", "写意渲染", "交互叙事"],
     aspect: "wide",
     projectHref: "/projects/jingzhe",
@@ -207,7 +205,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     categoryLabel: "HDRP 实时 VFX",
     year: "2026",
     image: "/assets/works/vfx/hero.webp",
-    video: "/assets/videos/vfx-hdrp-reel.mp4",
     tags: ["Unity HDRP 14", "HLSL Shader", "实时特效"],
     aspect: "wide",
     projectHref: "/projects/xinghe-vfx",
@@ -267,7 +264,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     categoryLabel: "WebGL2 流体仿真",
     year: "2026",
     image: "/assets/works/tide/blue-tears.webp",
-    video: "/assets/videos/webgl2-tide-reel.mp4",
     tags: ["GLSL 流体", "生物发光", "实时交互"],
     projectHref: "/projects/webgl-interactive-matrix",
   },
@@ -301,7 +297,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     categoryLabel: "传感光影交互",
     year: "2026",
     image: "/assets/works/interactive/fish-lantern.webp",
-    video: "/assets/videos/interactive-flower-reel.mp4",
     tags: ["Arduino 传感", "光影粒子", "Processing"],
     projectHref: "/projects/webgl-interactive-matrix",
   },
@@ -313,7 +308,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     categoryLabel: "WebGL2 交互",
     year: "2026",
     image: "/assets/works/tussah/interface.webp",
-    video: "/assets/videos/webgl2-loom-reel.mp4",
     tags: ["WebGL2 GLSL", "Three.js", "参数化生成"],
     aspect: "wide",
     projectHref: "/projects/tussah-loom",

@@ -14,10 +14,10 @@ interface Props {
   description?: string;
   preloadHero?: boolean;
 }
-const defaultTitle = `${site.name} · GUSHU | ${site.role}`;
+const defaultTitle = `${site.name} | ${site.role}`;
 const {
   title = defaultTitle,
-  description = "古树（GUSHU）——把空间、游戏与图形做成可以走进去的体验。涵盖 Blender 720° 展厅全景漫游、Unity 3D 游戏与 HDRP 实时 VFX、WebGL2 参数化交互及商业品牌视觉。",
+  description = "古树（数字媒体 · 空间全景 · 实时图形与视觉设计）个人作品集：涵盖 Blender 720° 展厅全景漫游、商业空间与会展渲染、Unity 3D 游戏与 HDRP 实时 VFX、WebGL2 实时仿真交互及品牌包装设计。",
   preloadHero = false,
 } = Astro.props;
 const siteUrl = Astro.site?.toString().replace(/\/$/, "");
@@ -43,16 +43,7 @@ const ogImage = siteUrl ? `${siteUrl}/assets/og.jpg` : undefined;
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/gushu-serif-heavy.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/gushu-sans-400.woff2" crossorigin />
     {preloadHero && <link rel="preload" as="image" href="/assets/works/lotus/hero.webp" />}
-    <script is:inline>
-      try {
-        if (localStorage.getItem("gushu:static-mode") === "1") {
-          document.documentElement.classList.add("is-static-mode");
-        }
-      } catch (e) {}
-    </script>
     <GoogleAnalytics />
   </head>
   <body>

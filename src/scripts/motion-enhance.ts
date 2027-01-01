@@ -3,81 +3,46 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { onScrollFrame, reducedMotion, scrollToY } from "./lib";
 
 /**
- * Spatial Unfold Motion & Navigation System (120fps zero-layout-thrash):
- * - Top scroll reading progress bar & Back-to-Top button
- * - Floating Chapter Index active-state tracker (01..05)
- * - Contextual drag cursor pill for Panorama & Comparison Slider
- * - Signature "Spatial Unfold" clip-path reveal (700ms chapter rhythm)
- * - Respects both prefers-reduced-motion and explicit Static Mode
+ * Powered by greensock/GSAP + ScrollTrigger (240fps zero-layout-thrash edition):
+ * - Top scroll reading progress bar (cached maxScroll, rAF-batched)
+ * - Choreographed entrance reveals for Showreel, Compare, Archive & Resume cards
+ * - Cached-rect rAF-coalesced mouse spotlight hover glow on interactive cards
+ * - Floating Back-to-Top button
  */
 export function initMotionEnhancements() {
-  const isCalm = () =>
-    reducedMotion() || document.documentElement.classList.contains("is-static-mode");
+  const calm = reducedMotion();
 
-  // 1) Top reading progress bar + Back-to-Top button + ChapterNav tracker (cached heights!)
+  // 1) Top reading progress bar + Back-to-Top button (ZERO scrollHeight reads during scroll!)
   const progressBar = document.querySelector<HTMLElement>("[data-scroll-progress]");
   const backTop = document.querySelector<HTMLButtonElement>("[data-back-top]");
-  const chapterLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-chapter-link]"));
-  const chapterSections = chapterLinks
-    .map((link) => {
-      const id = link.dataset.chapterLink || "";
-      const sec = document.getElementById(id);
-      return sec ? { id, link, sec, docTop: 0 } : null;
-    })
-    .filter((x): x is NonNullable<typeof x> => Boolean(x));
-
   let cachedMaxScroll = 1;
   let lastBackTopVis = false;
-  let lastChapterId = chapterSections[0]?.id || "";
-
-  const measureLayout = () => {
-    const sy = window.scrollY || 0;
+  const measureMaxScroll = () => {
     cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    for (const item of chapterSections) {
-      item.docTop = item.sec.getBoundingClientRect().top + sy;
-    }
   };
-  measureLayout();
+  measureMaxScroll();
   let maxTimer = 0;
-  const scheduleMeasure = () => {
+  const scheduleMaxScroll = () => {
     window.clearTimeout(maxTimer);
-    maxTimer = window.setTimeout(measureLayout, 180);
+    maxTimer = window.setTimeout(measureMaxScroll, 180);
   };
-  window.addEventListener("load", measureLayout, { once: true });
-  window.addEventListener("resize", scheduleMeasure, { passive: true });
+  window.addEventListener("load", measureMaxScroll, { once: true });
+  window.addEventListener("resize", scheduleMaxScroll, { passive: true });
 
   onScrollFrame(() => {
     const scrollTop = window.scrollY || 0;
     const ratio = Math.min(1, Math.max(0, scrollTop / cachedMaxScroll));
     if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-
     const showTop = scrollTop > 520;
     if (backTop && showTop !== lastBackTopVis) {
       lastBackTopVis = showTop;
       backTop.classList.toggle("is-visible", showTop);
     }
-
-    if (chapterSections.length) {
-      const probe = scrollTop + window.innerHeight * 0.32;
-      let activeId = chapterSections[0].id;
-      for (const item of chapterSections) {
-        if (probe >= item.docTop - 40) activeId = item.id;
-      }
-      if (activeId !== lastChapterId) {
-        lastChapterId = activeId;
-        chapterSections.forEach((item) => {
-          const on = item.id === activeId;
-          item.link.classList.toggle("is-active", on);
-          if (on) item.link.setAttribute("aria-current", "true");
-          else item.link.removeAttribute("aria-current");
-        });
-      }
-    }
   });
 
   backTop?.addEventListener("click", () => scrollToY(0));
 
-  // 2) rAF-coalesced card hover glow + contextual drag cursor badge ("拖拽环视" / "左右拖动")
+  // 2) rAF-coalesced mouse spotlight tracking with cached active card rect (zero 1000Hz layout thrash!)
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     let activeCard: HTMLElement | null = null;
     let cardRect: DOMRect | null = null;
@@ -85,21 +50,11 @@ export function initMotionEnhancements() {
     let ptrY = 0;
     let spotRaf = 0;
 
-    const dragPill = document.createElement("div");
-    dragPill.className = "drag-cursor-pill";
-    dragPill.setAttribute("aria-hidden", "true");
-    document.body.appendChild(dragPill);
-    let activeDragKind = "";
-
-    const flushPointer = () => {
+    const flushSpot = () => {
       spotRaf = 0;
-      if (activeCard && cardRect) {
-        activeCard.style.setProperty("--mx", `${(ptrX - cardRect.left).toFixed(1)}px`);
-        activeCard.style.setProperty("--my", `${(ptrY - cardRect.top).toFixed(1)}px`);
-      }
-      if (activeDragKind) {
-        dragPill.style.transform = `translate3d(${(ptrX + 18).toFixed(1)}px, ${(ptrY + 18).toFixed(1)}px, 0)`;
-      }
+      if (!activeCard || !cardRect) return;
+      activeCard.style.setProperty("--mx", `${(ptrX - cardRect.left).toFixed(1)}px`);
+      activeCard.style.setProperty("--my", `${(ptrY - cardRect.top).toFixed(1)}px`);
     };
 
     window.addEventListener("scroll", () => {
@@ -109,56 +64,41 @@ export function initMotionEnhancements() {
     document.addEventListener(
       "pointermove",
       (e) => {
-        const target = e.target as HTMLElement | null;
-        ptrX = e.clientX;
-        ptrY = e.clientY;
-
-        const card = target?.closest<HTMLElement>(
-          ".archive-card, .reel-card, .venue-card, .resume-card, .lab-panel, .spread-row"
+        const card = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+          ".archive-card, .reel-card, .venue-card, .resume-card, .lab-panel"
         );
         if (!card) {
           activeCard = null;
           cardRect = null;
-        } else if (card !== activeCard || !cardRect) {
+          return;
+        }
+        if (card !== activeCard || !cardRect) {
           activeCard = card;
           cardRect = card.getBoundingClientRect();
         }
-
-        // Show contextual drag badge over interactive drag surfaces (hidden over buttons/controls)
-        const dragZone = target?.closest<HTMLElement>("[data-cursor]");
-        const overControl = Boolean(target?.closest("button, a, input, .pano-hud-top, .pano-controls, .pano-dock, .pano-popover, .pano-tune-panel"));
-        const nextKind = dragZone && !overControl && !isCalm() ? dragZone.dataset.cursor || "" : "";
-        if (nextKind !== activeDragKind) {
-          activeDragKind = nextKind;
-          dragPill.classList.toggle("is-on", Boolean(nextKind));
-          if (nextKind === "drag") dragPill.textContent = "拖拽环视";
-          else if (nextKind === "drag-x") dragPill.textContent = "左右拖动";
-        }
-
-        if ((activeCard || activeDragKind) && !spotRaf) {
-          spotRaf = requestAnimationFrame(flushPointer);
-        }
+        ptrX = e.clientX;
+        ptrY = e.clientY;
+        if (!spotRaf) spotRaf = requestAnimationFrame(flushSpot);
       },
       { passive: true }
     );
   }
 
-  // 3) Signature "Spatial Unfold" GSAP reveals (700ms chapter / 350ms UI rhythm)
-  if (!isCalm()) {
+  // 3) GSAP ScrollTrigger staggered entrance reveals (skipped under reduced-motion)
+  if (!calm) {
     gsap.registerPlugin(ScrollTrigger);
     gsap.ticker.lagSmoothing(0);
-
-    document.querySelectorAll<HTMLElement>("[data-gsap-stagger]").forEach((group) => {
+    const groups = document.querySelectorAll<HTMLElement>("[data-gsap-stagger]");
+    groups.forEach((group) => {
       const children = Array.from(group.children) as HTMLElement[];
       if (!children.length) return;
       gsap.from(children, {
-        clipPath: "inset(10% 0% 0% 0% round 12px)",
+        y: 26,
         opacity: 0,
-        y: 14,
-        duration: 0.7,
+        duration: 0.72,
         ease: "power3.out",
         stagger: 0.08,
-        clearProps: "clipPath,transform,opacity",
+        clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: group,
           start: "top 86%",
@@ -167,14 +107,16 @@ export function initMotionEnhancements() {
       });
     });
 
-    document.querySelectorAll<HTMLElement>("[data-skill-fill]").forEach((bar) => {
+    // Resume skill bars fill animation
+    const bars = document.querySelectorAll<HTMLElement>("[data-skill-fill]");
+    bars.forEach((bar) => {
       const targetW = bar.dataset.skillFill || "80%";
       gsap.fromTo(
         bar,
         { width: "0%" },
         {
           width: targetW,
-          duration: 0.7,
+          duration: 1.0,
           ease: "power3.out",
           scrollTrigger: {
             trigger: bar,

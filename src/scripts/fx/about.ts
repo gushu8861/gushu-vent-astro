@@ -5,7 +5,7 @@ import { onScrollFrame, reducedMotion } from "../lib";
 // media block is taller than its stage, so it drifts against the scroll (up to
 // 210px, capped by the real overhang) while zooming in up to 24%.
 const el = document.querySelector<HTMLElement>("[data-parallax]");
-if (el && !reducedMotion() && !document.documentElement.classList.contains("is-static-mode")) {
+if (el && !reducedMotion()) {
   const host = el.parentElement!;
   let hostDocTop = 0;
   let hostH = 1;
